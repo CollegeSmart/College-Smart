@@ -1803,7 +1803,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
     {n:'University College London',f:'ucl',c:['uk']},{n:"King's College London",f:'kcl',c:['uk']},
     {n:'University of Edinburgh',f:'edinburgh',c:['uk']},{n:'University of Warwick',f:'warwick',c:['uk']},
     {n:'University of Manchester',f:'manchester',c:['uk']},
-    {n:'London Business School',f:'lbs',c:['uk','business']},{n:'INSEAD',f:'insead',c:['uk','asia','business']},
+    {n:'London Business School',f:'lbs',c:['uk','business']},{n:'INSEAD',f:'insead',c:['uk','business']},
     {n:'Bocconi University',f:'bocconi',c:['uk','business']},{n:'HEC Paris',f:'hec',c:['uk','business']},
     {n:'IE University',f:'ie',c:['uk','business']},{n:'Sciences Po',f:'sciencespo',c:['uk']},
     {n:'ETH Zurich',f:'eth',c:['uk']},{n:'Technical University of Munich',f:'tum',c:['uk']},
@@ -1812,7 +1812,8 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
     {n:'NABA, Nuova Accademia di Belle Arti',f:'naba',c:['uk','fashion']},{n:'Polimoda',f:'polimoda',c:['uk','fashion']},
     {n:'Institut Français de la Mode',f:'ifm',c:['uk','fashion']},{n:'Domus Academy',f:'domus',c:['uk','fashion']},
     {n:'National University of Singapore',f:'nus',c:['asia']},{n:'University of Melbourne',f:'melbourne',c:['asia']},
-    {n:'UNSW Sydney',f:'unsw',c:['asia']},
+    {n:'Nanyang Technological University',f:'ntu',c:['asia']},{n:'Singapore Management University',f:'smu',c:['asia','business']},
+    {n:'University of Sydney',f:'sydney',c:['asia']},{n:'UNSW Sydney',f:'unsw',c:['asia']},
     {n:'Ashoka University',f:'ashoka',c:['india']},{n:'FLAME University',f:'flame',c:['india']},
     {n:'Plaksha University',f:'plaksha',c:['india']},{n:'ATLAS SkillTech University',f:'atlas',c:['india','fashion']},
     {n:'NMIMS',f:'nmims',c:['india','business']},{n:'Symbiosis International University',f:'symbiosis',c:['india']},
@@ -1842,7 +1843,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
   document.querySelectorAll('[data-admits]').forEach(function(box){
     box.dataset.cat='all';
     box.querySelector('.admit-tabs').innerHTML=ADMIT_CATS.map(function(c){var n=c[0]==='all'?ADMITS.length:ADMITS.filter(function(a){return a.c.indexOf(c[0])>=0}).length;
-      return '<button type="button" data-cat="'+c[0]+'" aria-pressed="false">'+c[1]+'<span class="n">'+n+'</span></button>'}).join('');
+      return '<button type="button" data-cat="'+c[0]+'" aria-pressed="false">'+c[1]+'</button>'}).join('');
     box.querySelector('.admit-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;box.dataset.cat=b.dataset.cat;renderAdmits(box)});
     renderAdmits(box);
   });
