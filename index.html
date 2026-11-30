@@ -812,7 +812,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
       </div>
       <div class="admits" data-admits>
         <div class="admits-head">
-          <div class="stack" style="gap:.5rem"><span class="eyebrow">Our admits</span><h2 class="admits-title">Where our Smarties are studying</h2></div>
+          <div class="stack" style="gap:.5rem"><span class="eyebrow">Universities</span><h2 class="admits-title">Top universities we guide Smarties to</h2></div>
           <div class="admit-tabs" role="group" aria-label="Filter universities"></div>
         </div>
         <div class="admit-rows"></div>
@@ -1268,7 +1268,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
       <div class="stack" style="grid-column:1/-1">
         <div class="admits" data-admits>
         <div class="admits-head">
-          <div class="stack" style="gap:.5rem"><span class="eyebrow">Our admits</span><h2 class="admits-title">Where our Smarties are studying</h2></div>
+          <div class="stack" style="gap:.5rem"><span class="eyebrow">Universities</span><h2 class="admits-title">Top universities we guide Smarties to</h2></div>
           <div class="admit-tabs" role="group" aria-label="Filter universities"></div>
         </div>
         <div class="admit-rows"></div>
@@ -1798,17 +1798,32 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
     {n:'Northeastern University',f:'northeastern',c:['usa']},{n:'Indiana University',f:'indiana',c:['usa']},
     {n:'Georgia Tech',f:'gatech',c:['usa']},{n:'Emory University',f:'emory',c:['usa']},
     {n:'Babson College',f:'babson',c:['usa','business']},
-    {n:'University College London',f:'ucl',c:['uk']},{n:'Imperial College London',f:'imperial',c:['uk']},
-    {n:"King's College London",f:'kcl',c:['uk']},{n:'University of the Arts London',f:null,c:['uk','fashion']},
+    {n:'University of Oxford',f:'oxford',c:['uk']},{n:'University of Cambridge',f:'cambridge',c:['uk']},
+    {n:'Imperial College London',f:'imperial',c:['uk']},{n:'London School of Economics',f:'lse',c:['uk']},
+    {n:'University College London',f:'ucl',c:['uk']},{n:"King's College London",f:'kcl',c:['uk']},
+    {n:'University of Edinburgh',f:'edinburgh',c:['uk']},{n:'University of Warwick',f:'warwick',c:['uk']},
+    {n:'University of Manchester',f:'manchester',c:['uk']},
     {n:'London Business School',f:'lbs',c:['uk','business']},{n:'INSEAD',f:'insead',c:['uk','asia','business']},
-    {n:'Istituto Marangoni',f:'marangoni',c:['uk','fashion']},
+    {n:'Bocconi University',f:'bocconi',c:['uk','business']},{n:'HEC Paris',f:'hec',c:['uk','business']},
+    {n:'IE University',f:'ie',c:['uk','business']},{n:'Sciences Po',f:'sciencespo',c:['uk']},
+    {n:'ETH Zurich',f:'eth',c:['uk']},{n:'Technical University of Munich',f:'tum',c:['uk']},
+    {n:'University of Amsterdam',f:'uva',c:['uk']},{n:'Trinity College Dublin',f:'tcd',c:['uk']},
+    {n:'University of the Arts London',f:'ual',c:['uk','fashion']},{n:'Istituto Marangoni',f:'marangoni',c:['uk','fashion']},
+    {n:'NABA, Nuova Accademia di Belle Arti',f:'naba',c:['uk','fashion']},{n:'Polimoda',f:'polimoda',c:['uk','fashion']},
+    {n:'Institut Français de la Mode',f:'ifm',c:['uk','fashion']},{n:'Domus Academy',f:'domus',c:['uk','fashion']},
     {n:'National University of Singapore',f:'nus',c:['asia']},{n:'University of Melbourne',f:'melbourne',c:['asia']},
-    {n:'UNSW Sydney',f:'unsw',c:['asia']},{n:'Ashoka University',f:'ashoka',c:['india']}
+    {n:'UNSW Sydney',f:'unsw',c:['asia']},
+    {n:'Ashoka University',f:'ashoka',c:['india']},{n:'FLAME University',f:'flame',c:['india']},
+    {n:'Plaksha University',f:'plaksha',c:['india']},{n:'ATLAS SkillTech University',f:'atlas',c:['india','fashion']},
+    {n:'NMIMS',f:'nmims',c:['india','business']},{n:'Symbiosis International University',f:'symbiosis',c:['india']},
+    {n:'Indian School of Hospitality',f:'ish',c:['india']},{n:"Masters' Union",f:'mastersunion',c:['india','business']},
+    {n:'Tetr College of Business',f:'tetr',c:['india','business']}
   ];
+  var LOGO_FILES={ual:false};
   var ADMIT_CATS=[['all','All'],['usa','USA'],['uk','UK & Europe'],['asia','Singapore & Australia'],['india','India'],['business','Business schools'],['fashion','Fashion & design']];
   var uploadedAdmits=[];
   function admitList(cat){
-    var base=ADMITS.filter(function(a){return cat==='all'||a.c.indexOf(cat)>=0}).map(function(a){return{n:a.n,src:a.f?'assets/logos/'+a.f+'.png':null}});
+    var base=ADMITS.filter(function(a){return cat==='all'||a.c.indexOf(cat)>=0}).map(function(a){return{n:a.n,src:a.f&&LOGO_FILES[a.f]!==false?'assets/logos/'+a.f+'.png':null}});
     if(cat==='all')uploadedAdmits.forEach(function(r){base.push({n:r.caption||'University',src:r.url})});
     return base;
   }
