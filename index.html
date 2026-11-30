@@ -1980,7 +1980,7 @@ body.admin .bg-tools{display:flex}
     t.innerHTML='<label class="pick" for="'+fid+'">Upload photo / video</label><input type="file" id="'+fid+'" accept="image/*,video/mp4,video/webm,video/quicktime">'+
       '<button type="button" data-act="yt">YouTube link</button><button type="button" data-act="rm">Remove</button>'+
       '<div class="yt" hidden><input type="url" id="yt-'+fid+'" placeholder="Paste YouTube link"><button type="button" data-act="ytsave">Use link</button></div><div class="st" role="status"></div>';
-    t.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('[data-act]');if(e.target.closest('a,button,label,input'))e.preventDefault();
+    t.addEventListener('click',function(e){e.stopPropagation();if(e.target.matches('input[type=file]'))return;var b=e.target.closest('[data-act]');if(e.target.closest('a,button,label'))e.preventDefault();
       if(e.target.closest('label.pick'))document.getElementById(fid).click();
       if(!b)return;var act=b.dataset.act;
       if(act==='yt'){var y=t.querySelector('.yt');y.hidden=!y.hidden;if(!y.hidden)y.querySelector('input').focus()}
