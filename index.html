@@ -924,6 +924,35 @@ footer.site .linkbtn{color:var(--band)}
 :root[data-theme="dark"] .flogo-dark{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) footer.site .fgrid h4,:root:not([data-theme="light"]) .fbadges span,:root:not([data-theme="light"]) .fsocial a,:root:not([data-theme="light"]) footer.site .linkbtn{color:#9DBFDB!important}}
 :root[data-theme="dark"] footer.site .fgrid h4,:root[data-theme="dark"] .fbadges span,:root[data-theme="dark"] .fsocial a,:root[data-theme="dark"] footer.site .linkbtn{color:#9DBFDB!important}
+
+/* ================= BUTTONS v5 ================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;font:700 .95rem/1 var(--body);letter-spacing:.005em;padding:.95rem 1.5rem;min-height:50px;border-radius:14px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(0) scale(.98)}
+/* primary: warm yellow, soft glow, no harsh edge */
+.btn.primary,.menu .btn,.menu .btn:not(.primary):not(.ghost),.hero .btn.primary,.dark .btn.primary,footer.site .btn.primary,.book-stage .btn.primary,html:root .btn.primary,html:root .menu .btn{background:linear-gradient(180deg,#FFD14D 0%,#FFC31F 100%);color:#1C3A52;border:1px solid rgba(214,150,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(28,58,82,.08),0 8px 20px -6px rgba(240,170,0,.55)}
+.btn.primary:hover,.menu .btn:hover,.hero .btn.primary:hover,.dark .btn.primary:hover,footer.site .btn.primary:hover,html:root .btn.primary:hover{background:linear-gradient(180deg,#FFD866 0%,#FFBE10 100%);color:#1C3A52;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 4px rgba(28,58,82,.08),0 14px 28px -8px rgba(240,170,0,.65)}
+/* arrow badge on link-style primary buttons */
+a.btn.primary::after{content:"";flex:none;width:24px;height:24px;margin-right:-.35rem;border-radius:50%;background:#1C3A52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC533' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s ease}
+a.btn.primary:hover::after{transform:translateX(3px)}
+.menu a.btn.primary::after{width:20px;height:20px;background-size:12px}
+/* secondary solid */
+.btn:not(.primary):not(.ghost){background:var(--band);color:#fff;border:1px solid var(--band);box-shadow:0 8px 18px -8px rgba(47,90,125,.6)}
+.btn:not(.primary):not(.ghost):hover{background:var(--band-dark);border-color:var(--band-dark);transform:translateY(-2px)}
+/* outline */
+.btn.ghost{background:var(--paper);color:var(--band);border:1.5px solid #C9D8E5;box-shadow:0 1px 2px rgba(28,58,82,.05)}
+.btn.ghost:hover{background:var(--blue-wash);border-color:var(--band);color:var(--band-dark);transform:translateY(-2px)}
+.dark .btn.ghost,.fcta .btn.ghost,.hero.bg-on .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;backdrop-filter:blur(4px)}
+.dark .btn.ghost:hover,.fcta .btn.ghost:hover,.hero.bg-on .btn.ghost:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+/* header button: compact */
+.menu .btn,.menu .btn.primary{min-height:44px;padding:.7rem 1.1rem;font-size:.9rem;border-radius:12px}
+/* small table buttons stay small */
+.tbl-small .btn{min-height:0;padding:.55rem 1rem;font-size:.82rem}
+/* focus */
+.btn:focus-visible{outline:3px solid #5B8CB2;outline-offset:3px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.ghost{background:transparent;color:#C9DCEB;border-color:#3B5C78}:root:not([data-theme="light"]) .btn.ghost:hover{background:rgba(157,191,219,.12);color:#fff;border-color:#9DBFDB}}
+:root[data-theme="dark"] .btn.ghost{background:transparent;color:#C9DCEB;border-color:#3B5C78}
+:root[data-theme="dark"] .btn.ghost:hover{background:rgba(157,191,219,.12);color:#fff;border-color:#9DBFDB}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,a.btn.primary::after{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -965,7 +994,7 @@ footer.site .linkbtn{color:var(--band)}
         <h1>Helping students get into their <em>dream universities</em>, without the chaos.</h1>
         <p class="lead">Full clarity, from stream and career choice to the final admit. We guide a select number of students each year from India, Singapore and Dubai to the universities that fit them best.</p>
         <div class="btn-row">
-          <a class="btn primary" href="#book">Book your clarity session →</a>
+          <a class="btn primary" href="#book">Book your clarity session</a>
           <a class="btn ghost" href="#about">Meet the team</a>
         </div>
       </div>
@@ -1041,7 +1070,7 @@ footer.site .linkbtn{color:var(--band)}
         <span class="eyebrow">Why expert counselling matters</span>
         <h2>9 times out of 10, this step goes wrong when…</h2>
         <p class="lead">Only an expert counsellor can help you avoid the common traps.</p>
-        <div class="btn-row mt"><a class="btn primary" href="#book">Book a free consultation →</a></div>
+        <div class="btn-row mt"><a class="btn primary" href="#book">Book a free consultation</a></div>
       </div>
       <ul class="xs">
         <li>You choose others' goals over your child's goals.</li>
@@ -1261,7 +1290,7 @@ footer.site .linkbtn{color:var(--band)}
           <li>We'll tell you what's right, not what's easy.</li>
           <li>We'll be in your corner from the first question to the final admit.</li>
         </ul>
-        <div class="btn-row mt"><a class="btn primary" href="#book">Book a free discovery call →</a></div>
+        <div class="btn-row mt"><a class="btn primary" href="#book">Book a free discovery call</a></div>
       </div>
       <div class="stack">
         <span class="eyebrow">Our offices</span>
@@ -1283,7 +1312,7 @@ footer.site .linkbtn{color:var(--band)}
         <span class="eyebrow">Career counselling</span>
         <h1>Find your future &amp; <em>build it with ease</em>.</h1>
         <p class="lead">Stream choice, subject choice and career direction, worked out with an International Certified Career Coach.</p>
-        <div class="btn-row"><a class="btn primary" href="#book">Book your session now →</a></div>
+        <div class="btn-row"><a class="btn primary" href="#book">Book your session now</a></div>
       </div>
       <div class="ph"><div class="tag"><b>Photo</b>Indian student taking an aptitude test and exploring careers</div></div>
     </div>
@@ -1370,7 +1399,7 @@ footer.site .linkbtn{color:var(--band)}
         <li><span class="num"></span><h3>Aptitude Test</h3><p class="muted">An online test of logical, verbal and dimensional aptitude alongside subject inclinations. Your report is ready within 2 hours.</p></li>
         <li><span class="num"></span><h3>Counsellor Meeting</h3><p class="muted">A personal report with recommendations, yearly goals, academic targets, college options, career options and ways to explore and build skills.</p></li>
       </ol>
-      <div class="btn-row mt"><a class="btn primary" href="#book">Schedule a free interest call →</a></div>
+      <div class="btn-row mt"><a class="btn primary" href="#book">Schedule a free interest call</a></div>
     </div>
   </section>
 
@@ -1400,7 +1429,7 @@ footer.site .linkbtn{color:var(--band)}
         <span class="eyebrow">College admissions</span>
         <h1>Reach your <em>dream university</em>.</h1>
         <p class="lead">Top universities don't want a “perfect” application. They want a thoughtful one: clear, consistent and confident.</p>
-        <div class="btn-row"><a class="btn primary" href="#book">Book your free college planning call →</a></div>
+        <div class="btn-row"><a class="btn primary" href="#book">Book your free college planning call</a></div>
       </div>
       <div class="ph"><div class="tag"><b>Photo</b>Indian student at a top university overseas</div></div>
     </div>
@@ -1488,7 +1517,7 @@ footer.site .linkbtn{color:var(--band)}
   <section class="dark cta">
     <div class="wrap">
       <div class="stack"><h2>Ready to start the journey to your dream university?</h2><p class="lead">Book your free discovery call now.</p></div>
-      <div class="btn-row"><a class="btn primary" href="#book">Book a discovery call →</a></div>
+      <div class="btn-row"><a class="btn primary" href="#book">Book a discovery call</a></div>
     </div>
   </section>
 </div>
@@ -1501,7 +1530,7 @@ footer.site .linkbtn{color:var(--band)}
         <span class="eyebrow">Profile building</span>
         <h1>Building a profile that <em>speaks for you</em>.</h1>
         <p class="lead">You don't need 10 certificates. You need a clear story that shows who you are and where you're going.</p>
-        <div class="btn-row"><a class="btn primary" href="#book">Book your free profile planning call →</a></div>
+        <div class="btn-row"><a class="btn primary" href="#book">Book your free profile planning call</a></div>
       </div>
       <div class="ph"><div class="tag"><b>Photo</b>Student book launch or activity</div></div>
     </div>
@@ -1594,7 +1623,7 @@ footer.site .linkbtn{color:var(--band)}
   <section class="dark cta">
     <div class="wrap">
       <div class="stack"><h2>Schedule your profile review call today.</h2><p class="lead">Talk to Inayat on <span class="copyline">+91 6283 281 197</span> or book online.</p></div>
-      <div class="btn-row"><a class="btn primary" href="#book">Book a profile review →</a></div>
+      <div class="btn-row"><a class="btn primary" href="#book">Book a profile review</a></div>
     </div>
   </section>
 </div>
@@ -1824,7 +1853,7 @@ footer.site .linkbtn{color:var(--band)}
         <p>Book a free clarity session. We'll understand where you are, where you want to go and how we can help you get there.</p>
       </div>
       <div class="btn-row">
-        <a class="btn primary" href="#book">Book a Clarity Session →</a>
+        <a class="btn primary" href="#book">Book a Clarity Session</a>
         <a class="btn ghost" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Pick a time ↗</a>
       </div>
     </div>
