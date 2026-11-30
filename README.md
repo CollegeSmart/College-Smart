@@ -14,7 +14,7 @@ The site switches pages using the address bar hash, for example `index.html#abou
 | College admissions | `#admissions` |
 | Profile building | `#profile` |
 | Workshops & university sessions | `#workshops` |
-| Shop | `#shop` |
+| Merchandise | `#shop` |
 | Book a Clarity Session (3-step form) | `#book` |
 | Leads (admins only) | `#leads` |
 

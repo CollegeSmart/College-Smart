@@ -971,7 +971,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       <li><a href="#admissions">Admissions</a></li>
       <li><a href="#profile">Profile Building</a></li>
       <li><a href="#workshops">Workshops</a></li>
-      <li><a href="#shop">Shop</a></li>
+      <li><a href="#shop">Merchandise</a></li>
       <li><a class="btn primary" href="#book">Book a Clarity Session</a></li>
     </ul>
   </div>
@@ -1705,7 +1705,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
 <div class="view" id="v-shop" data-view="shop" hidden>
   <section class="hero">
     <div class="wrap stack" style="gap:1.2rem">
-      <span class="eyebrow">The Smartie Store</span>
+      <span class="eyebrow">College Smart Merchandise</span>
       <h1>Gear for the <em>journey</em>.</h1>
       <p class="lead">Planners, keepsakes and the College Smart Kit. To order, add a request and our team will confirm payment and delivery.</p>
     </div>
@@ -1831,7 +1831,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       <div id="leads-locked" class="formcard stack" style="max-width:520px"><p>Sign in as an admin to see leads.</p><div><button class="btn primary" type="button" id="leads-login">Admin login</button></div></div>
       <div id="leads-app" class="stack" style="gap:1rem" hidden>
         <div class="lead-bar">
-          <label>Form<select id="lf-form"><option value="">All forms</option><option value="clarity_session">Clarity session</option><option value="book_order">Book order</option><option value="workshop">Workshop</option><option value="shop_order">Shop order</option></select></label>
+          <label>Form<select id="lf-form"><option value="">All forms</option><option value="clarity_session">Clarity session</option><option value="book_order">Book order</option><option value="workshop">Workshop</option><option value="shop_order">Merchandise order</option></select></label>
           <label>Status<select id="lf-status"><option value="">Any status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="enrolled">Enrolled</option><option value="closed">Closed</option></select></label>
           <label class="grow">Search<input id="lf-q" type="search" placeholder="Name, email, phone, city…"></label>
           <button class="btn ghost" type="button" id="lf-refresh">Refresh</button>
@@ -1868,7 +1868,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#about">About us</a></li><li><a href="#admissions">College admissions</a></li><li><a href="#career">Career counselling</a></li><li><a href="#profile">Profile building</a></li><li><a href="#workshops">Workshops</a></li><li><a href="#shop">Shop</a></li></ul>
+        <ul><li><a href="#about">About us</a></li><li><a href="#admissions">College admissions</a></li><li><a href="#career">Career counselling</a></li><li><a href="#profile">Profile building</a></li><li><a href="#workshops">Workshops</a></li><li><a href="#shop">Merchandise</a></li></ul>
       </div>
       <div>
         <h4>Get started</h4>
@@ -2384,7 +2384,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
   }).catch(function(){});
 
   /* ---------- admin: leads ---------- */
-  var FORMS={clarity_session:'Clarity session',book_order:'Book order',workshop:'Workshop',shop_order:'Shop order'};
+  var FORMS={clarity_session:'Clarity session',book_order:'Book order',workshop:'Workshop',shop_order:'Merchandise order'};
   var STATUSES=['new','contacted','enrolled','closed'];
   var leads=[],leadsBody=document.getElementById('leads-body'),leadsMsg=document.getElementById('leads-msg');
   function fmtDate(s){try{return new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return s}}
