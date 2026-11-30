@@ -953,6 +953,15 @@ a.btn.primary:hover::after{transform:translateX(3px)}
 :root[data-theme="dark"] .btn.ghost{background:transparent;color:#C9DCEB;border-color:#3B5C78}
 :root[data-theme="dark"] .btn.ghost:hover{background:rgba(157,191,219,.12);color:#fff;border-color:#9DBFDB}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,a.btn.primary::after{transition:none;transform:none}}
+
+/* testimonial photos: only shown when uploaded (admins always see the upload box) */
+.quote .q-ph{aspect-ratio:4/3;margin:-.4rem -.4rem .2rem;border-radius:14px;box-shadow:none}
+.quote .q-ph:not(.has-media){display:none}
+body.admin .quote .q-ph{display:flex}
+.quote .q-ph .ph-media{object-fit:cover}
+.quote{display:flex;flex-direction:column;gap:1rem}
+.quote cite{margin-top:auto}
+.quote .q-ph .ph-tools button[data-act="yt"]{display:none}
 </style>
 </head>
 <body>
@@ -1944,7 +1953,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
     ["The College Smart team was just a text away.","Nandika, Student"],
     ["College Smart was there to support me at every step of the way.","Abhir, Student"]
   ];
-  function q(arr){return arr.map(function(x){return '<figure class="quote" style="margin:0"><p>'+x[0]+'</p><cite>'+x[1]+'</cite></figure>'}).join('')}
+  function q(arr){return arr.map(function(x,i){return '<figure class="quote" style="margin:0"><div class="ph q-ph" data-slot-fixed="quote-'+i+'"><div class="tag"><b>Photo</b>'+x[1]+'</div></div><p>'+x[0]+'</p><cite>'+x[1]+'</cite></figure>'}).join('')}
   document.getElementById('home-quotes').innerHTML=q(quotes.slice(0,6));
   document.getElementById('about-quotes').innerHTML=q(quotes);
 
@@ -2115,7 +2124,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       if(el.matches('button[type=submit],.add,.reg,#c-next,#c-back'))return;
       var k=prefix+':'+(n++);el.setAttribute('data-ek',k);keyed[k]=el;
     });
-    root.querySelectorAll('.ph').forEach(function(el){if(el.closest('[data-gallery]'))return;var k=prefix+':m'+(m++);el.setAttribute('data-slot',k);slots[k]=el;addTools(el,k)});
+    root.querySelectorAll('.ph').forEach(function(el){if(el.closest('[data-gallery]'))return;var k=el.dataset.slotFixed||(prefix+':m'+(m++));el.setAttribute('data-slot',k);if(!slots[k])slots[k]=el;addTools(el,k)});
   }
   function clean(html){
     var t=document.createElement('template');t.innerHTML=String(html);
@@ -2150,7 +2159,12 @@ a.btn.primary:hover::after{transform:translateX(3px)}
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
   function render(slot){
     if(slot==='hero-bg'){renderHeroBg();return}
-    var el=slots[slot];if(!el)return;var row=media[slot];
+    var all=document.querySelectorAll('[data-slot="'+slot+'"]');
+    if(all.length>1){all.forEach(function(e){renderEl(e,slot)});return}
+    renderEl(slots[slot],slot);
+  }
+  function renderEl(el,slot){
+    if(!el)return;var row=media[slot];
     el.querySelectorAll('.ph-media,.ph-ytlink').forEach(function(x){x.remove()});
     el.classList.remove('has-media','has-file-video');
     var anchor=el.closest('a.vid');
