@@ -953,6 +953,24 @@ a.btn.primary:hover::after{transform:translateX(3px)}
 :root[data-theme="dark"] .btn.ghost{background:transparent;color:#C9DCEB;border-color:#3B5C78}
 :root[data-theme="dark"] .btn.ghost:hover{background:rgba(157,191,219,.12);color:#fff;border-color:#9DBFDB}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,a.btn.primary::after{transition:none;transform:none}}
+
+/* merchandise cards: Add buttons on one line, smaller */
+.shop{align-items:stretch}
+.shop .item{display:flex;flex-direction:column;gap:.75rem}
+.shop .item .row{min-height:2.9em;align-items:flex-start}
+.shop .item .add{margin-top:auto;align-self:stretch;min-height:38px;padding:.5rem 1rem;font-size:.85rem;border-radius:10px}
+/* smaller arrow badge on all yellow buttons */
+a.btn.primary::after{width:18px;height:18px;background-size:10px;margin-right:-.2rem}
+.menu a.btn.primary::after{width:16px;height:16px;background-size:9px}
+
+.ph-media{background:#EFEDE8}
+.tshots-head{margin:3rem 0 1.2rem;display:grid;gap:.3rem}
+.tshots-head h3{font-size:1.3rem}
+.vids.tshots{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tshots .ph,.tshots .gal-item{aspect-ratio:3/4;height:auto}
+.tshots .gal-item{background:var(--soft)}
+.tshots .gal-item img{object-fit:contain;padding:.6rem}
+.vid{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1098,10 +1116,16 @@ a.btn.primary:hover::after{transform:translateX(3px)}
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Testimonials</span><h2>Hear it from parents and students</h2></div>
       <div class="vids">
-        <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
-        <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
+        <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div></a>
+        <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div></a>
       </div>
       <div class="tgrid" id="home-quotes"></div>
+      <div class="tshots-head"><h3>Messages from families</h3><p class="muted">WhatsApp messages, notes and photos from our Smarties and their parents.</p></div>
+      <div class="vids tshots" data-gallery="testimonials" data-hint="Caption (optional), e.g. Message from a parent">
+        <div class="ph"><div class="tag"><b>Photo</b>WhatsApp message from a parent</div></div>
+        <div class="ph"><div class="tag"><b>Photo</b>Note from a student</div></div>
+        <div class="ph"><div class="tag"><b>Photo</b>Admit day message</div></div>
+      </div>
     </div>
   </section>
 
@@ -1407,8 +1431,14 @@ a.btn.primary:hover::after{transform:translateX(3px)}
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Testimonials</span><h2>What parents and students say</h2><p class="muted">Featuring Wanika and Inayat Kaleka.</p></div>
       <div class="vids">
-        <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Career counselling story</div></div><span>Watch on YouTube ↗</span></a>
-        <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Parent testimonial</div></div><span>Watch on YouTube ↗</span></a>
+        <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Career counselling story</div></div></a>
+        <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Parent testimonial</div></div></a>
+      </div>
+      <div class="tshots-head"><h3>Messages from families</h3><p class="muted">WhatsApp messages, notes and photos from our Smarties and their parents.</p></div>
+      <div class="vids tshots" data-gallery="testimonials-career" data-hint="Caption (optional), e.g. Message from a parent">
+        <div class="ph"><div class="tag"><b>Photo</b>WhatsApp message from a parent</div></div>
+        <div class="ph"><div class="tag"><b>Photo</b>Note from a student</div></div>
+        <div class="ph"><div class="tag"><b>Photo</b>Admit day message</div></div>
       </div>
     </div>
   </section>
@@ -1736,10 +1766,6 @@ a.btn.primary:hover::after{transform:translateX(3px)}
         <h1>Your future deserves clarity. <em>Let's find it together.</em></h1>
         <p class="lead">Every student has a different story, different ambitions and a different path ahead. The first step towards the right college and career decisions is understanding you.</p>
         <p class="lead">Tell us where you are, where you want to go, and we'll show you how we can help you get there.</p>
-        <div class="stack" style="gap:.4rem">
-          <span class="eyebrow">Prefer to pick a time now?</span>
-          <a class="btn ghost" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Open Calendly ↗</a>
-        </div>
       </div>
       <div class="formcard" id="clarity">
         <div class="stepper" aria-hidden="true"><div class="on">1 · About you</div><div>2 · Academics</div><div>3 · On your mind</div></div>
@@ -1854,7 +1880,6 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       </div>
       <div class="btn-row">
         <a class="btn primary" href="#book">Book a Clarity Session</a>
-        <a class="btn ghost" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Pick a time ↗</a>
       </div>
     </div>
     <div class="fgrid">
@@ -1872,7 +1897,7 @@ a.btn.primary:hover::after{transform:translateX(3px)}
       </div>
       <div>
         <h4>Get started</h4>
-        <ul><li><a href="#book">Book a clarity session</a></li><li><a href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Schedule a meeting ↗</a></li><li><a href="#home" data-jump="book-section">Clarity to Career book</a></li><li><a href="#workshops">Upcoming workshops</a></li></ul>
+        <ul><li><a href="#book">Book a clarity session</a></li><li><a href="#home" data-jump="book-section">Clarity to Career book</a></li><li><a href="#workshops">Upcoming workshops</a></li></ul>
       </div>
       <div>
         <h4>Talk to us</h4>
