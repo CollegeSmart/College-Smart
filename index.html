@@ -748,6 +748,9 @@ header.site{background:color-mix(in srgb,var(--paper) 86%,transparent)}
 .modal{background:rgba(28,58,82,.55)}
 :focus-visible{outline-color:var(--y)!important}
 .ph{background:linear-gradient(150deg,#F3F7FB 0%,#DCE8F2 100%);border:1px solid rgba(91,140,178,.18)}
+.sbook-media.contain img.on-white{mix-blend-mode:multiply;filter:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sbook-media.contain img.on-white{mix-blend-mode:normal;border-radius:12px}}
+:root[data-theme="dark"] .sbook-media.contain img.on-white{mix-blend-mode:normal;border-radius:12px}
 footer.site{background:radial-gradient(800px 420px at 90% -20%,rgba(91,140,178,.22),rgba(91,140,178,0) 60%),#0C0D0F;color:#C9D3DC}
 footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
 </style>
@@ -1374,7 +1377,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
           <div class="sbook-body"><span class="pill">Prose &amp; poetry</span><h3>In the Silence Under the Stars</h3><p class="muted">Prose and poetry on the complexity of human emotions.</p><p class="by" data-initials="NG"><span>By <b>Nyssa Gupta</b></span></p></div>
         </article>
         <article class="sbook">
-          <div class="sbook-media"><img class="fill" src="assets/books/seizing-power.jpg" alt="Seizing Power by Yash Bansal, held in hand" width="720" height="960" loading="lazy" style="object-position:50% 22%"></div>
+          <div class="sbook-media contain" style="padding:.4rem"><img src="assets/books/seizing-power-mockup.jpg" alt="Front cover, spine and back cover of Seizing Power by Yash Bansal" width="1000" height="667" loading="lazy" class="fill on-white"></div>
           <div class="sbook-body"><span class="pill">Business &amp; law</span><h3>Seizing Power</h3><p class="muted">The art and impact of hostile takeovers: the strategies, power plays and ethics behind corporate battles for control, with real-life case studies.</p><p class="by" data-initials="YB"><span>By <b>Yash Bansal</b></span></p></div>
         </article>
       </div>
