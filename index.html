@@ -751,6 +751,123 @@ header.site{background:color-mix(in srgb,var(--paper) 86%,transparent)}
 .sbook-media.contain img.on-white{mix-blend-mode:multiply;filter:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sbook-media.contain img.on-white{mix-blend-mode:normal;border-radius:12px}}
 :root[data-theme="dark"] .sbook-media.contain img.on-white{mix-blend-mode:normal;border-radius:12px}
+
+/* ================= v4: LIGHT & FLAT (Hearthaway-style) =================
+   White and warm off-white sections, one solid brand-blue band colour,
+   yellow for the main actions, thin borders instead of shadows. */
+:root{
+  --paper:#ffffff;--soft:#F7F6F3;--line:#E8E5DF;--card:#ffffff;
+  --ink:#1C3A52;--muted:#646A72;--band:#3F6F95;--band-dark:#2F5A7D;
+  --blue:#5B8CB2;--blue-deep:#3F6F95;--blue-wash:#EEF3F8;
+  --hair:1px solid #E8E5DF;
+  --shadow:0 1px 2px rgba(28,58,82,.04);
+  --shadow-lg:0 2px 6px rgba(28,58,82,.06),0 12px 28px rgba(28,58,82,.06);
+  --studio:#F7F6F3;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#13283B;--soft:#172F45;--line:#2A4660;--card:#1A3349;--ink:#EAF1F7;--muted:#A9BDCF;--hair:1px solid #2A4660;--studio:#1A3349;--blue-wash:#1E3A52;--blue-deep:#9DBFDB}}
+:root[data-theme="dark"]{--paper:#13283B;--soft:#172F45;--line:#2A4660;--card:#1A3349;--ink:#EAF1F7;--muted:#A9BDCF;--hair:1px solid #2A4660;--studio:#1A3349;--blue-wash:#1E3A52;--blue-deep:#9DBFDB}
+
+body{background:var(--paper);color:var(--ink)}
+.alt{background:var(--soft)}
+.muted,.lead{color:var(--muted)}
+
+/* header: white, blue links, yellow CTA */
+header.site{background:var(--paper);backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(28,58,82,.02)}
+.menu a{color:var(--band);opacity:1;font-weight:500}
+.menu a:hover{color:var(--band-dark)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu a{color:#C9DCEB}}
+:root[data-theme="dark"] .menu a{color:#C9DCEB}
+
+/* buttons */
+.btn.primary,.menu .btn,.menu .btn:not(.primary):not(.ghost),.hero .btn.primary,.dark .btn.primary,footer.site .btn.primary,.book-stage .btn.primary{background:#FFC533;color:#1C3A52;border:1.5px solid #1C3A52;box-shadow:0 2px 0 #1C3A52;border-radius:12px}
+.btn.primary:hover,.menu .btn:hover,.hero .btn.primary:hover,.dark .btn.primary:hover,footer.site .btn.primary:hover{background:#FFD45C;color:#1C3A52;transform:translateY(-1px);box-shadow:0 3px 0 #1C3A52}
+.btn:not(.primary):not(.ghost){background:var(--band);color:#fff;border:1.5px solid var(--band);box-shadow:none;border-radius:12px}
+.btn:not(.primary):not(.ghost):hover{background:var(--band-dark);border-color:var(--band-dark)}
+.btn.ghost{background:var(--paper);color:var(--band);border:1.5px solid var(--band);border-radius:12px}
+.btn.ghost:hover{background:var(--blue-wash);color:var(--band-dark)}
+.dark .btn.ghost,footer .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+
+/* hero: light */
+.hero{background:var(--soft);color:var(--ink)}
+.hero::before,.hero::after{display:none}
+.hero h1{color:var(--ink)}
+.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--band)}
+.hero .lead,.hero .muted{color:var(--muted)}
+.hero .eyebrow{color:var(--band)}
+.stars{background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.stars span{color:#F5B21E}
+.hero .ph{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.hero .ph::before{filter:none;opacity:.5}
+.hero .btn.ghost{background:var(--paper);color:var(--band);border-color:var(--band)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero h1 em{color:#9DBFDB}}
+:root[data-theme="dark"] .hero h1 em{color:#9DBFDB}
+
+/* hero with background video: switch to white text on a blue overlay */
+.hero.bg-on{color:#fff}
+.hero.bg-on h1{color:#fff}
+.hero.bg-on h1 em{color:#FFC533}
+.hero.bg-on .lead{color:#E3EDF5}
+.hero.bg-on .stars{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero.bg-on .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.hero.bg-on .ph{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.hero.bg-on .hero-bg::after{background:linear-gradient(90deg,rgba(47,90,125,.92) 0%,rgba(63,111,149,.8) 50%,rgba(63,111,149,.55) 100%)}
+
+/* stats: solid blue band, yellow numbers */
+.stats{background:var(--band);border:0;box-shadow:0 12px 30px rgba(47,90,125,.25);border-radius:20px}
+.stat .n{color:#FFC533!important;background:none!important}
+.stat .n::after{display:none}
+.stat .l{color:rgba(255,255,255,.88)}
+.stat+.stat::before{background:rgba(255,255,255,.22)}
+@media (max-width:760px){.stat:nth-child(-n+2){border-bottom-color:rgba(255,255,255,.22)}}
+
+/* blue bands: flat, no grid or glow */
+.dark{background:var(--band);color:#fff}
+.dark::before,.dark::after{display:none}
+.dark .eyebrow{color:#FFD45C}
+.dark .lead,.dark .muted{color:#E3EDF5}
+.dark .xs li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+
+/* eyebrows */
+.eyebrow{color:var(--band)}
+.eyebrow::before{background:#FFC533;box-shadow:none}
+
+/* cards: flat with thin borders; off-white on white sections, white on off-white */
+.fw-row,.steps li,.quote,.item,.sbook,.formcard,.tablebox,.author-line,.admit-logo,.vid .ph,.gal-item{box-shadow:none;border:1px solid var(--line)}
+section:not(.alt):not(.dark):not(.hero) .fw-row,section:not(.alt):not(.dark):not(.hero) .steps li,section:not(.alt):not(.dark):not(.hero) .quote,section:not(.alt):not(.dark):not(.hero) .item,section:not(.alt):not(.dark):not(.hero) .sbook,section:not(.alt):not(.dark):not(.hero) .author-line{background:var(--soft)}
+.fw-row:hover,.sbook:hover,.admit-logo:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.fw-row .L{background:var(--band);color:#fff;border-radius:14px}
+.formcard{background:var(--card);box-shadow:none}
+.stats{box-shadow:0 12px 30px rgba(47,90,125,.22)}
+
+/* lists */
+.qs li::before{border-color:var(--band);color:var(--band)}
+.ticks li::before,.book-points li::before,td:last-child::before{background:var(--band);color:#fff}
+
+/* chips: small uppercase pills */
+.chip{background:var(--paper);border:1px solid var(--line);color:var(--band);font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.5rem .8rem}
+.admit-tabs button{border-radius:10px}
+.admit-tabs button[aria-pressed="true"]{background:var(--band);border-color:var(--band);color:#fff}
+
+/* placeholders */
+.ph{background:linear-gradient(150deg,#FBFAF8 0%,#EFEDE8 100%);border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ph{background:linear-gradient(150deg,#1E3A52,#172F45)}}
+:root[data-theme="dark"] .ph{background:linear-gradient(150deg,#1E3A52,#172F45)}
+
+/* book showcase: flat off-white studio */
+.book-stage{background:var(--soft);border:1px solid var(--line);box-shadow:none}
+.book-stage::before{background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 65%)}
+.sbook-media,.sbook-media.contain{background:var(--soft)}
+.stage-badge{box-shadow:0 6px 16px rgba(28,58,82,.1)}
+
+/* tables */
+th,th:last-child,.leads th,.leads th:last-child,.tbl-small th{background:var(--band);color:#fff}
+
+/* medal */
+.medal{background:#FFC533;color:#1C3A52;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+html:root .hero.bg-on h1 em{color:#FFC533}
+@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]) .btn.primary,html:root:not([data-theme="light"]) .menu .btn{background:#FFC533;color:#1C3A52;border-color:#0d1b26}}
+html:root[data-theme="dark"] .btn.primary,html:root[data-theme="dark"] .menu .btn{background:#FFC533;color:#1C3A52;border-color:#0d1b26}
+
 footer.site{background:radial-gradient(800px 420px at 90% -20%,rgba(91,140,178,.22),rgba(91,140,178,0) 60%),#0C0D0F;color:#C9D3DC}
 footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
 .venn .venn-blobs circle{mix-blend-mode:normal;fill-opacity:.72}
@@ -793,7 +910,7 @@ body.admin .bg-tools{display:flex}
       <li><a href="#profile">Profile Building</a></li>
       <li><a href="#workshops">Workshops</a></li>
       <li><a href="#shop">Shop</a></li>
-      <li><a class="btn" href="#book">Book a Clarity Session</a></li>
+      <li><a class="btn primary" href="#book">Book a Clarity Session</a></li>
     </ul>
   </div>
 </header>
