@@ -759,6 +759,21 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
 .venn .venn-core{fill:#1C3A52;font-weight:800;letter-spacing:.08em}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .venn .venn-blobs circle{mix-blend-mode:screen}}
 :root[data-theme="dark"] .venn .venn-blobs circle{mix-blend-mode:screen}
+/* hero background video */
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-bg video,.hero-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.hero.bg-on .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,58,82,.92) 0%,rgba(36,73,106,.78) 45%,rgba(47,90,125,.62) 100%),linear-gradient(0deg,rgba(28,58,82,.55),rgba(28,58,82,0) 40%)}
+.hero.bg-on::before{z-index:1}
+.hero>.wrap{z-index:2}
+.bg-tools{position:absolute;z-index:5;top:1rem;right:max(16px,env(safe-area-inset-right,0px));display:none;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;background:rgba(255,255,255,.95);color:#1C3A52;border-radius:999px;padding:.35rem .4rem .35rem .9rem;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:.78rem;font-weight:700;max-width:calc(100% - 32px)}
+body.admin .bg-tools{display:flex}
+.bg-tools input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.bg-tools .pick,.bg-tools button{font:700 .74rem/1 var(--body);padding:.5rem .75rem;border-radius:999px;border:0;cursor:pointer}
+.bg-tools .pick{background:var(--y-grad);color:#1C3A52}
+.bg-tools button{background:#2F5A7D;color:#fff}
+.bg-tools .st{font-weight:600;color:#56708A}
+.bg-tools .st:empty{display:none}
+@media (prefers-reduced-motion:reduce){.hero-bg video{display:none}}
 </style>
 </head>
 <body>
@@ -786,7 +801,14 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
 <main>
 <!-- ============ HOME ============ -->
 <div class="view" id="v-home" data-view="home">
-  <section class="hero">
+  <section class="hero has-bgvid">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="bg-tools" id="bg-tools">
+      <span class="lbl">Background video</span>
+      <label class="pick" for="bg-file">Upload video</label><input type="file" id="bg-file" accept="video/mp4,video/webm,video/quicktime,image/*">
+      <button type="button" id="bg-remove">Remove</button>
+      <span class="st" role="status"></span>
+    </div>
     <div class="wrap hero-grid">
       <div class="stack" style="gap:1.4rem">
         <div class="stars"><span aria-label="5 out of 5 stars">★★★★★</span> Loved by 1000+ families</div>
@@ -1689,12 +1711,23 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
     <div class="btn-row"><button class="btn primary" type="submit" id="a-go">Sign in</button><button class="btn ghost" type="button" id="a-close">Cancel</button></div>
   </form>
 </div>
+<div class="modal" id="pw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pw-title">
+  <form class="formcard stack" id="pw-form" novalidate>
+    <h3 id="pw-title">Change password</h3>
+    <label>New password<input id="pw-new" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Repeat new password<input id="pw-again" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" id="pw-err" hidden></p>
+    <p class="ok" id="pw-ok" hidden role="status">Password changed. Use it next time you sign in.</p>
+    <div class="btn-row"><button class="btn primary" type="submit" id="pw-go">Save password</button><button class="btn ghost" type="button" id="pw-close">Close</button></div>
+  </form>
+</div>
 <div class="editbar" id="editbar" hidden>
   <span class="msg" id="edit-msg" hidden></span>
   <button class="btn ghost" type="button" id="edit-cancel" hidden>Discard</button>
   <button class="btn primary" type="button" id="edit-save" hidden>Save changes</button>
   <a class="btn ghost" href="#leads" id="leads-link" style="background:var(--card)" hidden>Leads</a>
   <button class="btn" type="button" id="edit-toggle">✎ Edit text</button>
+  <button class="btn ghost" type="button" id="pw-open" style="background:var(--card)">Change password</button>
   <button class="btn ghost" type="button" id="sign-out" style="background:var(--card)">Sign out</button>
 </div>
 
@@ -1920,6 +1953,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
   /* --- show media in a slot --- */
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
   function render(slot){
+    if(slot==='hero-bg'){renderHeroBg();return}
     var el=slots[slot];if(!el)return;var row=media[slot];
     el.querySelectorAll('.ph-media,.ph-ytlink').forEach(function(x){x.remove()});
     el.classList.remove('has-media','has-file-video');
@@ -1977,7 +2011,7 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
     return fresh().then(function(){
       return req('/rest/v1/site_media?on_conflict=slot',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify([row])});
     }).then(function(d){
-      media[slot]=(d&&d[0])||row;render(slot);status(t,'Saved. Visitors now see this.');t.querySelector('.yt').hidden=true;
+      media[slot]=(d&&d[0])||row;render(slot);status(t,'Saved. Visitors now see this.');var ytb=t.querySelector('.yt');if(ytb)ytb.hidden=true;
       if(old&&old.storage_path&&old.storage_path!==row.storage_path)deleteFile(old.storage_path);
     }).catch(function(e){status(t,'Couldn\'t save: '+e.message)});
   }
@@ -1993,6 +2027,20 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
   /* --- build keys, then load what visitors should see --- */
   VIEWS.forEach(function(id){scan(document.getElementById(id),id)});
   scan(document.querySelector('footer.site'),'footer');
+  /* hero background video */
+  var heroBg=document.getElementById('hero-bg'),bgTools=document.getElementById('bg-tools');
+  slots['hero-bg']=heroBg;
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function renderHeroBg(){
+    heroBg.innerHTML='';var row=media['hero-bg'];heroBg.parentNode.classList.toggle('bg-on',!!row);if(!row)return;
+    var node;
+    if(row.kind==='video'){node=document.createElement('video');node.muted=true;node.defaultMuted=true;node.loop=true;node.playsInline=true;node.setAttribute('playsinline','');node.setAttribute('muted','');node.preload='auto';node.autoplay=!reduceMotion;node.src=row.url;
+      if(!reduceMotion){var tryPlay=function(){var pr=node.play();if(pr&&pr.catch)pr.catch(function(){})};node.addEventListener('canplay',tryPlay,{once:true});tryPlay()}}
+    else{node=document.createElement('img');node.src=row.url;node.alt=''}
+    heroBg.appendChild(node);
+  }
+  document.getElementById('bg-file').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(f)upload('hero-bg',f,bgTools)});
+  document.getElementById('bg-remove').addEventListener('click',function(){removeMedia('hero-bg',bgTools)});
   Object.keys(keyed).forEach(function(k){orig[k]=keyed[k].innerHTML});
   var online=false;
   Promise.all([req('/rest/v1/site_content?select=slot,html'),req('/rest/v1/site_media?select=slot,kind,url,storage_path,alt')]).then(function(r){
@@ -2030,6 +2078,21 @@ footer.site .fbot{border-top-color:rgba(255,255,255,.1);color:#8E9AA6}
       .catch(function(err){
         aerr.textContent=err.status===400?'Wrong email or password.':(err.status?('Sign-in failed: '+err.message):'Can\'t reach the website database from here. Admin login works on your live website, or when you open index.html in your own browser.');
         aerr.hidden=false})
+      .then(function(){go.disabled=false});
+  });
+  var pwModal=document.getElementById('pw-modal'),pwErr=document.getElementById('pw-err'),pwOk=document.getElementById('pw-ok');
+  document.getElementById('pw-open').addEventListener('click',function(){pwModal.hidden=false;pwErr.hidden=true;pwOk.hidden=true;document.getElementById('pw-new').focus()});
+  document.getElementById('pw-close').addEventListener('click',function(){pwModal.hidden=true});
+  pwModal.addEventListener('click',function(e){if(e.target===pwModal)pwModal.hidden=true});
+  document.getElementById('pw-form').addEventListener('submit',function(e){
+    e.preventDefault();pwErr.hidden=true;pwOk.hidden=true;
+    var a=document.getElementById('pw-new').value,b=document.getElementById('pw-again').value;
+    if(a.length<8){pwErr.textContent='Use at least 8 characters.';pwErr.hidden=false;return}
+    if(a!==b){pwErr.textContent='The two passwords don\'t match.';pwErr.hidden=false;return}
+    var go=document.getElementById('pw-go');go.disabled=true;
+    fresh().then(function(){return req('/auth/v1/user',{method:'PUT',auth:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({password:a})})})
+      .then(function(){pwOk.hidden=false;document.getElementById('pw-new').value='';document.getElementById('pw-again').value=''})
+      .catch(function(err){pwErr.textContent='Couldn\'t change password: '+err.message;pwErr.hidden=false})
       .then(function(){go.disabled=false});
   });
   so.addEventListener('click',function(){

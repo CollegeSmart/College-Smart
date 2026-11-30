@@ -60,6 +60,21 @@ Click **Admin login** in the footer and sign in. You can then:
 - **Edit text:** click **✎ Edit text**, change any text, then **Save changes**.
 - **See leads:** click **Leads** to filter, search and update status, or **Download CSV**.
 
+### Background video on the home page
+
+The top section of the home page can play a video behind the headline: muted, looping and starting automatically. A blue overlay keeps the text readable.
+
+1. Sign in with **Admin login** in the footer.
+2. On the home page, a **Background video** bar appears at the top right of the first section.
+3. Click **Upload video** and choose an MP4 (best), WebM or MOV file up to 50 MB. A still image also works.
+4. Click **Remove** to go back to the plain blue background.
+
+Use a short clip, 10 to 30 seconds and ideally under 15 MB, so it loads quickly on phones. Visitors who have reduced motion turned on in their device settings see the blue background instead of the video.
+
+### Changing the admin password
+
+After signing in, click **Change password** in the bar at the bottom of the screen.
+
 ### Adding images to the home page
 
 Sign in with **Admin login** (in the footer), go to the Home page, and use the orange-outlined areas:
