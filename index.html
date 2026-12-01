@@ -1017,6 +1017,26 @@ body.admin .quote .q-av.has-media .ph-tools label.pick::before{content:"✎";fon
 body.admin .quote .q-av .ph-tools label.pick::before{width:22px;height:22px;right:-4px;bottom:-4px;font:800 16px/22px var(--body)}
 body.admin .quote .q-av.has-media .ph-tools label.pick::before{font-size:12px}
 .quote .q-av,.quote .q-av:not(.has-media),body.admin .quote .q-av:not(.has-media){overflow:visible}
+
+/* ================= TESTIMONIAL MARQUEE ================= */
+.tmq-wrap{display:grid;gap:1.4rem;margin-inline:calc(50% - 50vw);padding-block:.6rem}
+.tmq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);padding-block:.8rem}
+.tmq-track{display:flex;width:max-content;align-items:stretch;animation:tmq-scroll var(--dur,80s) linear infinite}
+.tmq.rev .tmq-track{animation-direction:reverse}
+.tmq:hover .tmq-track,.tmq:focus-within .tmq-track,body.admin .tmq-track{animation-play-state:paused}
+@keyframes tmq-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tmq .quote{flex:none;width:min(360px,82vw);margin:0 1.3rem 0 0!important}
+.tmq .quote:nth-child(even){background:#E6EEF5;border-color:#D4E2EE;box-shadow:none}
+.tmq .quote:nth-child(even)::after{color:#1C3A52;opacity:.85}
+.quote{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.quote:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 4px 8px rgba(28,58,82,.06),0 26px 50px -20px rgba(28,58,82,.35)}
+.quote .q-stars{display:inline-block}
+.quote:hover .q-stars{animation:q-twinkle .9s ease}
+@keyframes q-twinkle{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tmq .quote:nth-child(even){background:#1E3A52;border-color:#2A4660}:root:not([data-theme="light"]) .tmq .quote:nth-child(even)::after{color:#9DBFDB}}
+:root[data-theme="dark"] .tmq .quote:nth-child(even){background:#1E3A52;border-color:#2A4660}
+:root[data-theme="dark"] .tmq .quote:nth-child(even)::after{color:#9DBFDB}
+@media (prefers-reduced-motion:reduce){.tmq-track{animation:none;flex-wrap:wrap;width:auto;gap:1rem;justify-content:center}.tmq .quote{margin:0!important}.tmq .quote[aria-hidden="true"]{display:none}.quote:hover{transform:none}.quote:hover .q-stars{animation:none}}
 </style>
 </head>
 <body>
@@ -1165,7 +1185,7 @@ body.admin .quote .q-av.has-media .ph-tools label.pick::before{font-size:12px}
         <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
         <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
       </div>
-      <div class="tgrid" id="home-quotes"></div>
+      <div class="tmq-wrap" id="home-quotes"></div>
     </div>
   </section>
 
@@ -2006,11 +2026,16 @@ body.admin .quote .q-av.has-media .ph-tools label.pick::before{font-size:12px}
     ["They are just one call away.","Karan"],
     ["Helped me figure out what I wanted to do. Everything was made easy with them.","Kynaa, Student"],
     ["The College Smart team was just a text away.","Nandika, Student"],
-    ["College Smart was there to support me at every step of the way.","Abhir, Student"]
+    ["College Smart was there to support me at every step of the way.","Abhir, Student"],
+    ["The journey was very smooth and structured. We went through the whole process in a very chronological manner.","Amber, Student"],
+    ["Very organised, very supportive.","College Smart family"],
+    ["They constantly push you to work harder.","College Smart family"]
   ];
   function ini(t){return t.split(', ')[0].split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
-  function q(arr){return arr.map(function(x,i){return '<figure class="quote" style="margin:0"><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
-  document.getElementById('home-quotes').innerHTML=q(quotes.slice(0,6));
+  function q(arr,base,hidden){base=base||0;return arr.map(function(x,j){var i=base+j;return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
+  (function(){var h=Math.ceil(quotes.length/2),r1=quotes.slice(0,h),r2=quotes.slice(h);
+    function row(list,base,rev){return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(list.length*7)+'s">'+q(list,base)+q(list,base,true)+'</div></div>'}
+    document.getElementById('home-quotes').innerHTML=row(r1,0,false)+row(r2,h,true);})();
   document.getElementById('about-quotes').innerHTML=q(quotes);
 
   var items=[
