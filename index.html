@@ -971,6 +971,52 @@ body.admin .quote .q-av:not(.has-media){border:2px dashed #5B8CB2;box-shadow:non
 .quote .q-av .ph-tools button[data-act="yt"],.quote .q-av .ph-tools .yt,.quote .q-av .ph-tools .st{display:none!important}
 .quote .q-av .ph-tools button[data-act="rm"]{display:none}
 .quote .q-av .ph-tools input[type=file]{position:absolute;left:0;top:0;width:1px!important;height:1px;padding:0;border:0;pointer-events:none}
+
+/* ================= TESTIMONIAL CARDS v2 ================= */
+.tgrid{gap:1.4rem;align-items:start}
+.quote{position:relative;display:flex;flex-direction:column;gap:.9rem;padding:1.6rem 1.6rem 1.8rem;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px rgba(28,58,82,.04),0 18px 40px -18px rgba(28,58,82,.22)}
+.quote::before{display:none!important}
+.quote::after{content:"\201C";position:absolute;top:.6rem;right:1.3rem;font:800 5.2rem/1 Georgia,"Times New Roman",serif;color:#5B8CB2;opacity:.22;pointer-events:none}
+.tgrid .quote:nth-child(even){background:#E6EEF5;border-color:#D4E2EE;box-shadow:none}
+.tgrid .quote:nth-child(even)::after{color:#1C3A52;opacity:.85}
+@media (min-width:900px){.tgrid .quote:nth-child(3n+2){margin-top:1.6rem}}
+.q-head{display:flex;align-items:center;gap:.85rem;padding-right:3rem}
+.q-who{display:grid;gap:.1rem;min-width:0}
+.q-who cite{font-style:normal;font-weight:700;font-size:1rem;color:var(--ink)}
+.q-role{font-size:.82rem;color:var(--muted)}
+.q-stars{color:#F5B21E;letter-spacing:.15em;font-size:.95rem;line-height:1}
+.quote p{font-size:1.02rem;line-height:1.7;color:var(--ink);font-weight:500;margin:0}
+/* avatar: photo when uploaded, initials otherwise */
+.quote .q-av,.quote .q-av:not(.has-media){display:block;flex:none;width:54px;height:54px;border-radius:50%;padding:0;overflow:hidden;border:0;background:linear-gradient(150deg,#9DBFDB,#3F6F95);box-shadow:0 0 0 3px #fff,0 4px 12px rgba(28,58,82,.18);position:relative}
+.quote .q-av::after{content:attr(data-initials);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em;z-index:0}
+.quote .q-av.has-media::after{display:none}
+.quote .q-av .ph-media{z-index:1}
+body.admin .quote .q-av{box-shadow:0 0 0 3px #fff,0 0 0 5px #FFC533}
+body.admin .quote .q-av:not(.has-media){border:0}
+.quote .q-av .ph-tools{z-index:2}
+.quote .q-av .ph-tools label.pick::after{color:#fff!important;font-size:1.2rem}
+body.admin .quote .q-av:not(.has-media) .ph-tools label.pick::after{content:"+";background:rgba(28,58,82,.45);width:100%;height:100%;display:grid;place-items:center;border-radius:50%}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .quote{background:var(--card)}:root:not([data-theme="light"]) .tgrid .quote:nth-child(even){background:#1E3A52;border-color:#2A4660}:root:not([data-theme="light"]) .tgrid .quote:nth-child(even)::after{color:#9DBFDB}}
+:root[data-theme="dark"] .quote{background:var(--card)}
+:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#1E3A52;border-color:#2A4660}
+:root[data-theme="dark"] .tgrid .quote:nth-child(even)::after{color:#9DBFDB}
+
+/* admin avatar overlay fix */
+body.admin .quote .q-av,body.admin .quote .q-av:not(.has-media){background:linear-gradient(150deg,#9DBFDB,#3F6F95);border:0;outline:none}
+.quote .q-av .ph-tools{position:absolute!important;inset:0!important;padding:0!important;margin:0!important;display:none}
+body.admin .quote .q-av .ph-tools{display:block}
+.quote .q-av .ph-tools label.pick{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;display:block!important;cursor:pointer}
+.quote .q-av .ph-tools label.pick::after,body.admin .quote .q-av:not(.has-media) .ph-tools label.pick::after{position:absolute;inset:0;width:auto!important;height:auto!important;display:flex!important;align-items:flex-end;justify-content:flex-end;padding:0 1px 1px 0;border-radius:50%;background:none!important;opacity:1}
+body.admin .quote .q-av:not(.has-media) .ph-tools label.pick::after{content:"+";font-size:0;}
+body.admin .quote .q-av .ph-tools label.pick::before{content:"+";position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#FFC533;color:#1C3A52;font:800 15px/20px var(--body);text-align:center;box-shadow:0 0 0 2px #fff;z-index:3}
+body.admin .quote .q-av.has-media .ph-tools label.pick::before{content:"✎";font-size:11px}
+.quote .q-av.has-media .ph-tools label.pick::after{content:""!important}
+.quote .q-av{overflow:visible}
+.quote .q-av .ph-media{border-radius:50%}
+.quote .q-av .ph-tools label.pick::after{display:none!important}
+body.admin .quote .q-av .ph-tools label.pick::before{width:22px;height:22px;right:-4px;bottom:-4px;font:800 16px/22px var(--body)}
+body.admin .quote .q-av.has-media .ph-tools label.pick::before{font-size:12px}
+.quote .q-av,.quote .q-av:not(.has-media),body.admin .quote .q-av:not(.has-media){overflow:visible}
 </style>
 </head>
 <body>
@@ -1962,7 +2008,8 @@ body.admin .quote .q-av:not(.has-media){border:2px dashed #5B8CB2;box-shadow:non
     ["The College Smart team was just a text away.","Nandika, Student"],
     ["College Smart was there to support me at every step of the way.","Abhir, Student"]
   ];
-  function q(arr){return arr.map(function(x,i){return '<figure class="quote" style="margin:0"><p>'+x[0]+'</p><div class="q-by"><div class="ph q-av" data-slot-fixed="quote-'+i+'"><div class="tag">'+x[1]+'</div></div><cite>'+x[1]+'</cite></div></figure>'}).join('')}
+  function ini(t){return t.split(', ')[0].split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
+  function q(arr){return arr.map(function(x,i){return '<figure class="quote" style="margin:0"><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
   document.getElementById('home-quotes').innerHTML=q(quotes.slice(0,6));
   document.getElementById('about-quotes').innerHTML=q(quotes);
 
