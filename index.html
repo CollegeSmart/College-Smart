@@ -1320,12 +1320,14 @@ html:root body .btn.primary,.stage-badge.b1,.medal,.fcta{color:#16324A}
 }
 @media (min-width:641px) and (max-width:1040px){html:root body .menu li:has(.btn){align-self:center}}
 /* hero photo is an uploadable slot */
-.ph.hero-photo{aspect-ratio:auto;max-width:none;display:block;border:0;box-shadow:none;background:url("assets/hero-graduates.jpg") 60% 50%/cover no-repeat}
+.ph.hero-photo{aspect-ratio:auto;max-width:none;display:block;border:0;box-shadow:none;background:url("assets/hero-graduates.jpg") 50% 45%/cover no-repeat}
 .ph.hero-photo::before{display:none}
 .ph.hero-photo.has-media{background:#0b1d33}
 .ph.hero-photo .ph-media{object-fit:cover;object-position:50% 30%}
 body.admin .ph.hero-photo .ph-tools{top:1rem;right:1rem;left:auto}
 body.admin .ph.hero-photo .ph-tools button[data-act="yt"]{display:none}
+html:root body #v-home .hero .ph.hero-photo{background:url("assets/hero-graduates.jpg") 50% 40%/cover no-repeat;border:0;box-shadow:none}
+html:root body #v-home .hero .ph.hero-photo.has-media{background:#0b1d33}
 </style>
 </head>
 <body>
@@ -1354,7 +1356,7 @@ body.admin .ph.hero-photo .ph-tools button[data-act="yt"]{display:none}
 <!-- ============ HOME ============ -->
 <div class="view" id="v-home" data-view="home">
   <section class="hero has-bgvid">
-    <div class="ph hero-photo" data-slot-fixed="hero-photo" role="img" aria-label="Graduates at their graduation"></div>
+    <div class="ph hero-photo" data-slot-fixed="hero-photo" role="img" aria-label="Graduates in caps and gowns at their graduation"></div>
     <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
     <div class="bg-tools" id="bg-tools">
       <span class="lbl">Background video</span>
