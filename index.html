@@ -1220,6 +1220,19 @@ html:root body .hero.bg-on h1 em{color:#FEB800}
 :root[data-theme="dark"] .tmq .quote:nth-child(even),:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}
 html:root body .stats{background:#fff;border:1px solid #9ACFEF;box-shadow:0 14px 30px -18px rgba(0,72,132,.4)}
 html:root body .hero h1 em{color:#004884;text-decoration:underline;text-decoration-color:#FEB800;text-decoration-thickness:.12em;text-underline-offset:.14em}
+
+/* lighter sky + white header */
+html:root body .hero,html:root body .dark{background:#DDF2FF}
+.tmq .quote:nth-child(even),.tgrid .quote:nth-child(even){background:#DDF2FF;border-color:#C2E6FB}
+html:root body .stats{border-color:#C2E6FB}
+html:root body .stars,html:root body .hero .ph,html:root body .dark .xs li{border-color:#C2E6FB}
+body::before{background:#fff}
+header.site{background:#fff!important;border-bottom:1px solid #E3EEF7;box-shadow:0 1px 0 rgba(0,72,132,.04)}
+html:root body .logo-dark{display:none!important}
+html:root body .logo-light{display:block!important}
+html:root body .menu a{color:#004884}
+html:root body .menu a:hover,html:root body .menu a[aria-current="page"]{color:#003A6B}
+@media (max-width:1040px){html:root body .menu a{background:#F3F9FE;border-color:#DCEBF7;color:#004884}html:root body .menu a[aria-current="page"]{background:#004884;border-color:#004884;color:#fff}}
 </style>
 </head>
 <body>
