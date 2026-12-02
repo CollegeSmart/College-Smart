@@ -1162,6 +1162,27 @@ section:not(.alt):not(.dark):not(.hero){background:linear-gradient(180deg,#FFFFF
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alt,:root:not([data-theme="light"]) section:not(.alt):not(.dark):not(.hero){background:var(--paper)}:root:not([data-theme="light"]) .tmq .quote:nth-child(even),:root:not([data-theme="light"]) .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}}
 :root[data-theme="dark"] .alt,:root[data-theme="dark"] section:not(.alt):not(.dark):not(.hero){background:var(--paper)}
 :root[data-theme="dark"] .tmq .quote:nth-child(even),:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}
+
+/* ================= SKY TINT #B6E4FF ================= */
+:root{--sky:#B6E4FF}
+.hero{background:radial-gradient(900px 520px at 90% 6%,rgba(182,228,255,.45),rgba(182,228,255,0) 60%),linear-gradient(160deg,#003A6B 0%,#004884 40%,#2D79B8 75%,#B6E4FF 118%)}
+.dark{background:radial-gradient(700px 420px at 100% 0%,rgba(182,228,255,.38),rgba(182,228,255,0) 60%),linear-gradient(135deg,#003A6B 0%,#004884 48%,#3A86C4 85%,#B6E4FF 130%)}
+.stats{background:linear-gradient(100deg,#003A6B 0%,#004884 50%,#2D79B8 85%,#5FA9DD 100%)}
+header.site{background:linear-gradient(90deg,rgba(0,58,107,.98) 0%,rgba(0,72,132,.98) 55%,rgba(45,121,184,.98) 100%)}
+.hero .eyebrow{color:#B6E4FF}
+.stars{border-color:rgba(182,228,255,.35)}
+section:not(.alt):not(.dark):not(.hero){background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 40%,rgba(182,228,255,.45) 100%)}
+.alt{background:linear-gradient(180deg,#FFF9ED 0%,#FFFFFF 55%,rgba(182,228,255,.35) 100%)}
+.tmq .quote:nth-child(even),.tgrid .quote:nth-child(even){background:linear-gradient(160deg,#B6E4FF 0%,#E6F5FF 55%,#FFFFFF 100%);border-color:#9FD5F5}
+.chip,.admit-logo{border-color:#CDEBFC}
+.qs li::before{background:#E6F5FF}
+.fbadges span{background:#E6F5FF}
+.quote .q-av,.quote .q-av:not(.has-media),body.admin .quote .q-av,body.admin .quote .q-av:not(.has-media){background:linear-gradient(150deg,#B6E4FF,#004884)}
+.fw-row .L,.sbook .by::before{background:linear-gradient(150deg,#2D79B8,#004884)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section:not(.alt):not(.dark):not(.hero),:root:not([data-theme="light"]) .alt{background:var(--paper)}:root:not([data-theme="light"]) .tmq .quote:nth-child(even),:root:not([data-theme="light"]) .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}:root:not([data-theme="light"]) .qs li::before,:root:not([data-theme="light"]) .fbadges span{background:#0E3C66}}
+:root[data-theme="dark"] section:not(.alt):not(.dark):not(.hero),:root[data-theme="dark"] .alt{background:var(--paper)}
+:root[data-theme="dark"] .tmq .quote:nth-child(even),:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}
+:root[data-theme="dark"] .qs li::before,:root[data-theme="dark"] .fbadges span{background:#0E3C66}
 </style>
 </head>
 <body>
