@@ -1301,6 +1301,31 @@ html:root body .menu .btn:hover,html:root body .menu .btn.primary:hover{backgrou
 @media (max-width:420px){html:root body .menu .btn{padding:.55rem .75rem;font-size:.6rem;letter-spacing:.06em}.brand img{height:42px}}
 /* text on yellow stays dark */
 html:root body .btn.primary,.stage-badge.b1,.medal,.fcta{color:#16324A}
+
+/* header nav: one line (scrolls sideways on small screens), CTA pinned at the right end */
+@media (max-width:1040px){
+  html:root body .menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.4rem;padding-bottom:.15rem}
+  html:root body .menu::-webkit-scrollbar{display:none}
+  html:root body .menu li{flex:none}
+  html:root body .menu li:has(.btn){position:sticky;top:auto;right:0;margin-left:auto;padding-left:.6rem;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 22%)}
+  html:root body .menu a,html:root body .menu a[aria-current="page"]{background:#000;border:1px solid #000;color:#fff;box-shadow:none;padding:.55rem .95rem;font-size:.82rem;white-space:nowrap}
+  html:root body .menu a[aria-current="page"]{color:#FFDE59;font-weight:700}
+  html:root body .menu a[aria-current="page"]::after{display:none}
+  html:root body .menu .btn{min-height:0;padding:.55rem 1rem;font-size:.7rem}
+}
+
+/* phones: CTA on the logo row, links in one sliding row */
+@media (max-width:640px){
+  html:root body .menu li:has(.btn){position:absolute;top:.75rem;right:max(16px,env(safe-area-inset-right,0px));padding:0;background:none;margin:0}
+}
+@media (min-width:641px) and (max-width:1040px){html:root body .menu li:has(.btn){align-self:center}}
+/* hero photo is an uploadable slot */
+.ph.hero-photo{aspect-ratio:auto;max-width:none;display:block;border:0;box-shadow:none;background:url("assets/hero-graduates.jpg") 60% 50%/cover no-repeat}
+.ph.hero-photo::before{display:none}
+.ph.hero-photo.has-media{background:#0b1d33}
+.ph.hero-photo .ph-media{object-fit:cover;object-position:50% 30%}
+body.admin .ph.hero-photo .ph-tools{top:1rem;right:1rem;left:auto}
+body.admin .ph.hero-photo .ph-tools button[data-act="yt"]{display:none}
 </style>
 </head>
 <body>
@@ -1329,7 +1354,7 @@ html:root body .btn.primary,.stage-badge.b1,.medal,.fcta{color:#16324A}
 <!-- ============ HOME ============ -->
 <div class="view" id="v-home" data-view="home">
   <section class="hero has-bgvid">
-    <div class="hero-photo" role="img" aria-label="Graduates throwing their caps in the air at sunset"></div>
+    <div class="ph hero-photo" data-slot-fixed="hero-photo" role="img" aria-label="Graduates at their graduation"></div>
     <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
     <div class="bg-tools" id="bg-tools">
       <span class="lbl">Background video</span>
