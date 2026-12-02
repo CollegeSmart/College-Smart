@@ -1269,6 +1269,25 @@ html:root body #v-home .hero h1 .h1-script{color:#004884}
 @keyframes captoss{0%,100%{translate:0 0}50%{translate:0 -10px}}
 /* better script, yellow */
 .h1-script,html:root body #v-home .hero h1 .h1-script{font-family:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;font-weight:400;font-size:1.55em;line-height:1;color:#FEB800;margin-top:.05em;text-shadow:0 1px 0 rgba(0,40,80,.18),0 2px 10px rgba(254,184,0,.18)}
+
+/* hero stock photo (CC0, "Malacca graduates" by Baim Hanif via Unsplash/Wikimedia Commons) */
+#v-home .hero{position:relative;overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:46%;background:url("assets/hero-graduates.jpg") 60% 50%/cover no-repeat;border-bottom-left-radius:48px;z-index:0}
+#v-home .hero>.wrap{position:relative;z-index:1}
+#v-home .hero .hero-art{display:none}
+#v-home .hero .media{min-height:440px}
+#v-home .hero .float.f1{left:auto;right:58%;top:18%}
+#v-home .hero .float.f2{right:4%;bottom:10%}
+@media (max-width:900px){
+  .hero-photo{position:relative;width:auto;height:260px;margin:-1rem max(16px,env(safe-area-inset-right,0px)) 1.6rem max(16px,env(safe-area-inset-left,0px));border-radius:24px}
+  #v-home .hero .media{min-height:0;display:flex;gap:.8rem;flex-wrap:wrap}
+  #v-home .hero .float{position:static}
+}
+/* header buttons: black with white text */
+html:root body .menu .btn,html:root body .menu .btn.primary{background:#000;border-color:#000;color:#fff;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+html:root body .menu .btn:hover,html:root body .menu .btn.primary:hover{background:#222;border-color:#222;color:#fff}
+@media (max-width:1040px){html:root body .menu a{background:#000;border-color:#000;color:#fff}html:root body .menu a[aria-current="page"]{background:#FEB800;border-color:#FEB800;color:#000}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .menu .btn{background:#000;color:#fff}}
 </style>
 </head>
 <body>
@@ -1297,6 +1316,7 @@ html:root body #v-home .hero h1 .h1-script{color:#004884}
 <!-- ============ HOME ============ -->
 <div class="view" id="v-home" data-view="home">
   <section class="hero has-bgvid">
+    <div class="hero-photo" role="img" aria-label="Graduates throwing their caps in the air at sunset"></div>
     <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
     <div class="bg-tools" id="bg-tools">
       <span class="lbl">Background video</span>
