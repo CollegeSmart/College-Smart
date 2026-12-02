@@ -9,7 +9,7 @@
 <meta name="description" content="College Smart is a boutique career and college counselling organisation guiding students from India, Singapore and Dubai to best-fit universities worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap">
 <style>
 /* Layout: edtech-platform look — navy→brand-blue gradient heroes, white content bands with soft rounded cards, yellow reserved for primary actions and highlights. Montserrat throughout. */
 :root{
@@ -1247,6 +1247,14 @@ html:root body #v-home p,html:root body #v-home li,html:root body #v-home .lead,
 html:root body #v-home .stat .n,html:root body #v-home .q-who cite,html:root body #v-home cite,html:root body #v-home .dark .xs li,html:root body #v-home .float b,html:root body #v-home .qs li,html:root body #v-home .book-points li b,html:root body #v-home .author-line b{color:#000!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark){--ink:#F3EEE2;--muted:#C9D2DA}:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) h2,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) h3,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) p,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) li,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) cite{color:#F3EEE2!important}}
 :root[data-theme="dark"] #v-home section:not(.hero):not(.dark) h2,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) h3,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) p,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) li,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) cite{color:#F3EEE2!important}
+
+/* hero: calligraphic "without the chaos", no underline */
+html:root body #v-home .hero h1 em{text-decoration:none}
+.h1-script{display:block;font-family:"Dancing Script","Segoe Script","Brush Script MT",cursive;font-weight:700;font-size:1.32em;line-height:1.05;letter-spacing:0;color:#004884;margin-top:.12em}
+html:root body #v-home .hero h1 .h1-script{color:#004884}
+.hero.bg-on .h1-script,html:root body #v-home .hero.bg-on h1 .h1-script{color:#FEB800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .h1-script{color:#9DC7EE}}
+:root[data-theme="dark"] .h1-script{color:#9DC7EE}
 </style>
 </head>
 <body>
@@ -1285,7 +1293,7 @@ html:root body #v-home .stat .n,html:root body #v-home .q-who cite,html:root bod
     <div class="wrap hero-grid">
       <div class="stack" style="gap:1.4rem">
         <div class="stars"><span aria-label="5 out of 5 stars">★★★★★</span> Loved by 1000+ families</div>
-        <h1>Helping students get into their <em>dream universities</em>, without the chaos.</h1>
+        <h1>Helping students get into their <em>dream universities</em>, <span class="h1-script">without the chaos.</span></h1>
         <p class="lead">Full clarity, from stream and career choice to the final admit. We guide a select number of students each year from India, Singapore and Dubai to the universities that fit them best.</p>
         <div class="btn-row">
           <a class="btn primary" href="#book">Book your clarity session</a>
