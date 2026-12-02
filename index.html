@@ -1183,6 +1183,43 @@ section:not(.alt):not(.dark):not(.hero){background:linear-gradient(180deg,#FFFFF
 :root[data-theme="dark"] section:not(.alt):not(.dark):not(.hero),:root[data-theme="dark"] .alt{background:var(--paper)}
 :root[data-theme="dark"] .tmq .quote:nth-child(even),:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}
 :root[data-theme="dark"] .qs li::before,:root[data-theme="dark"] .fbadges span{background:#0E3C66}
+
+/* ================= PLAIN #B6E4FF, NO GRADIENTS ================= */
+header.site{background:#004884}
+html:root body .hero,html:root body .dark,html:root body .stats{background:#B6E4FF;color:#003A6B}
+.hero::before,.hero::after,.dark::before,.dark::after{display:none!important}
+html:root body .hero h1,html:root body .dark h2,html:root body .dark h3{color:#003A6B}
+html:root body .hero h1 em{color:#004884}
+html:root body .hero .lead,html:root body .hero .muted,html:root body .dark .lead,html:root body .dark .muted,html:root body .dark p{color:#1E4E7A}
+html:root body .hero .eyebrow,html:root body .dark .eyebrow{color:#004884}
+html:root body .stars{background:#fff;border-color:#9ACFEF;color:#1E4E7A}
+html:root body .hero .ph{background:#fff;border:1px solid #9ACFEF;box-shadow:0 20px 50px -20px rgba(0,72,132,.35)}
+html:root body .hero .ph::before{filter:none;opacity:.45}
+html:root body .hero .btn.ghost,html:root body .dark .btn.ghost{color:#004884;border-color:#004884;background:transparent}
+html:root body .hero .btn.ghost:hover,html:root body .dark .btn.ghost:hover{background:#004884;color:#fff}
+html:root body .stats{border:0;box-shadow:none}
+html:root body .stat .n{color:#004884!important}
+html:root body .stat .l{color:#1E4E7A}
+html:root body .stat+.stat::before{background:rgba(0,72,132,.2)}
+html:root body .dark .xs li{background:#fff;border-color:#9ACFEF;color:#003A6B}
+html:root body .dark .xs li::before{background:#FDECEA;color:#C0392B}
+html:root body .medal{box-shadow:none}
+/* light sections: plain */
+section:not(.alt):not(.dark):not(.hero){background:#fff}
+.alt{background:#FFF9ED}
+.tmq .quote:nth-child(even),.tgrid .quote:nth-child(even){background:#B6E4FF;border-color:#9ACFEF}
+.quote .q-av,.quote .q-av:not(.has-media),body.admin .quote .q-av,body.admin .quote .q-av:not(.has-media){background:#004884}
+.fw-row .L,.sbook .by::before{background:#004884}
+.fcta{background:#FEB800}
+/* hero with uploaded background video keeps white text on a plain blue overlay */
+html:root body .hero.bg-on h1,html:root body .hero.bg-on .lead{color:#fff}
+html:root body .hero.bg-on h1 em{color:#FEB800}
+.hero.bg-on .hero-bg::after{background:rgba(0,58,107,.72)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section:not(.alt):not(.dark):not(.hero),:root:not([data-theme="light"]) .alt{background:var(--paper)}:root:not([data-theme="light"]) .tmq .quote:nth-child(even),:root:not([data-theme="light"]) .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}}
+:root[data-theme="dark"] section:not(.alt):not(.dark):not(.hero),:root[data-theme="dark"] .alt{background:var(--paper)}
+:root[data-theme="dark"] .tmq .quote:nth-child(even),:root[data-theme="dark"] .tgrid .quote:nth-child(even){background:#0E3C66;border-color:#1D4F7E}
+html:root body .stats{background:#fff;border:1px solid #9ACFEF;box-shadow:0 14px 30px -18px rgba(0,72,132,.4)}
+html:root body .hero h1 em{color:#004884;text-decoration:underline;text-decoration-color:#FEB800;text-decoration-thickness:.12em;text-underline-offset:.14em}
 </style>
 </head>
 <body>
