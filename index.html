@@ -1145,6 +1145,7 @@ footer.site .fgrid h4{color:#2F5A7D}
 @media (prefers-color-scheme: dark){html:root:not([data-theme="light"]) body .hero h1 em{color:#FFD34D}html:root:not([data-theme="light"]) body .hero .ph{background:rgba(255,249,237,.06)}}
 html:root[data-theme="dark"] body .hero h1 em{color:#FFD34D}
 html:root[data-theme="dark"] body .hero .ph{background:rgba(255,249,237,.06)}
+.cal-off{display:none!important}
 </style>
 </head>
 <body>
@@ -1928,7 +1929,7 @@ html:root[data-theme="dark"] body .hero .ph{background:rgba(255,249,237,.06)}
         <h1>Your future deserves clarity. <em>Let's find it together.</em></h1>
         <p class="lead">Every student has a different story, different ambitions and a different path ahead. The first step towards the right college and career decisions is understanding you.</p>
         <p class="lead">Tell us where you are, where you want to go, and we'll show you how we can help you get there.</p>
-        <div class="stack" style="gap:.4rem">
+        <div class="stack cal-off" style="gap:.4rem" hidden>
           <span class="eyebrow">Prefer to pick a time now?</span>
           <a class="btn ghost" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Open Calendly ↗</a>
         </div>
@@ -2046,7 +2047,7 @@ html:root[data-theme="dark"] body .hero .ph{background:rgba(255,249,237,.06)}
       </div>
       <div class="btn-row">
         <a class="btn primary" href="#book">Book a Clarity Session</a>
-        <a class="btn ghost" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Pick a time ↗</a>
+        <a class="btn ghost cal-off" href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener" hidden tabindex="-1" aria-hidden="true">Pick a time ↗</a>
       </div>
     </div>
     <div class="fgrid">
@@ -2064,7 +2065,7 @@ html:root[data-theme="dark"] body .hero .ph{background:rgba(255,249,237,.06)}
       </div>
       <div>
         <h4>Get started</h4>
-        <ul><li><a href="#book">Book a clarity session</a></li><li><a href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener">Schedule a meeting ↗</a></li><li><a href="#home" data-jump="book-section">Clarity to Career book</a></li><li><a href="#workshops">Upcoming workshops</a></li></ul>
+        <ul><li><a href="#book">Book a clarity session</a></li><li class="cal-off" hidden><a href="https://calendly.com/navya_mehta/introductory-meeting-clone" target="_blank" rel="noopener" tabindex="-1">Schedule a meeting ↗</a></li><li><a href="#home" data-jump="book-section">Clarity to Career book</a></li><li><a href="#workshops">Upcoming workshops</a></li></ul>
       </div>
       <div>
         <h4>Talk to us</h4>
