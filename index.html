@@ -9,7 +9,7 @@
 <meta name="description" content="College Smart is a boutique career and college counselling organisation guiding students from India, Singapore and Dubai to best-fit universities worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
 <style>
 /* Layout: edtech-platform look — navy→brand-blue gradient heroes, white content bands with soft rounded cards, yellow reserved for primary actions and highlights. Montserrat throughout. */
 :root{
@@ -1255,6 +1255,20 @@ html:root body #v-home .hero h1 .h1-script{color:#004884}
 .hero.bg-on .h1-script,html:root body #v-home .hero.bg-on h1 .h1-script{color:#FEB800}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .h1-script{color:#9DC7EE}}
 :root[data-theme="dark"] .h1-script{color:#9DC7EE}
+
+/* hero: graduate illustration instead of video; no background video */
+#v-home .hero .media .ph{display:none!important}
+#bg-tools,.hero-bg{display:none!important}
+.hero-art{position:relative;max-width:520px;margin-inline:auto}
+.hero-art svg{width:100%;height:auto;display:block}
+#v-home .hero .float.f1{left:-.5rem;top:30%}
+#v-home .hero .float.f2{right:-.5rem;bottom:22%}
+@media (max-width:900px){.hero-art{max-width:380px}}
+@media (prefers-reduced-motion:no-preference){.hero-art svg>g:first-of-type{animation:confetti 6s ease-in-out infinite alternate}.hero-art svg>g:nth-of-type(2){transform-box:fill-box;animation:captoss 4s ease-in-out infinite}}
+@keyframes confetti{to{transform:translateY(8px)}}
+@keyframes captoss{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* better script, yellow */
+.h1-script,html:root body #v-home .hero h1 .h1-script{font-family:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;font-weight:400;font-size:1.55em;line-height:1;color:#FEB800;margin-top:.05em;text-shadow:0 1px 0 rgba(0,40,80,.18),0 2px 10px rgba(254,184,0,.18)}
 </style>
 </head>
 <body>
@@ -1303,6 +1317,70 @@ html:root body #v-home .hero h1 .h1-script{color:#004884}
       <div class="media">
       <div class="float f1"><b>99%</b>Admission rate</div>
       <div class="float f2"><b>$4.59M</b>Scholarships won</div>
+      <div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" role="img" aria-label="Illustration of a student graduating in a cap and gown">
+  <defs>
+    <linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B5A9E"/><stop offset="1" stop-color="#004884"/></linearGradient>
+  </defs>
+  <!-- backdrop -->
+  <circle cx="270" cy="300" r="225" fill="#D7EEFF"/>
+  <circle cx="270" cy="300" r="170" fill="#C3E5FD"/>
+  <!-- confetti -->
+  <g>
+    <rect x="70" y="120" width="14" height="6" rx="3" fill="#FEB800" transform="rotate(-25 77 123)"/>
+    <rect x="430" y="90" width="16" height="6" rx="3" fill="#004884" transform="rotate(30 438 93)"/>
+    <rect x="455" y="250" width="12" height="5" rx="2.5" fill="#FEB800" transform="rotate(60 461 252)"/>
+    <rect x="60" y="330" width="12" height="5" rx="2.5" fill="#5C93C8" transform="rotate(15 66 332)"/>
+    <circle cx="120" cy="70" r="6" fill="#5C93C8"/>
+    <circle cx="470" cy="170" r="5" fill="#FEB800"/>
+    <circle cx="40" cy="230" r="5" fill="#FEB800"/>
+    <circle cx="400" cy="40" r="4" fill="#5C93C8"/>
+    <path d="M460 360l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FEB800"/>
+    <path d="M95 175l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z" fill="#FEB800"/>
+  </g>
+  <!-- tossed cap -->
+  <g transform="rotate(-18 120 40)">
+    <path d="M70 40l50-20 50 20-50 20z" fill="#0A2F52"/>
+    <path d="M95 48v14c0 6 50 6 50 0V48l-25 10z" fill="#123E68"/>
+    <path d="M120 40l28 10v22" stroke="#FEB800" stroke-width="3" fill="none"/>
+    <circle cx="148" cy="74" r="4" fill="#FEB800"/>
+  </g>
+  <!-- gown body -->
+  <path d="M170 560 L195 330 Q270 300 345 330 L370 560 Z" fill="url(#gown)"/>
+  <!-- stole -->
+  <path d="M238 318 L225 560 L252 560 L262 322 Z" fill="#FEB800"/>
+  <path d="M302 318 L315 560 L288 560 L278 322 Z" fill="#FEB800"/>
+  <!-- left arm down -->
+  <path d="M198 338 Q160 420 175 500 L205 498 Q200 430 222 360 Z" fill="#0B5A9E"/>
+  <circle cx="190" cy="503" r="15" fill="#C98B62"/>
+  <!-- right arm raised with diploma -->
+  <path d="M342 338 Q400 290 410 200 L382 194 Q372 270 318 330 Z" fill="#0B5A9E"/>
+  <circle cx="398" cy="186" r="15" fill="#C98B62"/>
+  <g transform="rotate(-35 398 175)">
+    <rect x="360" y="166" width="78" height="18" rx="9" fill="#FFFFFF" stroke="#E3EEF7"/>
+    <rect x="393" y="164" width="10" height="22" fill="#FEB800"/>
+  </g>
+  <!-- neck + collar -->
+  <rect x="255" y="270" width="30" height="40" rx="10" fill="#B97B54"/>
+  <path d="M235 310 L270 345 L305 310 L290 300 L270 318 L250 300 Z" fill="#FFFFFF"/>
+  <!-- head -->
+  <path d="M222 205 Q220 150 270 145 Q322 150 318 210 Q320 260 300 278 L240 278 Q220 255 222 205Z" fill="#1E1A17"/>
+  <ellipse cx="270" cy="222" rx="42" ry="50" fill="#C98B62"/>
+  <path d="M228 205 Q235 165 272 168 Q310 170 314 205 Q300 186 272 186 Q244 186 228 205Z" fill="#1E1A17"/>
+  <ellipse cx="228" cy="226" rx="7" ry="10" fill="#B97B54"/>
+  <ellipse cx="312" cy="226" rx="7" ry="10" fill="#B97B54"/>
+  <!-- face -->
+  <path d="M252 222 q6 -5 12 0" stroke="#1E1A17" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M276 222 q6 -5 12 0" stroke="#1E1A17" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M256 246 q14 12 28 0" stroke="#7A3B26" stroke-width="3.5" fill="#FFFFFF" stroke-linecap="round"/>
+  <circle cx="248" cy="238" r="6" fill="#E59A86" opacity=".5"/>
+  <circle cx="292" cy="238" r="6" fill="#E59A86" opacity=".5"/>
+  <!-- mortarboard on head -->
+  <path d="M200 170 L270 140 L340 170 L270 198 Z" fill="#0A2F52"/>
+  <path d="M232 178 v20 c0 10 76 10 76 0 v-20 l-38 14 z" fill="#123E68"/>
+  <circle cx="270" cy="169" r="4" fill="#FEB800"/>
+  <path d="M270 169 L330 180 L332 212" stroke="#FEB800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M326 210 h12 l-2 18 h-8 z" fill="#FEB800"/>
+</svg></div>
       <div class="ph">
         <a class="play" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener" aria-label="Watch the College Smart story on YouTube"></a>
         <div class="tag"><b>Video</b>An Indian student studying at a global university</div>
@@ -2541,7 +2619,7 @@ html:root body #v-home .hero h1 .h1-script{color:#004884}
   slots['hero-bg']=heroBg;
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function renderHeroBg(){
-    heroBg.innerHTML='';var row=media['hero-bg'];heroBg.parentNode.classList.toggle('bg-on',!!row);if(!row)return;
+    heroBg.innerHTML='';heroBg.parentNode.classList.remove('bg-on');return;var row=media['hero-bg'];
     var node;
     if(row.kind==='video'){node=document.createElement('video');node.muted=true;node.defaultMuted=true;node.loop=true;node.playsInline=true;node.setAttribute('playsinline','');node.setAttribute('muted','');node.preload='auto';node.autoplay=!reduceMotion;node.src=row.url;
       if(!reduceMotion){var tryPlay=function(){var pr=node.play();if(pr&&pr.catch)pr.catch(function(){})};node.addEventListener('canplay',tryPlay,{once:true});tryPlay()}}
