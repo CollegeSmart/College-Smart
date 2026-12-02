@@ -1238,6 +1238,15 @@ html:root body .menu a:hover,html:root body .menu a[aria-current="page"]{color:#
 html:root body .hero,html:root body .dark{background:#EEF8FF}
 .tmq .quote:nth-child(even),.tgrid .quote:nth-child(even){background:#EEF8FF;border-color:#D6ECFB}
 html:root body .stats,html:root body .stars,html:root body .hero .ph,html:root body .dark .xs li{border-color:#D6ECFB}
+
+/* Home page: black text */
+#v-home{--ink:#000;--muted:#333}
+html:root body #v-home h1,html:root body #v-home h2,html:root body #v-home h3,html:root body #v-home .hero h1,html:root body #v-home .dark h2,html:root body #v-home .dark h3{color:#000}
+html:root body #v-home .hero h1 em{color:#000}
+html:root body #v-home p,html:root body #v-home li,html:root body #v-home .lead,html:root body #v-home .muted,html:root body #v-home .hero .lead,html:root body #v-home .dark .lead,html:root body #v-home .dark p,html:root body #v-home .stat .l,html:root body #v-home .q-role,html:root body #v-home .stars{color:#222}
+html:root body #v-home .stat .n,html:root body #v-home .q-who cite,html:root body #v-home cite,html:root body #v-home .dark .xs li,html:root body #v-home .float b,html:root body #v-home .qs li,html:root body #v-home .book-points li b,html:root body #v-home .author-line b{color:#000!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark){--ink:#F3EEE2;--muted:#C9D2DA}:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) h2,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) h3,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) p,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) li,:root:not([data-theme="light"]) #v-home section:not(.hero):not(.dark) cite{color:#F3EEE2!important}}
+:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) h2,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) h3,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) p,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) li,:root[data-theme="dark"] #v-home section:not(.hero):not(.dark) cite{color:#F3EEE2!important}
 </style>
 </head>
 <body>
