@@ -1393,6 +1393,24 @@ html:root body .menu-panel .menu a[aria-current="page"]::after{content:"●";col
 @media (prefers-reduced-motion:reduce){html:root body .menu-panel{animation:none}}
 @media (min-width:900px){html:root body .menu-panel .menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:561px) and (max-width:899px){html:root body .menu-panel .menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ================= COMPACT DROPDOWN MENU ================= */
+html:root body .menu-panel{left:auto;right:max(16px,calc((100% - var(--wrap))/2 + 16px));top:calc(100% - 6px);width:260px;padding:.5rem;border:1px solid #E8E8E8;border-radius:16px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.04),0 18px 40px -12px rgba(0,0,0,.22);animation:menu-drop .18s ease}
+html:root body .menu-panel .menu,html:root body .menu-panel .menu[style]{display:flex!important;flex-direction:column;gap:2px;grid-template-columns:none!important;max-width:none}
+html:root body .menu-panel .menu li:last-child{display:none}
+html:root body .menu-panel .menu a{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;padding:.7rem .9rem;border:0;border-radius:10px;background:transparent;color:#111;font:500 .92rem/1.2 var(--body)}
+html:root body .menu-panel .menu a::after{content:"";display:none}
+html:root body .menu-panel .menu a:hover{background:#F4F4F4;color:#000}
+html:root body .menu-panel .menu a[aria-current="page"]{background:#F4F4F4;color:#000;font-weight:700}
+html:root body .menu-panel .menu a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFDE59;box-shadow:0 0 0 2px #000;flex:none}
+html:root body .menu-panel .menu a:not([aria-current="page"])::before{content:"";width:6px;flex:none}
+.hdr-menu,.hdr-cta{height:42px}
+.hdr-menu{padding:0 1rem;font-size:.72rem}
+.hdr-cta{padding:0 1.15rem;font-size:.7rem}
+@media (max-width:560px){html:root body .menu-panel{width:auto;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px))}.hdr-menu{width:42px}}
+html:root body .menu-panel .menu{align-items:stretch!important;text-align:left}
+html:root body .menu-panel .menu li{width:100%;display:block}
+html:root body .menu-panel .menu a{width:100%;box-sizing:border-box;text-align:left;justify-content:flex-start!important}
 </style>
 </head>
 <body>
