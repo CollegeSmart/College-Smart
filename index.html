@@ -1592,6 +1592,33 @@ a.vid>span{display:none!important}
 a.vid .ph{cursor:pointer}
 .ph-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:6;background:#000}
 .ph.playing .play,.ph.playing .tag{display:none!important}
+.yt-fallback{display:block;margin-top:.5rem;font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:underline}
+a.vid>span.yt-fallback{display:block!important;margin-top:0;cursor:pointer}
+
+/* YouTube video wall */
+.yt-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:-1.5rem 0 2rem}
+.yt-sub{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.4rem;border-radius:999px;background:#000;color:#fff;font:700 .78rem/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s}
+.yt-sub:hover{transform:translateY(-2px)}
+.yt-sub[hidden]{display:none}
+body.admin .yt-sub[hidden]{display:inline-flex;opacity:.45}
+.yt-admin{display:none;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center;width:100%}
+body.admin .yt-admin{display:flex}
+.yt-admin input{max-width:340px;flex:1 1 220px}
+.yt-admin button{border-radius:999px;padding:.55rem 1rem;background:#FFDE59;border:0;font-weight:700;cursor:pointer}
+#yt-ch-st{font-size:.8rem;width:100%;text-align:center}
+html:root body .yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+@media (max-width:900px){html:root body .yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){html:root body .yt-grid{grid-template-columns:1fr}}
+.yt-grid a.vid .ph{aspect-ratio:16/9}
+body:not(.admin) .yt-grid a.yt-extra:not(:has(.ph.has-media)){display:none}
+.yt-grid a.vid.yt-hide{display:none!important}
+.yt-more-row{display:flex;justify-content:center;margin-top:1.8rem}
+.yt-more-row[hidden]{display:none}
+.yt-more{border-radius:999px;padding:.95rem 1.8rem;background:#fff;color:#000;border:1.5px solid #000;font:700 .78rem/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.yt-more:hover{background:#000;color:#fff}
+body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";position:absolute;left:.8rem;bottom:.7rem;font-size:.75rem;font-weight:600;color:#555}
+.yt-feature{position:relative;aspect-ratio:16/9;max-width:960px;margin:0 auto 1.6rem;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+.yt-feature iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -1808,10 +1835,24 @@ a.vid .ph{cursor:pointer}
   <section class="alt">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Testimonials</span><h2>Hear it from parents and students</h2></div>
-      <div class="vids">
+      <div class="yt-bar"><a class="yt-sub" id="yt-sub" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.7 15.1V8.9L15.2 12z"/></svg>Subscribe on YouTube</a>
+        <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span></div></div>
+      <div class="yt-feature"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUzf5VlIHnkG5cPNGNCy2_FA&rel=0&modestbranding=1" title="Latest videos from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="vids yt-grid" id="yt-grid">
         <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
         <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-3" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-4" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-5" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-6" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-7" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-8" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-9" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-10" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-11" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
+        <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-12" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
       </div>
+      <div class="yt-more-row"><button type="button" class="yt-more" id="yt-more" aria-expanded="false">View more videos</button></div>
       <div class="tmq-wrap" id="home-quotes"></div>
     </div>
   </section>
@@ -2904,9 +2945,16 @@ a.vid .ph{cursor:pointer}
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
   function render(slot){
     if(slot==='hero-bg'){renderHeroBg();return}
+    if(slot==='yt-channel'){renderChannel();return}
+    if(/^yt-vid-/.test(slot))setTimeout(function(){window.ytGridUpdate&&window.ytGridUpdate()},0);
     var all=document.querySelectorAll('[data-slot="'+slot+'"]');
     if(all.length>1){all.forEach(function(e){renderEl(e,slot)});return}
     renderEl(slots[slot],slot);
+  }
+  function renderChannel(){
+    var row=media['yt-channel']||{url:'https://www.youtube.com/channel/UCzf5VlIHnkG5cPNGNCy2_FA'},a=document.getElementById('yt-sub');if(!a)return;
+    if(row&&row.url){var u=row.url;a.href=u+(u.indexOf('?')<0?'?':'&')+'sub_confirmation=1';a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}
+    var inp=document.getElementById('yt-ch');if(inp&&row)inp.value=row.url;
   }
   function renderEl(el,slot){
     if(!el)return;var row=media[slot];
@@ -2934,11 +2982,32 @@ a.vid .ph{cursor:pointer}
     ph.querySelectorAll('.ph-frame').forEach(function(x){x.remove()});
     var f=document.createElement('iframe');f.className='ph-frame';
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';
-    f.title='Video testimonial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';f.title='Video testimonial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
     ph.appendChild(f);ph.classList.add('playing');
+    var box=ph.closest('a.vid');
+    if(box&&!box.querySelector('.yt-fallback')){var fb=document.createElement('span');fb.className='yt-fallback';fb.setAttribute('role','link');fb.tabIndex=0;fb.dataset.yt=id;fb.textContent='Video not playing? Watch it on YouTube ↗';box.appendChild(fb)}
   }
+  (function(){
+    var g=document.getElementById('yt-grid'),mb=document.getElementById('yt-more');if(!g||!mb)return;
+    function visible(){return [].filter.call(g.querySelectorAll('a.vid'),function(a){return getComputedStyle(a).display!=='none'||a.classList.contains('yt-hide')})}
+    function update(){var open=g.classList.contains('show-all');[].forEach.call(g.querySelectorAll('a.vid'),function(a){a.classList.remove('yt-hide')});
+      var vis=visible();vis.forEach(function(a,i){if(!open&&i>=6)a.classList.add('yt-hide')});
+      mb.parentNode.hidden=vis.length<=6;mb.textContent=open?'Show fewer videos':'View more videos';mb.setAttribute('aria-expanded',String(open))}
+    mb.addEventListener('click',function(){g.classList.toggle('show-all');update();if(!g.classList.contains('show-all'))g.scrollIntoView({behavior:'smooth',block:'start'})});
+    window.ytGridUpdate=update;update();
+    renderChannel();
+    new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
+    var sv=document.getElementById('yt-ch-save');
+    sv.addEventListener('click',function(){var u=document.getElementById('yt-ch').value.trim(),st=document.getElementById('yt-ch-st');
+      if(!/^https:\/\/(www\.|m\.)?youtube\.com\/(@|channel\/|c\/|user\/)/i.test(u)){st.textContent='Paste a channel link like https://www.youtube.com/@yourchannel';return}
+      u=u.split('?')[0].replace(/\/+$/,'');st.textContent='Saving…';
+      fresh().then(function(){return req('/rest/v1/site_media?on_conflict=slot',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify([{slot:'yt-channel',kind:'youtube',url:u,storage_path:null}])})})
+        .then(function(d){media['yt-channel']=(d&&d[0])||{slot:'yt-channel',url:u};renderChannel();st.textContent='Saved. The Subscribe button now links to your channel.'})
+        .catch(function(e){st.textContent='Couldn\'t save: '+e.message})});
+  })();
   document.addEventListener('click',function(e){
     if(document.body.classList.contains('admin'))return;
+    var fbk=e.target.closest('.yt-fallback');if(fbk){e.preventDefault();window.open('https://youtu.be/'+fbk.dataset.yt,'_blank','noopener');return}
     var a=e.target.closest('a.vid,a.play');if(!a)return;
     var id=ytId(a.getAttribute('href')||'');if(!id)return;
     var ph=a.matches('a.vid')?a.querySelector('.ph'):a.closest('.ph');if(!ph)return;
