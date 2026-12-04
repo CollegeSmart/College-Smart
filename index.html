@@ -1586,6 +1586,12 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
 .av-swap:not(.has-media) .ph-tools button[data-act="rm"]{display:none}
 .av-swap .ph-tools .st{position:absolute;top:100%;left:0;white-space:nowrap;font-size:.7rem;line-height:1.2}
 .av-swap .ph-tools input[type=file]{position:absolute;left:0;top:0;width:1px!important;height:1px;padding:0;border:0;pointer-events:none}
+
+/* YouTube plays on the page */
+a.vid>span{display:none!important}
+a.vid .ph{cursor:pointer}
+.ph-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:6;background:#000}
+.ph.playing .play,.ph.playing .tag{display:none!important}
 </style>
 </head>
 <body>
@@ -2912,7 +2918,8 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
     if(play&&play.dataset.origHref===undefined)play.dataset.origHref=play.getAttribute('href')||'';
     if(anchor&&anchor.dataset.origHref)anchor.setAttribute('href',anchor.dataset.origHref);
     if(play&&play.dataset.origHref)play.setAttribute('href',play.dataset.origHref);
-    if(!row)return;
+    el.classList.remove('playing');el.querySelectorAll('.ph-frame').forEach(function(x){x.remove()});
+    if(!row){var did=anchor&&ytId(anchor.dataset.origHref||'');if(did){var th=document.createElement('img');th.src='https://i.ytimg.com/vi/'+did+'/hqdefault.jpg';th.alt='';th.loading='lazy';th.className='ph-media';th.onerror=function(){th.remove();el.classList.remove('has-media')};el.insertBefore(th,el.firstChild);el.classList.add('has-media')}return}
     var node;
     if(row.kind==='image'){node=document.createElement('img');node.src=row.url;node.alt=row.alt||'';node.loading='lazy'}
     else if(row.kind==='video'){node=document.createElement('video');node.src=row.url;node.controls=true;node.playsInline=true;node.preload='metadata';el.classList.add('has-file-video');if(anchor)anchor.removeAttribute('href')}
@@ -2921,6 +2928,22 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
       else{var a=document.createElement('a');a.className='play ph-ytlink';a.href=href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube');el.appendChild(a)}}
     if(!node)return;node.className='ph-media';el.insertBefore(node,el.firstChild);el.classList.add('has-media');
   }
+
+  /* --- play YouTube videos right on the page --- */
+  function playInline(ph,id){
+    ph.querySelectorAll('.ph-frame').forEach(function(x){x.remove()});
+    var f=document.createElement('iframe');f.className='ph-frame';
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.title='Video testimonial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    ph.appendChild(f);ph.classList.add('playing');
+  }
+  document.addEventListener('click',function(e){
+    if(document.body.classList.contains('admin'))return;
+    var a=e.target.closest('a.vid,a.play');if(!a)return;
+    var id=ytId(a.getAttribute('href')||'');if(!id)return;
+    var ph=a.matches('a.vid')?a.querySelector('.ph'):a.closest('.ph');if(!ph)return;
+    e.preventDefault();playInline(ph,id);
+  });
 
   /* --- admin tools on each photo/video box --- */
   var toolN=0;
@@ -2977,6 +3000,7 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
   /* --- build keys, then load what visitors should see --- */
   VIEWS.forEach(function(id){scan(document.getElementById(id),id)});
   scan(document.querySelector('footer.site'),'footer');
+  document.querySelectorAll('a.vid .ph[data-slot]').forEach(function(el){renderEl(el,el.dataset.slot)});
   /* hero background video */
   var heroBg=document.getElementById('hero-bg'),bgTools=document.getElementById('bg-tools');
   slots['hero-bg']=heroBg;
