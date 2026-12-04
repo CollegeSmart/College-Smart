@@ -1569,6 +1569,23 @@ html:root body .award-photo{aspect-ratio:1/1;width:100%;border-radius:20px;backg
 body:not(.admin) .award-photo:not(.has-media){display:none!important}
 html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-template-columns:auto 1fr}
 @media (max-width:900px){html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-template-columns:1fr}}
+
+/* replaceable book cover and founder photo */
+[data-swap].has-media>img:not(.ph-media){visibility:hidden}
+[data-swap] .ph-tools button[data-act="yt"],[data-swap] .ph-tools .yt{display:none!important}
+[data-swap="book-cover"] .ph-media{z-index:0;object-fit:cover;background:#fff}
+[data-swap="book-cover"] .ph-tools{flex-direction:column;align-items:stretch;top:auto;bottom:.5rem}
+.av-swap{position:relative;display:inline-block;flex:none;width:40px;height:40px;border-radius:50%;line-height:0}
+.author-line .av-swap{width:48px;height:48px}
+.av-swap .ph-media{border-radius:50%;z-index:1;box-shadow:0 0 0 2px var(--yellow)}
+.av-swap .ph-tools{inset:0;padding:0;gap:0;justify-content:center;align-items:center}
+.av-swap .ph-tools label.pick{position:absolute;inset:0;border-radius:50%;padding:0;font-size:0;background:rgba(0,0,0,.5);box-shadow:none;display:grid;place-items:center;min-height:0}
+.av-swap .ph-tools label.pick::after{content:"✎";font-size:.95rem;color:#fff;line-height:1}
+.av-swap .ph-tools button[data-act="rm"]{position:absolute;top:-8px;right:-8px;width:20px;height:20px;min-height:0;padding:0;border-radius:50%;font-size:0}
+.av-swap .ph-tools button[data-act="rm"]::after{content:"×";font-size:.85rem;line-height:1}
+.av-swap:not(.has-media) .ph-tools button[data-act="rm"]{display:none}
+.av-swap .ph-tools .st{position:absolute;top:100%;left:0;white-space:nowrap;font-size:.7rem;line-height:1.2}
+.av-swap .ph-tools input[type=file]{position:absolute;left:0;top:0;width:1px!important;height:1px;padding:0;border:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1820,10 +1837,10 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
     <div class="wrap bookwrap" id="book-section">
       <div class="book-stage">
         <div class="book3d" role="img" aria-label="Clarity to Career by Navya Mehta: book cover">
-          <div class="book3d-inner"><div class="book3d-front"><img src="assets/book-cover.jpg" alt="" width="720" height="1081" loading="lazy"></div></div>
+          <div class="book3d-inner"><div class="book3d-front" data-swap="book-cover"><img src="assets/book-cover.jpg" alt="" width="720" height="1081" loading="lazy"></div></div>
         </div>
         <div class="stage-badge b1"><b>₹600</b>Paperback</div>
-        <div class="stage-badge b2"><img src="assets/navya.jpg" alt="" width="40" height="40"><span><b>Navya Mehta</b>Founder, College Smart</span></div>
+        <div class="stage-badge b2"><span class="av-swap" data-swap="navya-photo"><img src="assets/navya.jpg" alt="" width="40" height="40"></span><span><b>Navya Mehta</b>Founder, College Smart</span></div>
       </div>
       <div class="stack" style="gap:1.2rem">
         <span class="eyebrow">The book by our founder</span>
@@ -1835,7 +1852,7 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
           <li><b>Build the right strategy.</b> A clear plan for top university admissions.</li>
           <li><b>Made for both of you.</b> Written for parents and students to read together.</li>
         </ul>
-        <div class="author-line"><img src="assets/navya.jpg" alt="Navya Mehta" width="48" height="48"><p><b>Navya Mehta</b> · Kelley School of Business graduate, award-winning counsellor and certified international career coach who has mentored 1000+ students.</p></div>
+        <div class="author-line"><span class="av-swap" data-swap="navya-photo"><img src="assets/navya.jpg" alt="Navya Mehta" width="48" height="48"></span><p><b>Navya Mehta</b> · Kelley School of Business graduate, award-winning counsellor and certified international career coach who has mentored 1000+ students.</p></div>
         <form class="formcard order-form" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="grid">
             <label>Name <span class="req">*</span><input id="o-name" name="name" required autocomplete="name"></label>
@@ -2533,10 +2550,10 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
     <div class="wrap bookwrap">
       <div class="book-stage">
         <div class="book3d" role="img" aria-label="Clarity to Career by Navya Mehta: book cover">
-          <div class="book3d-inner"><div class="book3d-front"><img src="assets/book-cover.jpg" alt="" width="720" height="1081" loading="lazy"></div></div>
+          <div class="book3d-inner"><div class="book3d-front" data-swap="book-cover"><img src="assets/book-cover.jpg" alt="" width="720" height="1081" loading="lazy"></div></div>
         </div>
         <div class="stage-badge b1"><b>₹600</b>Paperback</div>
-        <div class="stage-badge b2"><img src="assets/navya.jpg" alt="" width="40" height="40"><span><b>Navya Mehta</b>Founder, College Smart</span></div>
+        <div class="stage-badge b2"><span class="av-swap" data-swap="navya-photo"><img src="assets/navya.jpg" alt="" width="40" height="40"></span><span><b>Navya Mehta</b>Founder, College Smart</span></div>
       </div>
       <div class="stack" style="gap:1.2rem">
         <span class="eyebrow">Not ready to figure it all out?</span>
@@ -2846,6 +2863,7 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
       var k=prefix+':'+(n++);el.setAttribute('data-ek',k);keyed[k]=el;
     });
     root.querySelectorAll('.ph').forEach(function(el){if(el.closest('[data-gallery]'))return;var k=el.dataset.slotFixed||(prefix+':m'+(m++));el.setAttribute('data-slot',k);if(!slots[k])slots[k]=el;addTools(el,k)});
+    root.querySelectorAll('[data-swap]').forEach(function(el){var k=el.dataset.swap;el.setAttribute('data-slot',k);if(!slots[k])slots[k]=el;addTools(el,k)});
   }
   function clean(html){
     var t=document.createElement('template');t.innerHTML=String(html);
@@ -2905,9 +2923,10 @@ html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-templat
   }
 
   /* --- admin tools on each photo/video box --- */
+  var toolN=0;
   function addTools(el,slot){
     var t=document.createElement('div');t.className='ph-tools';
-    var fid='up-'+slot.replace(/[^a-z0-9]/gi,'-');
+    var fid='up-'+slot.replace(/[^a-z0-9]/gi,'-');if(document.getElementById(fid))fid+='-'+(++toolN);
     t.innerHTML='<label class="pick" for="'+fid+'">Upload photo / video</label><input type="file" id="'+fid+'" accept="image/*,video/mp4,video/webm,video/quicktime">'+
       '<button type="button" data-act="yt">YouTube link</button><button type="button" data-act="rm">Remove</button>'+
       '<div class="yt" hidden><input type="url" id="yt-'+fid+'" placeholder="Paste YouTube link"><button type="button" data-act="ytsave">Use link</button></div><div class="st" role="status"></div>';
