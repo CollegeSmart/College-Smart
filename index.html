@@ -1438,6 +1438,7 @@ html:root body .menu-panel .menu a::before,html:root body .menu-panel .menu a[ar
 @media (max-width:560px){html:root body .hdr-cta{height:42px;padding:0 1rem;font-size:.64rem;letter-spacing:.06em}.hdr-actions{gap:.5rem}html:root body .menu-panel{width:100%;left:0;right:0;padding-left:max(1.4rem,env(safe-area-inset-left,0px));padding-right:max(1.4rem,env(safe-area-inset-right,0px))}.drawer-logo{height:44px}}
 @media (prefers-reduced-motion:reduce){html:root body .menu-panel{animation:none}}
 html:root body header.site{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none;filter:none;contain:none;z-index:100}
+.quote.q-dup{display:none!important}
 </style>
 </head>
 <body>
@@ -2493,19 +2494,19 @@ html:root body header.site{backdrop-filter:none!important;-webkit-backdrop-filte
     ["Even when I was having a freakout at 1 AM, they would answer the calls or chat.","Nyssa Gupta, Student"],
     ["They helped me change my stream from engineering to business and shape my story around it.","Sanya Dhawan, Student"],
     ["I was giving up on my dream university. They made me push harder and I finally got in.","Khushi, Student"],
-    ["They helped me understand my strengths and weaknesses and discover the interests that led me to my major.","Abhir, Student"],
-    ["Even though I wasn't from Chandigarh, the process was very smooth and structured for me.","Amber, Student"],
-    ["When Navya ma'am wasn't available, the team made sure I wasn't lagging behind and kept me updated every time.","Amber, Student"],
+    ["They helped me understand my strengths and weaknesses and discover the interests that led me to my major. College Smart was there to support me at every step of the way.","Abhir, Student"],
+    ["Even though I wasn't from Chandigarh, the process was very smooth and structured for me.","Amber, Student",0,1],
+    ["Even though I wasn't from Chandigarh, the journey was very smooth and structured. We went through the process in a very chronological manner, and when Navya ma'am wasn't available, the team made sure I wasn't lagging behind and kept me updated every time.","Amber, Student"],
     ["They are just one call away.","Karan"],
     ["Helped me figure out what I wanted to do. Everything was made easy with them.","Kynaa, Student"],
     ["The College Smart team was just a text away.","Nandika, Student"],
-    ["College Smart was there to support me at every step of the way.","Abhir, Student"],
-    ["The journey was very smooth and structured. We went through the whole process in a very chronological manner.","Amber, Student"],
-    ["Very organised, very supportive.","College Smart family"],
-    ["They constantly push you to work harder.","College Smart family"]
+    ["College Smart was there to support me at every step of the way.","Abhir, Student",0,1],
+    ["The journey was very smooth and structured. We went through the whole process in a very chronological manner.","Amber, Student",0,1],
+    ["Very organised, very supportive. They constantly push you to work harder.","College Smart family"],
+    ["They constantly push you to work harder.","College Smart family",0,1]
   ];
   function ini(t){return t.split(', ')[0].split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
-  function q(arr,base,hidden){base=base||0;return arr.map(function(x,j){var i=base+j;return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
+  function q(arr,base,hidden){base=base||0;return arr.map(function(x,j){var i=base+j;return '<figure class="quote'+(x[3]?' q-dup':'')+'" style="margin:0"'+((hidden||x[3])?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
   (function(){var h=Math.ceil(quotes.length/2),r1=quotes.slice(0,h),r2=quotes.slice(h);
     function row(list,base,rev){return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(list.length*7)+'s">'+q(list,base)+q(list,base,true)+'</div></div>'}
     document.getElementById('home-quotes').innerHTML=row(r1,0,false)+row(r2,h,true);})();
