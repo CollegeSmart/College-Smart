@@ -1344,6 +1344,12 @@ html:root body .chips .chip:has(.flag):hover{transform:translateY(-6px);border-c
 :root[data-theme="dark"] .chips .chip:has(.flag){background:var(--card);border-color:#1D4A75;color:#F3EEE2}
 .chips .chip .flag{background-size:134% 100%!important;background-repeat:no-repeat}
 @media (max-width:520px){.chips:has(.flag){display:flex;flex-wrap:wrap;justify-content:center}html:root body .chips .chip:has(.flag){flex:0 0 calc((100% - 1.2rem)/3)}}
+
+/* one button shape everywhere: pill */
+html:root body .btn,html:root body .btn.primary,html:root body .btn.ghost,html:root body .menu .btn,html:root body .hero .btn,html:root body .fcta .btn{border-radius:999px}
+html:root body #v-home .hero .btn-row .btn{min-height:52px;padding:1rem 1.8rem;line-height:1}
+html:root body #v-home .hero .btn-row .btn.ghost{border-width:1.5px}
+@media (max-width:520px){html:root body #v-home .hero .btn-row{display:grid;grid-template-columns:1fr;gap:.7rem}html:root body #v-home .hero .btn-row .btn{width:100%}}
 </style>
 </head>
 <body>
