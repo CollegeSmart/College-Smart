@@ -1551,6 +1551,23 @@ html:root body .fw-row .L{background:#004884!important;color:#FFDE59}
 .hq-av{width:30px!important;height:30px!important;font-size:.62rem!important}
 /* letter boxes: site light blue */
 html:root body .fw-row .L{background:#EEF8FF!important;color:#000!important;border:1px solid #CFE6F8}
+
+/* light-blue accent boxes site-wide */
+html:root body .quote .q-av:not(.has-media),html:root body .quote .q-av,body.admin .quote .q-av:not(.has-media){background:#EEF8FF!important;border:1px solid #CFE6F8!important}
+html:root body .quote .q-av::after{color:#000!important}
+html:root body .sbook .by::before,html:root body .hq-av{background:#EEF8FF!important;color:#000!important;border:1px solid #CFE6F8}
+html:root body .ticks li::before,html:root body .book-points li::before,html:root body td:last-child::before{background:#EEF8FF!important;color:#000!important;border:1px solid #CFE6F8}
+html:root body .qs li::before{background:#EEF8FF!important;color:#000!important;border-color:#CFE6F8!important}
+html:root body .admit-tabs button[aria-pressed="true"]{background:#EEF8FF!important;color:#000!important;border-color:#9ACFEF!important}
+html:root body .opts input:checked+span{background:#EEF8FF!important;color:#000!important;border-color:#9ACFEF!important}
+
+/* award photo slot */
+html:root body .award{grid-template-columns:minmax(200px,280px) auto 1fr auto}
+html:root body .award-photo{aspect-ratio:4/3;width:100%;border-radius:20px;background-color:#fff;border:1px solid #CFE6F8;overflow:hidden}
+@media (max-width:900px){html:root body .award{grid-template-columns:1fr}html:root body .award-photo{max-width:420px}}
+body:not(.admin) .award-photo:not(.has-media){display:none!important}
+html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-template-columns:auto 1fr auto}
+@media (max-width:900px){html:root body:not(.admin) .award:has(.award-photo:not(.has-media)){grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1788,6 +1805,7 @@ html:root body .fw-row .L{background:#EEF8FF!important;color:#000!important;bord
 
   <section class="dark">
     <div class="wrap award">
+      <div class="ph award-photo" data-slot-fixed="award-photo" role="img" aria-label="College Smart receiving the India Education Award 2024"><div class="tag">Award photo</div></div>
       <div class="medal"><div><b>2024</b>AWARD</div></div>
       <div class="stack" style="gap:.6rem">
         <span class="eyebrow">India Education Awards 2024</span>
