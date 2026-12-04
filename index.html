@@ -1524,6 +1524,22 @@ html:root body .insta-grid>*{border-radius:18px}
 #v-admissions .hq-wrap .ph{aspect-ratio:5/4}
 #v-admissions .hq-wrap .ph .ph-media{object-position:50% 70%}
 @media (max-width:900px){.hq-card{margin:-2.2rem .8rem 0}#v-admissions .hq-wrap .ph{aspect-ratio:4/5}}
+
+/* shorter testimonial card, proportional to the photo */
+.hq-card{margin:-2rem 1.4rem 0 1.4rem!important;padding:1rem 1.2rem!important;border-radius:16px}
+.hq-card::before{font-size:3.4rem;right:.8rem}
+.hq-stars{font-size:.8rem;margin-bottom:.35rem}
+.hq-text{font-size:.92rem;font-weight:500;line-height:1.55}
+.hq-more{margin-top:.4rem;font-size:.82rem}
+.hq-more summary{cursor:pointer;color:#004884;font-weight:700;list-style:none}
+.hq-more summary::-webkit-details-marker{display:none}
+.hq-more summary::after{content:" ↓"}
+.hq-more[open] summary::after{content:" ↑"}
+.hq-full{margin-top:.5rem;color:#333;line-height:1.55}
+.hq-by{margin-top:.6rem;padding-top:.6rem}
+.hq-av{width:34px;height:34px;font-size:.7rem}
+/* framework letter boxes: logo blue */
+html:root body .fw-row .L{background:#004884!important;color:#FFDE59}
 </style>
 </head>
 <body>
@@ -2106,7 +2122,8 @@ html:root body .insta-grid>*{border-radius:18px}
         <div class="ph"><div class="tag"><b>Photo</b>Indian student at a top university overseas</div></div>
         <div class="hq-card" role="figure" aria-label="Testimonial from Ruchika Gulati, Kaashvi's mother">
           <div class="hq-stars" aria-hidden="true">★★★★★</div>
-          <div class="hq-text">“Thank you College Smart team for all the support and guidance that helped Kaashvi move towards her dream. She really wanted to see herself here since she was in class 9th. She got home a brochure of a fashion school from a counselling session held in her school and said this is my dream college. And here she is, with your support and hard work. We really want to see her happy and rising, and may she achieve everything she desires and deserves. Thank you so much.”</div>
+          <div class="hq-text">“She really wanted to see herself here since class 9th. And here she is, with your support and hard work. Thank you so much.”</div>
+          <details class="hq-more"><summary>Read full message</summary><div class="hq-full">“Thank you College Smart team for all the support and guidance that helped Kaashvi move towards her dream. She really wanted to see herself here since she was in class 9th. She got home a brochure of a fashion school from a counselling session held in her school and said this is my dream college. And here she is, with your support and hard work. We really want to see her happy and rising, and may she achieve everything she desires and deserves. Thank you so much.”</div></details>
           <div class="hq-by"><span class="hq-av" aria-hidden="true">RG</span><span><b>Ruchika Gulati</b><span class="hq-role">Kaashvi's mother</span></span></div>
         </div>
       </div>
