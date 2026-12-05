@@ -1622,6 +1622,7 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
 #yt-pl-st{font-size:.8rem;width:100%;text-align:center}
 .yt-admin input#yt-pl{margin-top:.4rem}
 .yt-feature iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html:root body .yt-grid a.vid.yt-old{display:none!important}
 </style>
 </head>
 <body>
@@ -1843,8 +1844,8 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
         <input type="url" id="yt-pl" placeholder="Paste the Voices of Clarity playlist link"><button type="button" id="yt-pl-save">Save playlist</button><span id="yt-pl-st" role="status"></span></div></div>
       <div class="yt-feature" id="yt-feature" hidden><iframe title="Voices of Clarity playlist from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="vids yt-grid" id="yt-grid">
-        <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
-        <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
+        <a class="vid yt-old" hidden aria-hidden="true" tabindex="-1" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
+        <a class="vid yt-old" hidden aria-hidden="true" tabindex="-1" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
         <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-3" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
         <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-4" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
         <a class="vid yt-extra"><div class="ph" data-slot-fixed="yt-vid-5" role="img" aria-label="Video testimonial"><span class="play" aria-hidden="true"></span></div></a>
