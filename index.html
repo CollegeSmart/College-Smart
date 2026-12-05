@@ -2986,7 +2986,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   function plId(u){var m=String(u||'').match(/[?&]list=([A-Za-z0-9_-]+)/);return m?m[1]:null}
   /* YouTube refuses to play inside previews and files opened from a computer, so link out there instead */
-  var CAN_EMBED=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/i.test(location.hostname);
+  var CAN_EMBED=true;
   function renderPlaylist(){
     var box=document.getElementById('yt-feature');if(!box)return;var row=media['yt-playlist']||{url:'https://www.youtube.com/playlist?list=PLiarHAATP8W3oOcgpdEyEY6ktacLEqBfH'},id=plId(row.url),f=box.querySelector('iframe'),pst=document.getElementById('yt-poster');
     if(!id){box.hidden=true;f.removeAttribute('src');return}
@@ -3025,7 +3025,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     f.referrerPolicy='strict-origin-when-cross-origin';f.title='Video testimonial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
     ph.appendChild(f);ph.classList.add('playing');
     var box=ph.closest('a.vid');
-    if(box&&!box.querySelector('.yt-fallback')){var fb=document.createElement('span');fb.className='yt-fallback';fb.setAttribute('role','link');fb.tabIndex=0;fb.dataset.yt=id;fb.textContent='Video not playing? Watch it on YouTube ↗';box.appendChild(fb)}
+
   }
   (function(){
     var g=document.getElementById('yt-grid'),mb=document.getElementById('yt-more');if(!g||!mb)return;
