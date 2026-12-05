@@ -1618,6 +1618,9 @@ body:not(.admin) .yt-grid a.yt-extra:not(:has(.ph.has-media)){display:none}
 .yt-more:hover{background:#000;color:#fff}
 body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";position:absolute;left:.8rem;bottom:.7rem;font-size:.75rem;font-weight:600;color:#555}
 .yt-feature{position:relative;aspect-ratio:16/9;max-width:960px;margin:0 auto 1.6rem;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+.yt-feature[hidden]{display:none}
+#yt-pl-st{font-size:.8rem;width:100%;text-align:center}
+.yt-admin input#yt-pl{margin-top:.4rem}
 .yt-feature iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
@@ -1836,8 +1839,9 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Testimonials</span><h2>Hear it from parents and students</h2></div>
       <div class="yt-bar"><a class="yt-sub" id="yt-sub" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.7 15.1V8.9L15.2 12z"/></svg>Subscribe on YouTube</a>
-        <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span></div></div>
-      <div class="yt-feature"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUzf5VlIHnkG5cPNGNCy2_FA&rel=0&modestbranding=1" title="Latest videos from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span>
+        <input type="url" id="yt-pl" placeholder="Paste the Voices of Clarity playlist link"><button type="button" id="yt-pl-save">Save playlist</button><span id="yt-pl-st" role="status"></span></div></div>
+      <div class="yt-feature" id="yt-feature" hidden><iframe title="Voices of Clarity playlist from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="vids yt-grid" id="yt-grid">
         <a class="vid" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
         <a class="vid" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
@@ -2946,6 +2950,7 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
   function render(slot){
     if(slot==='hero-bg'){renderHeroBg();return}
     if(slot==='yt-channel'){renderChannel();return}
+    if(slot==='yt-playlist'){renderPlaylist();return}
     if(/^yt-vid-/.test(slot))setTimeout(function(){window.ytGridUpdate&&window.ytGridUpdate()},0);
     var all=document.querySelectorAll('[data-slot="'+slot+'"]');
     if(all.length>1){all.forEach(function(e){renderEl(e,slot)});return}
@@ -2955,6 +2960,13 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
     var row=media['yt-channel']||{url:'https://www.youtube.com/channel/UCzf5VlIHnkG5cPNGNCy2_FA'},a=document.getElementById('yt-sub');if(!a)return;
     if(row&&row.url){var u=row.url;a.href=u+(u.indexOf('?')<0?'?':'&')+'sub_confirmation=1';a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}
     var inp=document.getElementById('yt-ch');if(inp&&row)inp.value=row.url;
+  }
+  function plId(u){var m=String(u||'').match(/[?&]list=([A-Za-z0-9_-]+)/);return m?m[1]:null}
+  function renderPlaylist(){
+    var box=document.getElementById('yt-feature');if(!box)return;var row=media['yt-playlist'],id=row&&plId(row.url),f=box.querySelector('iframe');
+    if(!id){box.hidden=true;f.removeAttribute('src');return}
+    var src='https://www.youtube-nocookie.com/embed/videoseries?list='+id+'&rel=0&modestbranding=1';if(f.getAttribute('src')!==src)f.setAttribute('src',src);box.hidden=false;
+    var inp=document.getElementById('yt-pl');if(inp)inp.value=row.url;
   }
   function renderEl(el,slot){
     if(!el)return;var row=media[slot];
@@ -2997,6 +3009,12 @@ body.admin .yt-extra .ph:not(.has-media)::after{content:"Add a YouTube link";pos
     window.ytGridUpdate=update;update();
     renderChannel();
     new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
+    document.getElementById('yt-pl-save').addEventListener('click',function(){var u=document.getElementById('yt-pl').value.trim(),st=document.getElementById('yt-pl-st');
+      if(!/youtube\.com|youtu\.be/i.test(u)||!plId(u)){st.textContent='Paste a playlist link, e.g. https://www.youtube.com/playlist?list=PL…';return}
+      st.textContent='Saving…';
+      fresh().then(function(){return req('/rest/v1/site_media?on_conflict=slot',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify([{slot:'yt-playlist',kind:'youtube',url:u,storage_path:null}])})})
+        .then(function(d){media['yt-playlist']=(d&&d[0])||{slot:'yt-playlist',url:u};renderPlaylist();st.textContent='Saved. The player now shows this playlist.'})
+        .catch(function(e){st.textContent='Couldn\'t save: '+e.message})});
     var sv=document.getElementById('yt-ch-save');
     sv.addEventListener('click',function(){var u=document.getElementById('yt-ch').value.trim(),st=document.getElementById('yt-ch-st');
       if(!/^https:\/\/(www\.|m\.)?youtube\.com\/(@|channel\/|c\/|user\/)/i.test(u)){st.textContent='Paste a channel link like https://www.youtube.com/@yourchannel';return}
