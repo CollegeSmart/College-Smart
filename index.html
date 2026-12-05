@@ -1645,6 +1645,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .yt-poster-t{display:grid;gap:.3rem;text-align:center;font-size:.9rem;color:rgba(255,255,255,.8)}
 .yt-poster-t b{font-size:clamp(1.3rem,3vw,2rem);color:#fff}
 .yt-feature iframe[hidden]{display:none}
+
+/* three playlist videos */
+.yt-src{position:absolute;left:-9999px;top:0;width:320px;height:180px;overflow:hidden}
+.yt-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:0 auto 1.6rem}
+.yt-three[hidden]{display:none}
+@media (max-width:900px){.yt-three{grid-template-columns:1fr;max-width:640px}}
+.yt-card .ph{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:0;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.yt-card .ph::before{display:none}
+.yt-card-play{position:absolute;inset:0;z-index:3;border:0;background:rgba(0,0,0,.12);cursor:pointer;display:grid;place-items:center;padding:0}
+.yt-card-play::before{content:"";width:68px;height:68px;border-radius:50%;background:#FFDE59;box-shadow:0 0 0 8px rgba(255,222,89,.25);transition:transform .2s}
+.yt-card-play::after{content:"";position:absolute;left:50%;top:50%;margin:-13px 0 0 -7px;border-left:20px solid #000;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.yt-card-play:hover::before{transform:scale(1.07)}
 </style>
 </head>
 <body>
@@ -1864,6 +1876,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="yt-bar"><a class="yt-sub" id="yt-sub" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.7 15.1V8.9L15.2 12z"/></svg>Subscribe on YouTube</a>
         <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span>
         <input type="url" id="yt-pl" placeholder="Paste the Voices of Clarity playlist link"><button type="button" id="yt-pl-save">Save playlist</button><span id="yt-pl-st" role="status"></span></div></div>
+      <div class="yt-three" id="yt-three" hidden></div>
+      <div class="yt-src" id="yt-src" aria-hidden="true"></div>
       <div class="yt-feature" id="yt-feature" hidden><a class="yt-poster" id="yt-poster" target="_blank" rel="noopener" hidden><span class="yt-poster-play" aria-hidden="true"></span><span class="yt-poster-t"><b>Voices of Clarity</b>Watch the playlist on YouTube ↗</span></a><iframe title="Voices of Clarity playlist from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="vids yt-grid" id="yt-grid">
         <a class="vid yt-old" hidden aria-hidden="true" tabindex="-1" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
@@ -2995,6 +3009,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     pst.hidden=true;f.hidden=false;
     var src='https://www.youtube-nocookie.com/embed/videoseries?list='+id+'&rel=0&modestbranding=1&loop=1';if(f.getAttribute('src')!==src)f.setAttribute('src',src);box.hidden=false;
     var inp=document.getElementById('yt-pl');if(inp)inp.value=row.url;
+    loadThree(id);
+  }
+  /* read the playlist with YouTube's player API and show its first 3 videos as cards */
+  var threeFor=null;
+  function loadThree(listId){
+    if(threeFor===listId)return;threeFor=listId;
+    function go(){
+      var host=document.getElementById('yt-src');host.innerHTML='<div id="yt-src-p"></div>';var tries=0;
+      new YT.Player('yt-src-p',{width:320,height:180,playerVars:{listType:'playlist',list:listId,rel:0},events:{onReady:function(e){
+        (function poll(){var ids=[];try{ids=e.target.getPlaylist()||[]}catch(x){}
+          if(!ids.length&&tries++<10){setTimeout(poll,600);return}
+          if(ids.length)showThree(ids.slice(0,3));
+          try{e.target.destroy()}catch(x){}host.innerHTML='';
+        })();
+      }}});
+    }
+    if(window.YT&&window.YT.Player){go();return}
+    var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)try{prev()}catch(x){}go()};
+    if(!document.getElementById('yt-api')){var sc=document.createElement('script');sc.id='yt-api';sc.src='https://www.youtube.com/iframe_api';sc.async=true;document.head.appendChild(sc)}
+  }
+  function showThree(ids){
+    var wrap=document.getElementById('yt-three');if(!wrap)return;
+    wrap.innerHTML=ids.map(function(v,i){return '<div class="yt-card"><div class="ph has-media" data-yt="'+v+'"><img class="ph-media" src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="Voices of Clarity video '+(i+1)+'" loading="lazy"><button type="button" class="yt-card-play" aria-label="Play video '+(i+1)+'"></button></div></div>'}).join('');
+    wrap.hidden=false;document.getElementById('yt-feature').hidden=true;
+    wrap.querySelectorAll('.yt-card-play').forEach(function(b){b.addEventListener('click',function(){var ph=b.closest('.ph');b.remove();playInline(ph,ph.dataset.yt)})});
   }
   function renderEl(el,slot){
     if(!el)return;var row=media[slot];
