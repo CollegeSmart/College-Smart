@@ -1637,6 +1637,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html:root body header.site .hdr-menu{width:40px;height:40px}
 }
 @media (max-width:760px){html:root body .team{grid-template-columns:minmax(0,1fr);gap:2rem}}
+.yt-poster{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1rem;text-decoration:none;color:#fff;background:radial-gradient(700px 400px at 70% 20%,rgba(0,72,132,.55),rgba(0,72,132,0) 60%),linear-gradient(160deg,#111 0%,#000 100%)}
+.yt-poster[hidden]{display:none}
+.yt-poster-play{width:84px;height:84px;border-radius:50%;background:#FFDE59;box-shadow:0 0 0 10px rgba(255,222,89,.2);position:relative;transition:transform .2s}
+.yt-poster-play::after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid #000;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.yt-poster:hover .yt-poster-play{transform:scale(1.06)}
+.yt-poster-t{display:grid;gap:.3rem;text-align:center;font-size:.9rem;color:rgba(255,255,255,.8)}
+.yt-poster-t b{font-size:clamp(1.3rem,3vw,2rem);color:#fff}
+.yt-feature iframe[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1856,7 +1864,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="yt-bar"><a class="yt-sub" id="yt-sub" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.7 15.1V8.9L15.2 12z"/></svg>Subscribe on YouTube</a>
         <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span>
         <input type="url" id="yt-pl" placeholder="Paste the Voices of Clarity playlist link"><button type="button" id="yt-pl-save">Save playlist</button><span id="yt-pl-st" role="status"></span></div></div>
-      <div class="yt-feature" id="yt-feature" hidden><iframe title="Voices of Clarity playlist from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="yt-feature" id="yt-feature" hidden><a class="yt-poster" id="yt-poster" target="_blank" rel="noopener" hidden><span class="yt-poster-play" aria-hidden="true"></span><span class="yt-poster-t"><b>Voices of Clarity</b>Watch the playlist on YouTube ↗</span></a><iframe title="Voices of Clarity playlist from College Smart on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="vids yt-grid" id="yt-grid">
         <a class="vid yt-old" hidden aria-hidden="true" tabindex="-1" href="https://youtu.be/nphv6sdXoq8" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Family testimonial</div></div><span>Watch on YouTube ↗</span></a>
         <a class="vid yt-old" hidden aria-hidden="true" tabindex="-1" href="https://youtu.be/FBfgNm5WyTo" target="_blank" rel="noopener"><div class="ph"><span class="play" aria-hidden="true"></span><div class="tag"><b>YouTube</b>Student testimonial</div></div><span>Watch on YouTube ↗</span></a>
@@ -2977,9 +2985,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var inp=document.getElementById('yt-ch');if(inp&&row)inp.value=row.url;
   }
   function plId(u){var m=String(u||'').match(/[?&]list=([A-Za-z0-9_-]+)/);return m?m[1]:null}
+  /* YouTube refuses to play inside previews and files opened from a computer, so link out there instead */
+  var CAN_EMBED=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/i.test(location.hostname);
   function renderPlaylist(){
-    var box=document.getElementById('yt-feature');if(!box)return;var row=media['yt-playlist']||{url:'https://www.youtube.com/playlist?list=PLiarHAATP8W3oOcgpdEyEY6ktacLEqBfH'},id=plId(row.url),f=box.querySelector('iframe');
+    var box=document.getElementById('yt-feature');if(!box)return;var row=media['yt-playlist']||{url:'https://www.youtube.com/playlist?list=PLiarHAATP8W3oOcgpdEyEY6ktacLEqBfH'},id=plId(row.url),f=box.querySelector('iframe'),pst=document.getElementById('yt-poster');
     if(!id){box.hidden=true;f.removeAttribute('src');return}
+    var inp0=document.getElementById('yt-pl');if(inp0)inp0.value=row.url;
+    if(!CAN_EMBED){f.hidden=true;f.removeAttribute('src');pst.href='https://www.youtube.com/playlist?list='+id;pst.hidden=false;box.hidden=false;return}
+    pst.hidden=true;f.hidden=false;
     var src='https://www.youtube-nocookie.com/embed/videoseries?list='+id+'&rel=0&modestbranding=1&loop=1';if(f.getAttribute('src')!==src)f.setAttribute('src',src);box.hidden=false;
     var inp=document.getElementById('yt-pl');if(inp)inp.value=row.url;
   }
@@ -3043,7 +3056,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(document.body.classList.contains('admin'))return;
     var fbk=e.target.closest('.yt-fallback');if(fbk){e.preventDefault();window.open('https://youtu.be/'+fbk.dataset.yt,'_blank','noopener');return}
     var a=e.target.closest('a.vid,a.play');if(!a)return;
-    var id=ytId(a.getAttribute('href')||'');if(!id)return;
+    var id=ytId(a.getAttribute('href')||'');if(!id||!CAN_EMBED)return;
     var ph=a.matches('a.vid')?a.querySelector('.ph'):a.closest('.ph');if(!ph)return;
     e.preventDefault();playInline(ph,id);
   });
