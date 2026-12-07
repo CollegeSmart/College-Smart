@@ -2536,7 +2536,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="wrap stack" style="gap:1.2rem">
       <span class="eyebrow">College Smart Merchandise</span>
       <h1>Gear for the <em>journey</em>.</h1>
-      <p class="lead">Planners, keepsakes and the College Smart Kit. To order, add a request and our team will confirm payment and delivery.</p>
+      <p class="lead">Planners, keepsakes and the College Smart Kit. Add items to your bag and pay securely online with UPI, card or netbanking.</p>
     </div>
   </section>
   <section>
@@ -2798,7 +2798,36 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var lines=[],t=0;Object.keys(cart).forEach(function(i){var it=items[i];lines.push(cart[i]+' × '+it[0]+' — ₹'+(it[1]*cart[i]).toLocaleString('en-IN'));t+=it[1]*cart[i]});
     document.getElementById('s-items').value=lines.join('\n');document.getElementById('s-total').textContent='Total ₹'+t.toLocaleString('en-IN');
   }
-  shop.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var i=b.dataset.i;cart[i]=(cart[i]||0)+1;b.textContent='Added ('+cart[i]+')';renderCart()});
+  /* ---------- Shopify: fill in domain + Storefront access token to sell through Shopify ---------- */
+  var SHOPIFY={domain:'z9hfhs-k1.myshopify.com',token:'38e54972c5561c8ab19a71caa82acf2a'};
+  var shopUI=null,shopClient=null,variantCache={};
+  function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function initShopify(){
+    if(!SHOPIFY.domain||!SHOPIFY.token)return;
+    var sc=document.createElement('script');sc.async=true;sc.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    sc.onload=function(){try{
+      shopClient=ShopifyBuy.buildClient({domain:SHOPIFY.domain,storefrontAccessToken:SHOPIFY.token});
+      ShopifyBuy.UI.onReady(shopClient).then(function(ui){
+        shopUI=ui;
+        ui.createComponent('cart',{moneyFormat:'%E2%82%B9%7B%7Bamount_no_decimals%7D%7D',options:{cart:{startOpen:false,popup:false,text:{title:'Your bag',button:'Checkout'},styles:{button:{'background-color':'#000','border-radius':'999px',':hover':{'background-color':'#222'},'font-family':'Montserrat, sans-serif','font-weight':'700'}}},toggle:{styles:{toggle:{'background-color':'#000',':hover':{'background-color':'#222'}}}}}});
+        document.body.classList.add('shopify-on');
+        var f=document.getElementById('shop-form');if(f)f.hidden=true;
+        shop.querySelectorAll('.add').forEach(function(b){b.textContent='Add to bag'});
+      });
+    }catch(x){}};
+    document.head.appendChild(sc);
+  }
+  function addToShopify(i,b){
+    var h=slug(items[i][0]);b.disabled=true;b.textContent='Adding…';
+    (variantCache[h]?Promise.resolve(variantCache[h]):shopClient.product.fetchByHandle(h).then(function(p){if(!p)throw new Error('not found');variantCache[h]=p.variants[0];return p.variants[0]}))
+      .then(function(v){var c=shopUI.components.cart[0];return c.addVariantToCart(v,1)}).then(function(){b.textContent='Added ✓';setTimeout(function(){b.textContent='Add to bag'},1600)})
+      .catch(function(){b.textContent='Unavailable'})
+      .then(function(){b.disabled=false});
+  }
+  shop.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var i=b.dataset.i;
+    if(shopUI){addToShopify(i,b);return}
+    cart[i]=(cart[i]||0)+1;b.textContent='Added ('+cart[i]+')';renderCart()});
+  initShopify();
 
   /* ---------- clarity form options ---------- */
   function opts(id,name,list,type){
