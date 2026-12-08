@@ -1657,6 +1657,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .yt-card-play::before{content:"";width:68px;height:68px;border-radius:50%;background:#FFDE59;box-shadow:0 0 0 8px rgba(255,222,89,.25);transition:transform .2s}
 .yt-card-play::after{content:"";position:absolute;left:50%;top:50%;margin:-13px 0 0 -7px;border-left:20px solid #000;border-top:13px solid transparent;border-bottom:13px solid transparent}
 .yt-card-play:hover::before{transform:scale(1.07)}
+
+/* photo on a university tile */
+html:root body .admit-logo{position:relative}
+html:root body .admit-logo.photo{padding:0;overflow:hidden;background:#000}
+html:root body .admit-logo.photo>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.uni-cap{position:absolute;left:0;right:0;bottom:0;padding:.9rem .6rem .45rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));color:#fff;font-size:.72rem;font-weight:700;line-height:1.2;text-align:center}
+.uni-tools{display:none}
+body.admin .uni-tools{display:flex;position:absolute;top:6px;right:6px;gap:4px;z-index:3;align-items:center}
+body.admin .admit-logo{outline:1px dashed #9ACFEF;outline-offset:2px}
+.uni-pick{background:#FFDE59;color:#000;border-radius:999px;padding:.28rem .6rem;font-size:.66rem;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.uni-pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.uni-rm{width:22px;height:22px;border-radius:50%;border:0;background:#000;color:#fff;font-size:.9rem;line-height:1;cursor:pointer;padding:0}
+.uni-tools .st{position:absolute;top:100%;right:0;margin-top:4px;background:#fff;border-radius:8px;font-size:.66rem;padding:0 .3rem;white-space:nowrap}
+.uni-tools .st:empty{display:none}
+body.admin .admit-static{flex-wrap:wrap;gap:1rem}
 </style>
 </head>
 <body>
@@ -2945,9 +2960,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(cat==='all')uploadedAdmits.forEach(function(r){base.push({n:r.caption||'University',src:r.url})});
     return base;
   }
-  function tile(a,hidden){return '<div class="admit-logo'+(a.src?'':' text')+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'>'+(a.src?'<img src="'+esc(a.src)+'" alt="'+(hidden?'':esc(a.n))+'" title="'+esc(a.n)+'">':esc(a.n))+'</div>'}
+  function uniSlot(n){return 'uni-'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function tile(a,hidden){
+    var sl=uniSlot(a.n),ph=(typeof media!=='undefined')&&media[sl]&&media[sl].kind==='image'?media[sl].url:null;
+    var tools=hidden?'':'<div class="uni-tools" data-uslot="'+sl+'"><label class="uni-pick" title="Upload a photo for '+esc(a.n)+'">'+(ph?'Change photo':'+ Photo')+'<input type="file" accept="image/*"></label>'+(ph?'<button type="button" class="uni-rm" title="Remove photo, show logo again">×</button>':'')+'<div class="st" role="status"></div></div>';
+    if(ph)return '<div class="admit-logo photo" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'><img src="'+esc(ph)+'" alt="'+(hidden?'':esc(a.n))+'" loading="lazy"><span class="uni-cap">'+esc(a.n)+'</span>'+tools+'</div>';
+    return '<div class="admit-logo'+(a.src?'':' text')+'" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'>'+(a.src?'<img src="'+esc(a.src)+'" alt="'+(hidden?'':esc(a.n))+'" title="'+esc(a.n)+'">':esc(a.n))+tools+'</div>'}
   function row(items,secs){
-    if(items.length<6)return '<div class="admit-static" role="list">'+items.map(function(a){return tile(a)}).join('')+'</div>';
+    if(items.length<6||document.body.classList.contains('admin'))return '<div class="admit-static" role="list">'+items.map(function(a){return tile(a)}).join('')+'</div>';
     var once=items.map(function(a){return tile(a)}).join(''),twice=items.map(function(a){return tile(a,true)}).join('');
     return '<div class="marquee"><div class="marquee-track" role="list" style="--dur:'+Math.max(20,items.length*secs)+'s">'+once+twice+'</div></div>';
   }
@@ -2964,6 +2984,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     box.querySelector('.admit-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;box.dataset.cat=b.dataset.cat;renderAdmits(box)});
     renderAdmits(box);
   });
+  function rerenderAdmits(){document.querySelectorAll('[data-admits]').forEach(renderAdmits)}
+  window.rerenderAdmits=rerenderAdmits;
+  (function(){var was=document.body.classList.contains('admin');new MutationObserver(function(){var now=document.body.classList.contains('admin');if(now!==was){was=now;rerenderAdmits()}}).observe(document.body,{attributes:true,attributeFilter:['class']})})();
+  document.addEventListener('change',function(e){
+    var inp=e.target.closest('.uni-tools input[type=file]');if(!inp)return;var t=inp.closest('.uni-tools'),sl=t.dataset.uslot,f=inp.files[0];inp.value='';if(!f)return;
+    if(!/^image\//.test(f.type)){t.querySelector('.st').textContent='Choose a photo (JPG, PNG or WebP).';return}
+    slots[sl]=t.closest('.admit-logo');window.uniUpload(sl,f,t);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.uni-rm');if(!b)return;e.preventDefault();e.stopPropagation();var t=b.closest('.uni-tools');window.uniRemove(t.dataset.uslot,t);
+  },true);
 
   /* ---------- Supabase: photos, videos and text ---------- */
   var SB={url:'https://hfkedgzvzrpxyomhsiii.supabase.co',key:'sb_publishable_70NhiEIQdT5oxbuS1y3tOw_sTkrbiR4',bucket:'site-media'};
@@ -3016,6 +3047,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function render(slot){
     if(slot==='hero-bg'){renderHeroBg();return}
     if(slot==='yt-channel'){renderChannel();return}
+    if(/^uni-/.test(slot)){if(window.rerenderAdmits)window.rerenderAdmits();return}
     if(slot==='yt-playlist'){renderPlaylist();return}
     if(/^yt-vid-/.test(slot))setTimeout(function(){window.ytGridUpdate&&window.ytGridUpdate()},0);
     var all=document.querySelectorAll('[data-slot="'+slot+'"]');
@@ -3147,7 +3179,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     t.querySelector('input[type=file]').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(f)upload(slot,f,t)});
     el.appendChild(t);
   }
-  function status(t,msg){t.querySelector('.st').textContent=msg}
+  function status(t,msg){var st=t.querySelector('.st');if(st)st.textContent=msg}
+  window.uniUpload=function(sl,f,t){upload(sl,f,t)};
+  window.uniRemove=function(sl,t){removeMedia(sl,t)};
   function upload(slot,file,t){
     var kind=/^image\//.test(file.type)?'image':/^video\//.test(file.type)?'video':null;
     if(!kind){status(t,'Choose a photo (JPG, PNG, WebP) or a video (MP4, WebM, MOV).');return}
