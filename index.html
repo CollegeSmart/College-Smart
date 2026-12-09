@@ -1672,6 +1672,16 @@ body.admin .admit-logo{outline:1px dashed #9ACFEF;outline-offset:2px}
 .uni-tools .st{position:absolute;top:100%;right:0;margin-top:4px;background:#fff;border-radius:8px;font-size:.66rem;padding:0 .3rem;white-space:nowrap}
 .uni-tools .st:empty{display:none}
 body.admin .admit-static{flex-wrap:wrap;gap:1rem}
+
+/* About page fixes */
+html:root body #v-about .sec-head + .stats{margin-top:0!important;transform:none!important;position:relative}
+html:root body #v-about .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,250px));gap:1.6rem;justify-content:start;margin-top:1rem}
+html:root body #v-about .people::before{content:"The team";grid-column:1/-1;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#000}
+html:root body #v-about .person{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left}
+html:root body #v-about .person .ph{width:100%;aspect-ratio:4/5;height:auto;margin-bottom:.7rem;border-radius:18px}
+html:root body #v-about .person b{margin:0;font-size:1.02rem;line-height:1.3}
+html:root body #v-about .person .muted{margin:0;line-height:1.4}
+@media (max-width:560px){html:root body #v-about .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
 </style>
 </head>
 <body>
