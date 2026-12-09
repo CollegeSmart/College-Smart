@@ -94,7 +94,26 @@ Admin tools only work on the live site, or when `index.html` is opened directly 
 
 ## Deploying
 
-- **Netlify:** drag this folder onto https://app.netlify.com/drop, or connect this repository with no build command and the publish directory set to `/`.
-- **GitHub Pages:** go to **Settings → Pages** and deploy from the `main` branch, root folder.
+The site is live on GitHub Pages at https://collegesmart.github.io/College-Smart/ and redeploys by itself within a couple of minutes of every push to `main`.
 
-Then point `www.college-smart.com` at the host.
+### Using www.college-smart.com (GoDaddy domain)
+
+1. In GoDaddy, open **My Products → college-smart.com → DNS**. Leave every MX and TXT record alone (they run email).
+2. Turn off any **Forwarding** on the domain.
+3. Replace the A record `@` and the CNAME `www` with:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+   | CNAME | www | collegesmart.github.io |
+
+4. In GitHub, go to **Settings → Pages → Custom domain**, enter `www.college-smart.com` and save. When the DNS check passes, tick **Enforce HTTPS** for the padlock.
+
+If GoDaddy says a feature is "unavailable for this domain because of its status", the domain is pending, unverified, expired or locked: check its status under My Products first.
+
+### Alternative: GoDaddy cPanel hosting
+
+Upload `index.html` and the `assets` folder to `public_html` in cPanel File Manager, then run **SSL/TLS Status → Run AutoSSL**. Changes made with Admin login still appear instantly, but design changes need re-uploading.
