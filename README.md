@@ -94,7 +94,7 @@ Admin tools only work on the live site, or when `index.html` is opened directly 
 
 ## Editing and rebuilding
 
-`src/index.html` is the source of the whole site. `src/build.py` turns it into one page per section (`/about/`, `/career-counselling/`, `/college-admissions/`, `/profile-building/`, `/workshops/`, `/merchandise/`, `/book-clarity-session/`), each with its own Google title, description and structured data, plus `sitemap.xml`, `robots.txt` and `404.html`. The home page FAQs live in `src/faq.json`, and blog articles in `src/blog_posts.py` (they build to `/blog/`).
+`src/index.html` is the source of the whole site. `src/build.py` turns it into one page per section (`/about/`, `/career-counselling/`, `/college-admissions/`, `/profile-building/`, `/workshops/`, `/merchandise/`, `/book-clarity-session/`), each with its own Google title, description and structured data, plus `sitemap.xml`, `robots.txt` and `404.html`. The home page FAQs live in `src/faq.json`, and blog articles in `src/blog_posts.py`. The blog is a section of the site: after changing an article, also copy its data into the `blog-data` block in `src/index.html` (or ask for it to be rebuilt), then run the build.
 
 To rebuild, run `python3 src/build.py`, then copy the files from `src/site/` (apart from `assets/`) to the repository root.
 
