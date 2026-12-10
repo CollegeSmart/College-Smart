@@ -92,6 +92,12 @@ Each image goes live as soon as it uploads. To take one down, use **Remove**. In
 
 Admin tools only work on the live site, or when `index.html` is opened directly in a browser. They do not work inside the claude.ai preview, which blocks outside connections.
 
+## Editing and rebuilding
+
+`src/index.html` is the source of the whole site. `src/build.py` turns it into one page per section (`/about/`, `/career-counselling/`, `/college-admissions/`, `/profile-building/`, `/workshops/`, `/merchandise/`, `/book-clarity-session/`), each with its own Google title, description and structured data, plus `sitemap.xml`, `robots.txt` and `404.html`. The home page FAQs live in `src/faq.json`.
+
+To rebuild, run `python3 src/build.py`, then copy the files from `src/site/` (apart from `assets/`) to the repository root.
+
 ## Deploying
 
 The site is live on GitHub Pages at https://collegesmart.github.io/College-Smart/ and redeploys by itself within a couple of minutes of every push to `main`.
