@@ -60,7 +60,9 @@ ORG = {
                      "postalCode": "110048", "addressCountry": "IN"}},
     ],
     "sameAs": ["https://www.instagram.com/collegesmart_",
-               "https://www.youtube.com/channel/UCzf5VlIHnkG5cPNGNCy2_FA"],
+               "https://www.youtube.com/channel/UCzf5VlIHnkG5cPNGNCy2_FA",
+               "https://maps.app.goo.gl/tqcFeaWu5AxwbqQCA"],
+    "hasMap": "https://maps.app.goo.gl/tqcFeaWu5AxwbqQCA",
 }
 
 
