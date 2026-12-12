@@ -1743,6 +1743,11 @@ html:root body .bhero{background:#EEF8FF!important;padding:clamp(3rem,7vw,5rem) 
 /* always light: the brand colours on every phone, even in dark mode */
 :root{color-scheme:only light}
 html,body{background:#fff}
+
+/* uploaded logos: use the whole tile (many uploads have white space around them) */
+html:root body .admit-logo.up{padding:.35rem .5rem}
+html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;height:100%;object-fit:contain}
+@media (max-width:600px){html:root body .admit-logo.up>img{max-height:72px}}
 </style>
 </head>
 <body>
@@ -3087,8 +3092,9 @@ html,body{background:#fff}
   function tile(a,hidden){
     var sl=uniSlot(a.n),ph=(typeof media!=='undefined')&&media[sl]&&media[sl].kind==='image'?media[sl].url:null;
     var tools=hidden?'':'<div class="uni-tools" data-uslot="'+sl+'"><label class="uni-pick" title="Upload a photo for '+esc(a.n)+'">'+(ph?'Change photo':'+ Photo')+'<input type="file" accept="image/*"></label>'+(ph?'<button type="button" class="uni-rm" title="Remove photo, show logo again">×</button>':'')+'<div class="st" role="status"></div></div>';
+    if(ph&&/\.(png|svg|gif)(\?|$)/i.test(ph))return '<div class="admit-logo up" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'><img src="'+esc(ph)+'" alt="'+(hidden?'':esc(a.n))+'" title="'+esc(a.n)+'" loading="lazy">'+tools+'</div>';
     if(ph)return '<div class="admit-logo photo" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'><img src="'+esc(ph)+'" alt="'+(hidden?'':esc(a.n))+'" loading="lazy"><span class="uni-cap">'+esc(a.n)+'</span>'+tools+'</div>';
-    return '<div class="admit-logo'+(a.src?'':' text')+'" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'>'+(a.src?'<img src="'+esc(a.src)+'" alt="'+(hidden?'':esc(a.n))+'" title="'+esc(a.n)+'">':esc(a.n))+tools+'</div>'}
+    return '<div class="admit-logo'+(a.src?'':' text')+(a.src&&/supabase\.co/.test(a.src)?' up':'')+'" data-uslot="'+sl+'"'+(hidden?' aria-hidden="true"':' role="listitem"')+'>'+(a.src?'<img src="'+esc(a.src)+'" alt="'+(hidden?'':esc(a.n))+'" title="'+esc(a.n)+'">':esc(a.n))+tools+'</div>'}
   function row(items,secs){
     if(items.length<6||document.body.classList.contains('admin'))return '<div class="admit-static" role="list">'+items.map(function(a){return tile(a)}).join('')+'</div>';
     var once=items.map(function(a){return tile(a)}).join(''),twice=items.map(function(a){return tile(a,true)}).join('');
