@@ -90,7 +90,7 @@ def head(view, override=None):
     e = lambda t: t.replace('&', '&amp;').replace('"', '&quot;')
     return ('<!doctype html>\n<html lang="en-IN">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-            '<base href="/">\n<link rel="icon" href="assets/logo.png">\n'
+            '<base href="/">\n<meta name="color-scheme" content="only light">\n<link rel="icon" href="assets/logo.png">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n'
             '<link rel="canonical" href="%s">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
             '<meta property="og:type" content="website"><meta property="og:site_name" content="College Smart">\n'
