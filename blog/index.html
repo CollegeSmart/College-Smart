@@ -1747,6 +1747,11 @@ html,body{background:#fff}
 html:root body .admit-logo.up{padding:.35rem .5rem}
 html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;height:100%;object-fit:contain}
 @media (max-width:600px){html:root body .admit-logo.up>img{max-height:72px}}
+
+/* logo section picker */
+.adm-cat{padding:.55rem .8rem;border-radius:999px;border:1.5px solid #000;font:600 .82rem Montserrat,sans-serif;background:#fff;max-width:100%}
+.gal-item .adm-cat{display:none;margin:.3rem 0;font-size:.72rem;padding:.3rem .5rem;border-radius:8px;width:100%}
+body.admin .gal-item .adm-cat{display:block}
 </style>
 </head>
 <body>
@@ -3044,8 +3049,9 @@ html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;heig
   var ADMIT_CATS=[['all','All'],['usa','USA'],['uk','UK & Europe'],['asia','Singapore & Australia'],['india','India'],['business','Business schools'],['fashion','Fashion & design']];
   var uploadedAdmits=[];
   function admitList(cat){
-    var base=ADMITS.filter(function(a){return cat==='all'||a.c.indexOf(cat)>=0}).map(function(a){return{n:a.n,src:a.f&&LOGO_FILES[a.f]!==false?'assets/logos/'+a.f+'.png':null}});
-    if(cat==='all')uploadedAdmits.forEach(function(r){base.push({n:r.caption||'University',src:r.url})});
+    var upNames={};uploadedAdmits.forEach(function(r){if(r.caption)upNames[r.caption.trim().toLowerCase()]=1});
+    var base=ADMITS.filter(function(a){return (cat==='all'||a.c.indexOf(cat)>=0)&&!upNames[a.n.toLowerCase()]}).map(function(a){return{n:a.n,src:a.f&&LOGO_FILES[a.f]!==false?'assets/logos/'+a.f+'.png':null}});
+    uploadedAdmits.forEach(function(r){if(cat==='all'||r.category===cat)base.push({n:r.caption||'University',src:r.url})});
     return base;
   }
   function uniSlot(n){return 'uni-'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -3422,7 +3428,7 @@ html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;heig
   document.querySelectorAll('[data-gallery]').forEach(function(g,gi){
     var name=g.dataset.gallery;if(!galleries[name])galleries[name]={els:[],rows:[]};galleries[name].els.push(g);
     var t=document.createElement('div');t.className='gal-tools';var fid='gal-'+name+'-'+gi;
-    t.innerHTML='<input type="text" id="cap-'+fid+'" placeholder="'+esc(g.dataset.hint||'Caption (optional), e.g. school or event name')+'" maxlength="300">'+
+    t.innerHTML='<input type="text" id="cap-'+fid+'" placeholder="'+esc(g.dataset.hint||'Caption (optional), e.g. school or event name')+'" maxlength="300">'+(name==='admits'?'<select class="adm-cat" aria-label="Section for these logos"><option value="">Choose section…</option>'+ADMIT_CATS.filter(function(c){return c[0]!=='all'}).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select>':'')+
       '<label class="btn primary" for="'+fid+'">'+(name==='admits'?'+ Add logos':'+ Add photos')+'</label><input type="file" id="'+fid+'" accept="image/*" multiple><span class="st" role="status"></span>';
     t.querySelector('input[type=file]').addEventListener('change',function(e){var files=[].slice.call(e.target.files);e.target.value='';if(files.length)addPhotos(name,files,t)});
     g.parentNode.insertBefore(t,g);
@@ -3444,6 +3450,10 @@ html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;heig
           .then(function(){G.rows=G.rows.filter(function(r){return r.id!==row.id});renderGallery(name);if(row.storage_path)deleteFile(row.storage_path)})
           .catch(function(e){rm.disabled=false;rm.textContent='Couldn\'t remove: '+e.message});
       });
+      if(name==='admits'){var cs=document.createElement('div');cs.innerHTML='<select class="adm-cat" aria-label="Section for these logos"><option value="">Choose section…</option>'+ADMIT_CATS.filter(function(c){return c[0]!=='all'}).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select>';var sel=cs.firstChild;sel.value=row.category||'';sel.options[0].textContent='Section: All only';
+        sel.addEventListener('change',function(){var v=sel.value||null;sel.disabled=true;fresh().then(function(){return req('/rest/v1/site_gallery?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',auth:true,headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({category:v})})})
+          .then(function(){row.category=v;uploadedAdmits=G.rows.slice();document.querySelectorAll('[data-admits]').forEach(renderAdmits)}).catch(function(e){alert('Couldn\'t change section: '+e.message)}).then(function(){sel.disabled=false})});
+        fig.appendChild(sel)}
       if(name==='instagram'){var lk=document.createElement('a');lk.className='ig-link';lk.href='https://www.instagram.com/collegesmart_';lk.target='_blank';lk.rel='noopener';lk.setAttribute('aria-label','View on Instagram');fig.appendChild(lk)}
       fig.appendChild(rm);el.appendChild(fig);
     });
@@ -3451,6 +3461,8 @@ html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;heig
   }
   function addPhotos(name,files,t){
     var st=t.querySelector('.st'),cap=t.querySelector('input[type=text]').value.trim()||null,done=0,G=galleries[name];
+    var catSel=t.querySelector('.adm-cat'),cat=catSel?catSel.value||null:null;
+    if(name==='admits'&&!cat){st.textContent='Choose a section first (USA, UK & Europe, Business schools, Fashion & design…).';catSel.focus();return}
     var next=Promise.resolve();
     files.forEach(function(file,i){next=next.then(function(){
       if(!/^image\//.test(file.type)){st.textContent=file.name+' is not a photo, skipped.';return}
@@ -3459,13 +3471,13 @@ html:root body .admit-logo.up>img{max-height:88px;max-width:100%;width:100%;heig
       var path='gallery/'+name+'/'+Date.now()+'-'+file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-').slice(-60);
       return fresh().then(function(){return req('/storage/v1/object/'+SB.bucket+'/'+path,{method:'POST',auth:true,headers:{'Content-Type':file.type,'x-upsert':'false','cache-control':'31536000'},body:file})})
         .then(function(){var url=SB.url+'/storage/v1/object/public/'+SB.bucket+'/'+path.split('/').map(encodeURIComponent).join('/');
-          return req('/rest/v1/site_gallery',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({gallery:name,url:url,storage_path:path,caption:cap,sort_order:G.rows.length})})})
+          return req('/rest/v1/site_gallery',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(Object.assign({gallery:name,url:url,storage_path:path,caption:cap,sort_order:G.rows.length},cat?{category:cat}:{}))})})
         .then(function(d){if(d&&d[0])G.rows.push(d[0]);done++;renderGallery(name)})
         .catch(function(e){st.textContent='Couldn\'t upload '+file.name+': '+e.message});
     })});
-    next.then(function(){if(done)st.textContent=done+' photo'+(done>1?'s':'')+' added. Visitors now see '+(done>1?'them':'it')+'.'});
+    next.then(function(){if(done)st.textContent=done+(name==='admits'?' logo':' photo')+(done>1?'s':'')+' added'+(cat?' to '+catSel.options[catSel.selectedIndex].text:'')+'. Visitors now see '+(done>1?'them':'it')+'.'});
   }
-  req('/rest/v1/site_gallery?select=id,gallery,url,storage_path,caption,sort_order&order=sort_order.asc,created_at.asc').then(function(rows){
+  req('/rest/v1/site_gallery?select=id,gallery,url,storage_path,caption,sort_order,category&order=sort_order.asc,created_at.asc').then(function(rows){
     (rows||[]).forEach(function(r){if(galleries[r.gallery])galleries[r.gallery].rows.push(r)});Object.keys(galleries).forEach(renderGallery);
   }).catch(function(){});
 
