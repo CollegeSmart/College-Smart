@@ -1739,6 +1739,22 @@ html:root body li[hidden],html:root body .cs-hide{display:none!important}
 
 html:root body .sf-bottom{margin-top:.8rem;margin-bottom:-.5rem;font-size:1.05rem!important;letter-spacing:.16em}
 @media (min-width:900px){html:root body h2.are-you{margin-top:var(--ay,2.6rem)}}
+
+/* photo galleries: title + "what's happening" under each photo */
+html:root body .vids .gal-item{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff}
+html:root body .vids .gal-item>img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;display:block}
+html:root body .vids .gal-item figcaption{position:static;width:auto;max-width:none;background:#fff;box-shadow:none;border-radius:0;padding:.9rem 1.1rem 1.1rem;display:grid;gap:.3rem;font-size:.92rem;font-weight:400;line-height:1.55;color:#333}
+html:root body .vids .gal-item figcaption b{font-size:1rem;font-weight:700;color:#000;line-height:1.35}
+.cap-edit{display:none}
+body.admin .cap-edit{display:grid;gap:.4rem;padding:.7rem 1rem 1rem;background:#FFF9ED;border-top:1px dashed #9ACFEF}
+.cap-edit input,.cap-edit textarea{width:100%;font:inherit;font-size:.85rem;padding:.45rem .6rem;border:1px solid #CFE6F8;border-radius:8px;background:#fff}
+.cap-edit button{justify-self:start;border:0;border-radius:999px;padding:.45rem 1rem;background:#000;color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
+.cap-edit .st{font-size:.75rem;color:#555}
+.gal-tools .cap-desc{flex:1 1 100%;font:inherit;font-size:.9rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;resize:vertical}
+html:root body .vids .gal-item .rm{z-index:3}
+html:root body .vids .gal-item{align-self:start}
+html:root body .cap-edit textarea{min-height:64px;height:64px}
+html:root body .gal-tools .cap-desc{min-height:70px;height:70px}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
@@ -3413,7 +3429,9 @@ html:root body .sf-bottom{margin-top:.8rem;margin-bottom:-.5rem;font-size:1.05re
   document.querySelectorAll('[data-gallery]').forEach(function(g,gi){
     var name=g.dataset.gallery;if(!galleries[name])galleries[name]={els:[],rows:[]};galleries[name].els.push(g);
     var t=document.createElement('div');t.className='gal-tools';var fid='gal-'+name+'-'+gi;
-    t.innerHTML='<input type="text" id="cap-'+fid+'" placeholder="'+esc(g.dataset.hint||'Caption (optional), e.g. school or event name')+'" maxlength="300">'+(name==='admits'?'<select class="adm-cat" aria-label="Section for these logos"><option value="">Choose section…</option>'+ADMIT_CATS.filter(function(c){return c[0]!=='all'}).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select>':'')+
+    var photoGal=name!=='admits'&&name!=='instagram';
+    t.innerHTML='<input type="text" id="cap-'+fid+'" placeholder="'+esc(photoGal?'Title, e.g. Career talk at DPS Chandigarh':(g.dataset.hint||'Caption (optional)'))+'" maxlength="150">'+
+      (photoGal?'<textarea class="cap-desc" rows="2" maxlength="600" placeholder="What\'s happening in the photo (optional), e.g. 200 Class 11 students learned how to choose a stream"></textarea>':'')+(name==='admits'?'<select class="adm-cat" aria-label="Section for these logos"><option value="">Choose section…</option>'+ADMIT_CATS.filter(function(c){return c[0]!=='all'}).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select>':'')+
       '<label class="btn primary" for="'+fid+'">'+(name==='admits'?'+ Add logos':'+ Add photos')+'</label><input type="file" id="'+fid+'" accept="image/*" multiple><span class="st" role="status"></span>';
     t.querySelector('input[type=file]').addEventListener('change',function(e){var files=[].slice.call(e.target.files);e.target.value='';if(files.length)addPhotos(name,files,t)});
     g.parentNode.insertBefore(t,g);
@@ -3427,7 +3445,19 @@ html:root body .sf-bottom{margin-top:.8rem;margin-bottom:-.5rem;font-size:1.05re
     G.rows.forEach(function(row){
       var fig=document.createElement('figure');fig.className='gal-item';
       var img=document.createElement('img');img.src=row.url;img.alt=row.caption||'College Smart photo';img.loading='lazy';fig.appendChild(img);
-      if(row.caption){var c=document.createElement('figcaption');c.textContent=row.caption;fig.appendChild(c)}
+      var photoGal=name!=='admits'&&name!=='instagram';
+      if(row.caption){var c=document.createElement('figcaption');
+        if(photoGal){var parts=row.caption.split('\n'),tt=document.createElement('b');tt.textContent=parts[0];c.appendChild(tt);
+          if(parts.length>1&&parts.slice(1).join(' ').trim()){var dd=document.createElement('span');dd.textContent=parts.slice(1).join(' ').trim();c.appendChild(dd)}}
+        else c.textContent=row.caption;
+        fig.appendChild(c)}
+      if(photoGal){var ed=document.createElement('div');ed.className='cap-edit';var ps=(row.caption||'').split('\n');
+        ed.innerHTML='<input type="text" maxlength="150" placeholder="Title"><textarea rows="2" maxlength="600" placeholder="What\'s happening in the photo"></textarea><button type="button">Save text</button><span class="st"></span>';
+        ed.querySelector('input').value=ps[0]||'';ed.querySelector('textarea').value=ps.slice(1).join('\n');
+        ed.querySelector('button').addEventListener('click',function(){var ti=ed.querySelector('input').value.trim(),de=ed.querySelector('textarea').value.trim(),v=(ti||de)?ti+(de?'\n'+de:''):null,sst=ed.querySelector('.st');sst.textContent='Saving…';
+          fresh().then(function(){return req('/rest/v1/site_gallery?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',auth:true,headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({caption:v})})})
+            .then(function(){row.caption=v;renderGallery(name)}).catch(function(e){sst.textContent='Couldn\'t save: '+e.message})});
+        fig.appendChild(ed)}
       var rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='Remove';
       rm.addEventListener('click',function(){
         if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='Click again to remove';return}
@@ -3446,6 +3476,7 @@ html:root body .sf-bottom{margin-top:.8rem;margin-bottom:-.5rem;font-size:1.05re
   }
   function addPhotos(name,files,t){
     var st=t.querySelector('.st'),cap=t.querySelector('input[type=text]').value.trim()||null,done=0,G=galleries[name];
+    var dsc=t.querySelector('.cap-desc');if(dsc&&dsc.value.trim())cap=(cap||'')+'\n'+dsc.value.trim();
     var catSel=t.querySelector('.adm-cat'),cat=catSel?catSel.value||null:null;
     if(name==='admits'&&!cat){st.textContent='Choose a section first (USA, UK & Europe, Business schools, Fashion & design…).';catSel.focus();return}
     var next=Promise.resolve();
