@@ -1907,6 +1907,32 @@ html:root body .tsl .tb-text,html:root body #about-quotes .quote p{font-family:"
 html:root body .tsl .tb-text{font-size:clamp(1.05rem,1.45vw,1.22rem)!important;line-height:1.7!important;color:#1f1f1f!important}
 html:root body #about-quotes .quote p{font-size:1.02rem;line-height:1.65}
 @media (max-width:760px){html:root body .tsl .tb-text{font-size:1rem!important;line-height:1.65!important}}
+
+/* compact spotlight testimonial box */
+html:root body .tsl{max-width:880px}
+html:root body .tsl .quote.tq-big{grid-template-columns:minmax(160px,240px) 1fr;gap:clamp(1.2rem,3vw,2.2rem);padding:clamp(1.3rem,3vw,2.2rem)!important;border-radius:24px}
+html:root body .tsl .quote .q-av{border-radius:20px!important;box-shadow:0 0 0 5px #fff,0 0 0 7px #FFDE59!important}
+html:root body .tsl .quote .q-av .ph-media{border-radius:20px!important}
+html:root body .tsl .tb-text{font-size:clamp(.98rem,1.25vw,1.08rem)!important;line-height:1.65!important}
+html:root body .tsl .q-stars{font-size:1rem}
+html:root body .tsl .tb-body{gap:.75rem}
+html:root body .tsl .tb-mark{font-size:4.5rem;top:-2.6rem}
+html:root body .tsl .q-who cite{font-size:1.08rem!important}
+html:root body .tsl .q-role,html:root body .tsl .q-college{font-size:.86rem}
+html:root body .tsl .q-who{padding-top:.7rem}
+.tsl-prev{left:-22px}.tsl-next{right:-22px}
+.tsl-btn{width:44px;height:44px;font-size:1.7rem}
+@media (max-width:760px){html:root body .tsl .tb-photo{width:min(160px,48%)}html:root body .tsl .quote.tq-big{padding:1.3rem 1.1rem 1.5rem!important;gap:1rem}html:root body .tsl .tb-text{font-size:.95rem!important}}
+
+/* phones: show the first lines, with Read more */
+.tb-more{display:none}
+@media (max-width:760px){
+  html:root body .tsl .tb-text{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+  html:root body .tsl .quote.open .tb-text{display:block;-webkit-line-clamp:unset}
+  .tb-more{display:inline-block;justify-self:center;margin-top:-.3rem;border:0;background:none;color:#004884;font:700 .85rem Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:.2rem}
+  .tb-more[hidden]{display:none}
+}
+@media (max-width:760px){html:root body .tsl .quote.tq-big{grid-template-columns:1fr!important;justify-items:center;text-align:center}html:root body .tsl .tb-body{justify-items:center;width:100%}}
 </style>
 </head>
 <body>
@@ -3068,7 +3094,7 @@ html:root body #about-quotes .quote p{font-size:1.02rem;line-height:1.65}
   function bigCard(x,i,n){var who=x.name+(x.role?', '+x.role:'');
     return '<figure class="quote tq-big" style="margin:0" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+n+'"'+(i?' aria-hidden="true"':'')+'>'+
       '<div class="tb-photo"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div></div>'+
-      '<div class="tb-body"><span class="tb-mark" aria-hidden="true">“</span><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tb-text">'+escT(x.text)+'</p>'+
+      '<div class="tb-body"><span class="tb-mark" aria-hidden="true">“</span><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tb-text">'+escT(x.text)+'</p><button type="button" class="tb-more" hidden>Read more</button>'+
       '<div class="q-who"><cite>'+escT(x.name)+'</cite>'+((x.role||x.city)?'<span class="q-role">'+escT([x.role,x.city].filter(Boolean).join(' · '))+'</span>':'')+(x.college?'<span class="q-college">🎓 '+escT(x.college)+'</span>':'')+'</div></div></figure>'}
   function spotlight(list){if(!list.length)return '';
     return '<div class="tsl"><div class="tsl-view"><div class="tsl-track">'+list.map(function(x,i){return bigCard(x,i,list.length)}).join('')+'</div></div>'+
@@ -3079,6 +3105,9 @@ html:root body #about-quotes .quote p{font-size:1.02rem;line-height:1.65}
     var w=document.querySelector('#home-quotes .tsl');if(!w)return;var tr=w.querySelector('.tsl-track'),sl=[].slice.call(tr.children),dots=[].slice.call(w.querySelectorAll('.tsl-dots button')),i=0,hold=false;
     var vw=w.querySelector('.tsl-view');
     function fit(){var h=sl[i]&&sl[i].offsetHeight;if(h)vw.style.height=h+'px'}
+    function clampCheck(){sl.forEach(function(x){var t=x.querySelector('.tb-text'),m=x.querySelector('.tb-more');if(!t||!m)return;if(x.classList.contains('open'))return;m.hidden=!(t.scrollHeight>t.clientHeight+4)})}
+    sl.forEach(function(x){var m=x.querySelector('.tb-more');if(m)m.onclick=function(){x.classList.toggle('open');m.textContent=x.classList.contains('open')?'Show less':'Read more';fit()}});
+    window.addEventListener('resize',clampCheck);setTimeout(function(){clampCheck();fit()},60);
     window.addEventListener('resize',fit);setTimeout(fit,50);setTimeout(fit,1500);
     sl.forEach(function(x){var im=x.querySelector('img');if(im)im.addEventListener('load',fit)});
     function show(n){i=(n+sl.length)%sl.length;tr.style.transform='translateX('+(-100*i)+'%)';fit();sl.forEach(function(x,k){x.toggleAttribute('aria-hidden',k!==i)});dots.forEach(function(d,k){d.toggleAttribute('aria-current',k===i)})}
