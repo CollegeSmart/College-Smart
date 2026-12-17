@@ -1805,6 +1805,21 @@ body.admin .tq-open{display:inline-flex;margin:0 auto 1rem;background:#FFDE59;co
 .tq-save{margin-left:auto;border:0;background:#000;color:#fff;border-radius:999px;padding:.7rem 1.6rem;font-weight:700;cursor:pointer}
 .tq-st{font-size:.82rem;color:#555}
 @media (max-width:560px){.tq-grid{grid-template-columns:1fr}}
+
+/* sliding photo galleries + smaller caption text */
+html:root body .vids.gal-slide{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 12px;scrollbar-width:none;grid-template-columns:none}
+html:root body .vids.gal-slide::-webkit-scrollbar{display:none}
+html:root body .vids.gal-slide>*{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;min-width:0}
+@media (max-width:1100px){html:root body .vids.gal-slide>*{flex-basis:calc((100% - 32px)/3)}}
+@media (max-width:760px){html:root body .vids.gal-slide>*{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:480px){html:root body .vids.gal-slide>*{flex-basis:82%}}
+html:root body .vids.gal-slide .gal-item figcaption{padding:.7rem .9rem .85rem;gap:.2rem;font-size:.8rem;line-height:1.5}
+html:root body .vids.gal-slide .gal-item figcaption b{font-size:.86rem;font-weight:600;line-height:1.45;color:#222}
+.gal-slider{position:relative}
+.gs-btn{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:1px solid #CFE6F8;background:#fff;color:#000;font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);z-index:4;padding:0 0 3px}
+.gs-prev{left:-14px}.gs-next{right:-14px}
+.gs-btn:hover{background:#FFDE59;border-color:#FFDE59}
+@media (max-width:760px){.gs-prev{left:-6px}.gs-next{right:-6px}.gs-btn{width:38px;height:38px;font-size:1.4rem}}
 </style>
 </head>
 <body>
@@ -3555,8 +3570,22 @@ body.admin .tq-open{display:inline-flex;margin:0 auto 1rem;background:#FFDE59;co
     t.querySelector('input[type=file]').addEventListener('change',function(e){var files=[].slice.call(e.target.files);e.target.value='';if(files.length)addPhotos(name,files,t)});
     g.parentNode.insertBefore(t,g);
   });
+  /* photo galleries slide: arrows + gentle auto-advance (pauses on hover/touch) */
+  function makeSlider(el){
+    if(el.parentNode.classList.contains('gal-slider'))return;
+    var w=document.createElement('div');w.className='gal-slider';el.parentNode.insertBefore(w,el);w.appendChild(el);
+    var pv=document.createElement('button'),nx=document.createElement('button');
+    pv.type=nx.type='button';pv.className='gs-btn gs-prev';nx.className='gs-btn gs-next';pv.setAttribute('aria-label','Previous photos');nx.setAttribute('aria-label','Next photos');pv.innerHTML='&#8249;';nx.innerHTML='&#8250;';
+    w.appendChild(pv);w.appendChild(nx);
+    function step(){var c=el.querySelector('.gal-item');return c?c.getBoundingClientRect().width+16:300}
+    function go(d){var max=el.scrollWidth-el.clientWidth-4;if(d>0&&el.scrollLeft>=max)el.scrollTo({left:0,behavior:'smooth'});else if(d<0&&el.scrollLeft<=4)el.scrollTo({left:max,behavior:'smooth'});else el.scrollBy({left:d*step(),behavior:'smooth'})}
+    pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};
+    var hold=false;['mouseenter','touchstart','focusin'].forEach(function(e){w.addEventListener(e,function(){hold=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){w.addEventListener(e,function(){hold=false},{passive:true})});
+    if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(!hold&&!document.body.classList.contains('admin')&&el.offsetParent&&el.scrollWidth>el.clientWidth+8)go(1)},4000);
+  }
   function renderGallery(name){
     var G=galleries[name];if(!G)return;
+    if(name!=='admits'&&name!=='instagram'&&G.rows.length)G.els.forEach(function(el){el.classList.add('gal-slide');makeSlider(el)});
     if(name==='admits'){uploadedAdmits=G.rows.slice();document.querySelectorAll('[data-admits]').forEach(renderAdmits)}
     G.els.forEach(function(el){
     el.querySelectorAll('.gal-item').forEach(function(x){x.remove()});
