@@ -22,7 +22,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Great+Vibes&display=swap">
 <style>
 /* Layout: edtech-platform look — navy→brand-blue gradient heroes, white content bands with soft rounded cards, yellow reserved for primary actions and highlights. Montserrat throughout. */
 :root{
@@ -1895,6 +1895,12 @@ html:root body .tsl .quote.tq-big::before,html:root body .tsl .quote.tq-big::aft
 @media (max-width:760px){html:root body .tsl .tb-photo{width:min(200px,62%)}}
 html:root body .tsl .tb-mark{top:-3.6rem;left:-.5rem;font-size:6rem}
 @media (min-width:761px){html:root body .tsl .quote.tq-big{padding-top:clamp(2.6rem,5vw,3.8rem)}}
+
+/* testimonial quote: smaller, real italic, set apart from the name */
+html:root body .tsl .tb-text{font-size:clamp(.98rem,1.35vw,1.12rem)!important;font-style:italic;font-weight:400;line-height:1.75!important;color:#2a2a2a!important;letter-spacing:.005em}
+html:root body .tsl .q-who{border-top:1px solid #CFE6F8;padding-top:.9rem;margin-top:.2rem}
+html:root body #about-quotes .quote p{font-style:italic;font-size:.95rem;line-height:1.7;color:#2a2a2a}
+@media (max-width:760px){html:root body .tsl .tb-text{font-size:.92rem!important;line-height:1.7!important}html:root body .tsl .q-who{justify-items:center}}
 </style>
 </head>
 <body>
