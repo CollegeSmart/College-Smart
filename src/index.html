@@ -1762,6 +1762,30 @@ html:root body .gal-tools .cap-desc{min-height:70px;height:70px}
 @media (max-width:600px){.wa-fab{right:14px;bottom:14px;padding:.75rem}.wa-fab .wa-lbl{display:none}}
 body.admin .wa-fab{bottom:76px}
 @media print{.wa-fab{display:none}}
+
+/* testimonials editor */
+.tq-open{display:none}
+body.admin .tq-open{display:inline-flex;margin:0 auto 1rem;background:#FFDE59;color:#000;border:0;border-radius:999px;padding:.7rem 1.3rem;font:700 .8rem Montserrat,sans-serif;cursor:pointer}
+.tq-panel{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.tq-panel[hidden]{display:none}
+.tq-box{background:#fff;border-radius:20px;width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.tq-top{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;border-bottom:1px solid #CFE6F8;font-size:1.1rem}
+.tq-x{border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1}
+.tq-help{margin:0;padding:.8rem 1.3rem;font-size:.85rem;color:#444;background:#EEF8FF}
+.tq-list{overflow:auto;padding:1rem 1.3rem;display:grid;gap:.9rem}
+.tq-row{border:1px solid #CFE6F8;border-radius:14px;padding:.8rem;display:grid;gap:.5rem}
+.tq-grid{display:grid;grid-template-columns:1fr 160px;gap:.5rem}
+.tq-row input,.tq-row select,.tq-row textarea{font:inherit;font-size:.9rem;padding:.5rem .7rem;border:1px solid #CFE6F8;border-radius:10px;width:100%;background:#fff}
+.tq-row textarea{min-height:70px;resize:vertical}
+.tq-acts{display:flex;gap:.4rem}
+.tq-acts button{border:1px solid #000;background:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:700;cursor:pointer}
+.tq-acts button:disabled{opacity:.3;cursor:default}
+.tq-acts .tq-rm{margin-left:auto;border-color:#c00;color:#c00}
+.tq-foot{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem;border-top:1px solid #CFE6F8}
+.tq-add{border:1.5px solid #000;background:#fff;border-radius:999px;padding:.6rem 1.1rem;font-weight:700;cursor:pointer}
+.tq-save{margin-left:auto;border:0;background:#000;color:#fff;border-radius:999px;padding:.7rem 1.6rem;font-weight:700;cursor:pointer}
+.tq-st{font-size:.82rem;color:#555}
+@media (max-width:560px){.tq-grid{grid-template-columns:1fr}}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
@@ -2876,29 +2900,21 @@ body.admin .wa-fab{bottom:76px}
 <script>
 (function(){
   /* ---------- data ---------- */
-  var quotes=[
-    ["You literally take the pain of the whole process off our shoulders.","Aditi Bajaj, Parent"],
-    ["You don't need to think about anything when you enrol with College Smart.","Shivali Goel, Parent"],
-    ["Even when I was having a freakout at 1 AM, they would answer the calls or chat.","Nyssa Gupta, Student"],
-    ["They helped me change my stream from engineering to business and shape my story around it.","Sanya Dhawan, Student"],
-    ["I was giving up on my dream university. They made me push harder and I finally got in.","Khushi, Student"],
-    ["They helped me understand my strengths and weaknesses and discover the interests that led me to my major. College Smart was there to support me at every step of the way.","Abhir, Student"],
-    ["Even though I wasn't from Chandigarh, the process was very smooth and structured for me.","Amber, Student",0,1],
-    ["Even though I wasn't from Chandigarh, the journey was very smooth and structured. We went through the process in a very chronological manner, and when Navya ma'am wasn't available, the team made sure I wasn't lagging behind and kept me updated every time.","Amber, Student"],
-    ["They are just one call away.","Karan"],
-    ["Helped me figure out what I wanted to do. Everything was made easy with them.","Kynaa, Student"],
-    ["The College Smart team was just a text away.","Nandika, Student"],
-    ["College Smart was there to support me at every step of the way.","Abhir, Student",0,1],
-    ["The journey was very smooth and structured. We went through the whole process in a very chronological manner.","Amber, Student",0,1],
-    ["Very organised, very supportive. They constantly push you to work harder.","College Smart family"],
-    ["They constantly push you to work harder.","College Smart family",0,1]
-  ];
-  function ini(t){return t.split(', ')[0].split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
-  function q(arr,base,hidden){base=base||0;return arr.map(function(x,j){var i=base+j;return '<figure class="quote'+(x[3]?' q-dup':'')+'" style="margin:0"'+((hidden||x[3])?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="quote-'+i+'" data-initials="'+ini(x[1])+'"><div class="tag">'+x[1]+'</div></div><div class="q-who"><cite>'+x[1].split(', ')[0]+'</cite>'+(x[1].indexOf(', ')>0?'<span class="q-role">'+x[1].split(', ')[1]+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+x[0]+'</p></figure>'}).join('')}
-  (function(){var h=Math.ceil(quotes.length/2),r1=quotes.slice(0,h),r2=quotes.slice(h);
-    function row(list,base,rev){return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(list.length*7)+'s">'+q(list,base)+q(list,base,true)+'</div></div>'}
-    document.getElementById('home-quotes').innerHTML=row(r1,0,false)+row(r2,h,true);})();
-  document.getElementById('about-quotes').innerHTML=q(quotes);
+  /* ---------- testimonials: editable in Admin (stored in Supabase site_content, slot "testimonials") ---------- */
+  var TESTIMONIALS=[{"id": "quote-0", "name": "Aditi Bajaj", "role": "Parent", "text": "You literally take the pain of the whole process off our shoulders."}, {"id": "quote-1", "name": "Shivali Goel", "role": "Parent", "text": "You don't need to think about anything when you enrol with College Smart."}, {"id": "quote-2", "name": "Nyssa Gupta", "role": "Student", "text": "Even when I was having a freakout at 1 AM, they would answer the calls or chat."}, {"id": "quote-3", "name": "Sanya Dhawan", "role": "Student", "text": "They helped me change my stream from engineering to business and shape my story around it."}, {"id": "quote-4", "name": "Khushi", "role": "Student", "text": "I was giving up on my dream university. They made me push harder and I finally got in."}, {"id": "quote-5", "name": "Abhir", "role": "Student", "text": "They helped me understand my strengths and weaknesses and discover the interests that led me to my major. College Smart was there to support me at every step of the way."}, {"id": "quote-7", "name": "Amber Poply", "role": "Student", "text": "When Navya ma'am wasn't available, the team made sure I wasn't lagging behind and kept me updated every time. Even though I wasn't from Chandigarh, the process was very smooth and structured for me."}, {"id": "quote-8", "name": "Karan", "role": "", "text": "They are just one call away."}, {"id": "quote-9", "name": "Kynaa", "role": "Student", "text": "Helped me figure out what I wanted to do. Everything was made easy with them."}, {"id": "quote-10", "name": "Nandika", "role": "Student", "text": "The College Smart team was just a text away."}, {"id": "quote-13", "name": "College Smart family", "role": "", "text": "Very organised, very supportive. They constantly push you to work harder."}];
+  function escT(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function ini(t){return String(t).split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
+  function qCard(x,hidden){var who=x.name+(x.role?', '+x.role:'');
+    return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div><div class="q-who"><cite>'+escT(x.name)+'</cite>'+(x.role?'<span class="q-role">'+escT(x.role)+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+escT(x.text)+'</p></figure>'}
+  function renderQuotes(list){
+    var h=Math.ceil(list.length/2),r1=list.slice(0,h),r2=list.slice(h);
+    function row(l,rev){if(!l.length)return '';return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(l.length*7)+'s">'+l.map(function(x){return qCard(x)}).join('')+l.map(function(x){return qCard(x,true)}).join('')+'</div></div>'}
+    document.getElementById('home-quotes').innerHTML=row(r1,false)+row(r2,true);
+    document.getElementById('about-quotes').innerHTML=list.map(function(x){return qCard(x)}).join('');
+    if(window.csRegisterPh){window.csRegisterPh(document.getElementById('home-quotes'));window.csRegisterPh(document.getElementById('about-quotes'))}
+  }
+  window.csTestimonials=TESTIMONIALS;window.csRenderQuotes=renderQuotes;
+  renderQuotes(TESTIMONIALS);
 
   var items=[
     ["College Smart Kit",2999,"Bestseller"],["Clarity to Career (book)",600,""],["Productivity Board",1200,""],["Neck Pillow",1000,""],
@@ -3109,7 +3125,7 @@ body.admin .wa-fab{bottom:76px}
   function scan(root,prefix){
     var n=0,m=0;
     root.querySelectorAll(SEL).forEach(function(el){
-      if(el.closest('[data-ek]')||el.closest('#editbar,.modal,.ph-tools,form .opts'))return;
+      if(el.closest('[data-ek]')||el.closest('#editbar,.modal,.ph-tools,form .opts,.quote,.tq-panel'))return;
       if(el.querySelector(SEL)&&!el.matches('.tag,blockquote,.medal'))return;
       if(el.matches('button[type=submit],.add,.reg,#c-next,#c-back'))return;
       var k=prefix+':'+(n++);el.setAttribute('data-ek',k);keyed[k]=el;
@@ -3322,6 +3338,45 @@ body.admin .wa-fab{bottom:76px}
   /* --- build keys, then load what visitors should see --- */
   VIEWS.forEach(function(id){scan(document.getElementById(id),id)});
   scan(document.querySelector('footer.site'),'footer');
+  /* testimonials: photo boxes after a re-render, saved list, and the admin editor */
+  window.csRegisterPh=function(root){if(!root)return;root.querySelectorAll('.ph[data-slot-fixed]').forEach(function(el){var k=el.dataset.slotFixed;el.setAttribute('data-slot',k);slots[k]=el;addTools(el,k)});
+    var seen={};root.querySelectorAll('.ph[data-slot]').forEach(function(el){var k=el.dataset.slot;if(!seen[k]&&media[k]){seen[k]=1;render(k)}})};
+  var tList=(window.csTestimonials||[]).slice();
+  req('/rest/v1/site_content?slot=eq.testimonials&select=html').then(function(rows){
+    if(rows&&rows[0]&&rows[0].html){try{var l=JSON.parse(rows[0].html);if(Array.isArray(l)){tList=l;window.csRenderQuotes(l)}}catch(x){}}
+  }).catch(function(){});
+  ['home-quotes','about-quotes'].forEach(function(id){var box=document.getElementById(id);if(!box)return;
+    var b=document.createElement('button');b.type='button';b.className='tq-open';b.textContent='✎ Edit testimonials';b.addEventListener('click',openTq);box.parentNode.insertBefore(b,box)});
+  var tq=null;
+  function openTq(){
+    if(!tq){tq=document.createElement('div');tq.className='tq-panel';tq.setAttribute('role','dialog');tq.setAttribute('aria-modal','true');tq.setAttribute('aria-label','Edit testimonials');document.body.appendChild(tq)}
+    var work=JSON.parse(JSON.stringify(tList));
+    function draw(){
+      tq.innerHTML='<div class="tq-box"><div class="tq-top"><b>Edit testimonials</b><button type="button" class="tq-x" aria-label="Close">×</button></div>'+
+        '<p class="tq-help">Change any name or text, reorder with the arrows, remove ones you don\'t want, or add new ones. Photos are added on the website itself (the round photo on each card). Click <b>Save</b> when done.</p><div class="tq-list">'+
+        work.map(function(x,i){return '<div class="tq-row" data-i="'+i+'"><div class="tq-grid"><input class="tq-name" maxlength="80" placeholder="Name" value="'+escT(x.name)+'">'+
+          '<select class="tq-role"><option value="">(no label)</option>'+['Parent','Student','Alumni'].map(function(r){return '<option'+(x.role===r?' selected':'')+'>'+r+'</option>'}).join('')+(x.role&&['Parent','Student','Alumni'].indexOf(x.role)<0?'<option selected>'+escT(x.role)+'</option>':'')+'</select></div>'+
+          '<textarea class="tq-text" rows="3" maxlength="700" placeholder="What they said">'+escT(x.text)+'</textarea>'+
+          '<div class="tq-acts"><button type="button" data-a="up" '+(i?'':'disabled')+'>↑</button><button type="button" data-a="down" '+(i<work.length-1?'':'disabled')+'>↓</button><button type="button" data-a="rm" class="tq-rm">Remove</button></div></div>'}).join('')+
+        '</div><div class="tq-foot"><button type="button" class="tq-add">+ Add testimonial</button><span class="tq-st" role="status"></span><button type="button" class="tq-save">Save</button></div></div>';
+      tq.querySelector('.tq-x').onclick=function(){tq.hidden=true};
+      tq.querySelector('.tq-add').onclick=function(){pull();work.push({id:'quote-n'+Date.now(),name:'',role:'Parent',text:''});draw();var r=tq.querySelectorAll('.tq-row');r[r.length-1].querySelector('.tq-name').focus()};
+      tq.querySelectorAll('.tq-acts button').forEach(function(btn){btn.onclick=function(){pull();var i=+btn.closest('.tq-row').dataset.i,a=btn.dataset.a;
+        if(a==='rm'){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Click again to remove';return}work.splice(i,1)}
+        if(a==='up'&&i>0){var t=work[i-1];work[i-1]=work[i];work[i]=t}
+        if(a==='down'&&i<work.length-1){var t2=work[i+1];work[i+1]=work[i];work[i]=t2}
+        draw()}});
+      tq.querySelector('.tq-save').onclick=save;
+    }
+    function pull(){tq.querySelectorAll('.tq-row').forEach(function(r){var x=work[+r.dataset.i];x.name=r.querySelector('.tq-name').value.trim();x.role=r.querySelector('.tq-role').value;x.text=r.querySelector('.tq-text').value.trim()})}
+    function save(){pull();var st=tq.querySelector('.tq-st');var clean=work.filter(function(x){return x.name&&x.text});
+      if(clean.length<work.length&&!confirm('Testimonials without a name or text will be left out. Continue?'))return;
+      st.textContent='Saving…';
+      fresh().then(function(){return req('/rest/v1/site_content?on_conflict=slot',{method:'POST',auth:true,headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{slot:'testimonials',html:JSON.stringify(clean)}])})})
+        .then(function(){tList=clean;window.csRenderQuotes(clean);st.textContent='Saved. Visitors now see these testimonials.';setTimeout(function(){tq.hidden=true},900)})
+        .catch(function(e){st.textContent='Couldn\'t save: '+e.message})}
+    draw();tq.hidden=false;
+  }
   document.querySelectorAll('a.vid .ph[data-slot]').forEach(function(el){renderEl(el,el.dataset.slot)});
   /* hero background video */
   var heroBg=document.getElementById('hero-bg'),bgTools=document.getElementById('bg-tools');
