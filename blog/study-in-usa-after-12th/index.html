@@ -1841,6 +1841,13 @@ html:root body .vids.gal-slide .gal-item figcaption b{display:-webkit-box;-webki
 html:root body .vids.gal-slide .gal-item figcaption span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html:root body .vids.gal-slide .gal-item:not(:has(figcaption))::after{content:"";display:block;height:7.4rem}
 body.admin .vids.gal-slide .gal-item:not(:has(figcaption))::after{display:none}
+
+/* testimonials: bigger photo, city + college line */
+html:root body .quote .q-av{width:76px!important;height:76px!important}
+html:root body .quote .q-head{gap:1rem;align-items:center}
+.q-college{display:block;font-size:.8rem;font-weight:600;color:#004884;margin-top:.15rem;line-height:1.35}
+.tq-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media (max-width:560px){.tq-grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2997,11 +3004,11 @@ body.admin .vids.gal-slide .gal-item:not(:has(figcaption))::after{display:none}
   function escT(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function ini(t){return String(t).split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
   function qCard(x,hidden){var who=x.name+(x.role?', '+x.role:'');
-    return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div><div class="q-who"><cite>'+escT(x.name)+'</cite>'+(x.role?'<span class="q-role">'+escT(x.role)+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+escT(x.text)+'</p></figure>'}
+    return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div><div class="q-who"><cite>'+escT(x.name)+'</cite>'+((x.role||x.city)?'<span class="q-role">'+escT([x.role,x.city].filter(Boolean).join(' · '))+'</span>':'')+(x.college?'<span class="q-college">🎓 '+escT(x.college)+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+escT(x.text)+'</p></figure>'}
   function renderQuotes(list){
     var h=Math.ceil(list.length/2),r1=list.slice(0,h),r2=list.slice(h);
     function row(l,rev){if(!l.length)return '';return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(l.length*7)+'s">'+l.map(function(x){return qCard(x)}).join('')+l.map(function(x){return qCard(x,true)}).join('')+'</div></div>'}
-    document.getElementById('home-quotes').innerHTML=row(r1,false)+row(r2,true);
+    document.getElementById('home-quotes').innerHTML=row(list,false);
     document.getElementById('about-quotes').innerHTML=list.map(function(x){return qCard(x)}).join('');
     if(window.csRegisterPh){window.csRegisterPh(document.getElementById('home-quotes'));window.csRegisterPh(document.getElementById('about-quotes'))}
   }
@@ -3448,7 +3455,8 @@ body.admin .vids.gal-slide .gal-item:not(:has(figcaption))::after{display:none}
         '<p class="tq-help">Change any name or text, reorder with the arrows, remove ones you don\'t want, or add new ones. Photos are added on the website itself (the round photo on each card). Click <b>Save</b> when done.</p><div class="tq-list">'+
         work.map(function(x,i){return '<div class="tq-row" data-i="'+i+'"><div class="tq-grid"><input class="tq-name" maxlength="80" placeholder="Name" value="'+escT(x.name)+'">'+
           '<select class="tq-role"><option value="">(no label)</option>'+['Parent','Student','Alumni'].map(function(r){return '<option'+(x.role===r?' selected':'')+'>'+r+'</option>'}).join('')+(x.role&&['Parent','Student','Alumni'].indexOf(x.role)<0?'<option selected>'+escT(x.role)+'</option>':'')+'</select></div>'+
-          '<textarea class="tq-text" rows="3" maxlength="700" placeholder="What they said">'+escT(x.text)+'</textarea>'+
+          '<div class="tq-grid2"><input class="tq-city" maxlength="60" placeholder="City (optional), e.g. Chandigarh" value="'+escT(x.city||'')+'"><input class="tq-college" maxlength="120" placeholder="College they went to (optional), e.g. NYU Stern" value="'+escT(x.college||'')+'"></div>'+
+          '<textarea class="tq-text" rows="3" maxlength="900" placeholder="What they said">'+escT(x.text)+'</textarea>'+
           '<div class="tq-acts"><button type="button" data-a="up" '+(i?'':'disabled')+'>↑</button><button type="button" data-a="down" '+(i<work.length-1?'':'disabled')+'>↓</button><button type="button" data-a="rm" class="tq-rm">Remove</button></div></div>'}).join('')+
         '</div><div class="tq-foot"><button type="button" class="tq-add">+ Add testimonial</button><span class="tq-st" role="status"></span><button type="button" class="tq-save">Save</button></div></div>';
       tq.querySelector('.tq-x').onclick=function(){tq.hidden=true};
@@ -3460,7 +3468,7 @@ body.admin .vids.gal-slide .gal-item:not(:has(figcaption))::after{display:none}
         draw()}});
       tq.querySelector('.tq-save').onclick=save;
     }
-    function pull(){tq.querySelectorAll('.tq-row').forEach(function(r){var x=work[+r.dataset.i];x.name=r.querySelector('.tq-name').value.trim();x.role=r.querySelector('.tq-role').value;x.text=r.querySelector('.tq-text').value.trim()})}
+    function pull(){tq.querySelectorAll('.tq-row').forEach(function(r){var x=work[+r.dataset.i];x.name=r.querySelector('.tq-name').value.trim();x.role=r.querySelector('.tq-role').value;x.city=r.querySelector('.tq-city').value.trim();x.college=r.querySelector('.tq-college').value.trim();x.text=r.querySelector('.tq-text').value.trim()})}
     function save(){pull();var st=tq.querySelector('.tq-st');var clean=work.filter(function(x){return x.name&&x.text});
       if(clean.length<work.length&&!confirm('Testimonials without a name or text will be left out. Continue?'))return;
       st.textContent='Saving…';
