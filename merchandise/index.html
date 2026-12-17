@@ -1932,6 +1932,13 @@ html:root body .tsl .q-who{padding-top:.7rem}
   .tb-more[hidden]{display:none}
 }
 @media (max-width:760px){html:root body .tsl .quote.tq-big{grid-template-columns:1fr!important;justify-items:center;text-align:center}html:root body .tsl .tb-body{justify-items:center;width:100%}}
+
+/* section heading + bold highlights */
+.sec-sub{max-width:620px;margin:.2rem auto 0;color:#555;font-size:1rem;line-height:1.6}
+html:root body .tsl .tb-text strong,html:root body #about-quotes .quote p strong{font-weight:600;color:#000;background:linear-gradient(transparent 62%,#FFF1B8 62%);padding:0 .08em}
+.tq-tools{display:flex;gap:.4rem}
+.tq-b{border:1px solid #000;background:#fff;border-radius:8px;padding:.25rem .7rem;font-size:.8rem;cursor:pointer}
+.tq-b b{font-weight:800}
 </style>
 </head>
 <body>
@@ -2148,7 +2155,7 @@ html:root body .tsl .q-who{padding-top:.7rem}
 
   <section class="alt">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Testimonials</span><h2>Hear it from parents and students</h2></div>
+      <div class="sec-head"><span class="eyebrow">Voices of Clarity</span><h2>Real stories from the families we guide</h2><div class="sec-sub">From confused to confident: hear how students and parents found the right path with College Smart.</div></div>
       <div class="yt-bar"><a class="g-rev" href="https://maps.app.goo.gl/tqcFeaWu5AxwbqQCA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Read our Google reviews</a><a class="yt-sub" id="yt-sub" href="https://www.youtube.com/channel/UCzf5VlIHnkG5cPNGNCy2_FA" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.7 15.1V8.9L15.2 12z"/></svg>Subscribe on YouTube</a>
         <div class="yt-admin" hidden><input type="url" id="yt-ch" placeholder="Paste your YouTube channel link"><button type="button" id="yt-ch-save">Save channel</button><span id="yt-ch-st" role="status"></span>
         <input type="url" id="yt-pl" placeholder="Paste the Voices of Clarity playlist link"><button type="button" id="yt-pl-save">Save playlist</button><span id="yt-pl-st" role="status"></span></div></div>
@@ -3051,14 +3058,15 @@ html:root body .tsl .q-who{padding-top:.7rem}
   /* ---------- testimonials: editable in Admin (stored in Supabase site_content, slot "testimonials") ---------- */
   var TESTIMONIALS=[{"id": "quote-0", "name": "Aditi Bajaj", "role": "Parent", "text": "You literally take the pain of the whole process off our shoulders."}, {"id": "quote-1", "name": "Shivali Goel", "role": "Parent", "text": "You don't need to think about anything when you enrol with College Smart."}, {"id": "quote-2", "name": "Nyssa Gupta", "role": "Student", "text": "Even when I was having a freakout at 1 AM, they would answer the calls or chat."}, {"id": "quote-3", "name": "Sanya Dhawan", "role": "Student", "text": "They helped me change my stream from engineering to business and shape my story around it."}, {"id": "quote-4", "name": "Khushi", "role": "Student", "text": "I was giving up on my dream university. They made me push harder and I finally got in."}, {"id": "quote-5", "name": "Abhir", "role": "Student", "text": "They helped me understand my strengths and weaknesses and discover the interests that led me to my major. College Smart was there to support me at every step of the way."}, {"id": "quote-7", "name": "Amber Poply", "role": "Student", "text": "When Navya ma'am wasn't available, the team made sure I wasn't lagging behind and kept me updated every time. Even though I wasn't from Chandigarh, the process was very smooth and structured for me."}, {"id": "quote-8", "name": "Karan", "role": "", "text": "They are just one call away."}, {"id": "quote-9", "name": "Kynaa", "role": "Student", "text": "Helped me figure out what I wanted to do. Everything was made easy with them."}, {"id": "quote-10", "name": "Nandika", "role": "Student", "text": "The College Smart team was just a text away."}, {"id": "quote-13", "name": "College Smart family", "role": "", "text": "Very organised, very supportive. They constantly push you to work harder."}];
   function escT(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function richT(t){return escT(String(t||'').trim()).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>').replace(/\n\s*\n+/g,'<br>').replace(/\n/g,'<br>')}
   function ini(t){return String(t).split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join('')}
   function qCard(x,hidden){var who=x.name+(x.role?', '+x.role:'');
-    return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div><div class="q-who"><cite>'+escT(x.name)+'</cite>'+((x.role||x.city)?'<span class="q-role">'+escT([x.role,x.city].filter(Boolean).join(' · '))+'</span>':'')+(x.college?'<span class="q-college">🎓 '+escT(x.college)+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+escT(x.text)+'</p></figure>'}
+    return '<figure class="quote" style="margin:0"'+(hidden?' aria-hidden="true"':'')+'><div class="q-head"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div><div class="q-who"><cite>'+escT(x.name)+'</cite>'+((x.role||x.city)?'<span class="q-role">'+escT([x.role,x.city].filter(Boolean).join(' · '))+'</span>':'')+(x.college?'<span class="q-college">🎓 '+escT(x.college)+'</span>':'')+'</div></div><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p>'+richT(x.text)+'</p></figure>'}
   /* Home: one big testimonial at a time */
   function bigCard(x,i,n){var who=x.name+(x.role?', '+x.role:'');
     return '<figure class="quote tq-big" style="margin:0" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+n+'"'+(i?' aria-hidden="true"':'')+'>'+
       '<div class="tb-photo"><div class="ph q-av" data-slot-fixed="'+escT(x.id)+'" data-initials="'+escT(ini(x.name))+'"><div class="tag">'+escT(who)+'</div></div></div>'+
-      '<div class="tb-body"><span class="tb-mark" aria-hidden="true">“</span><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tb-text">'+escT(x.text)+'</p><button type="button" class="tb-more" hidden>Read more</button>'+
+      '<div class="tb-body"><span class="tb-mark" aria-hidden="true">“</span><div class="q-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tb-text">'+richT(x.text)+'</p><button type="button" class="tb-more" hidden>Read more</button>'+
       '<div class="q-who"><cite>'+escT(x.name)+'</cite>'+((x.role||x.city)?'<span class="q-role">'+escT([x.role,x.city].filter(Boolean).join(' · '))+'</span>':'')+(x.college?'<span class="q-college">🎓 '+escT(x.college)+'</span>':'')+'</div></div></figure>'}
   function spotlight(list){if(!list.length)return '';
     return '<div class="tsl"><div class="tsl-view"><div class="tsl-track">'+list.map(function(x,i){return bigCard(x,i,list.length)}).join('')+'</div></div>'+
@@ -3530,11 +3538,11 @@ html:root body .tsl .q-who{padding-top:.7rem}
     var work=JSON.parse(JSON.stringify(tList));
     function draw(){
       tq.innerHTML='<div class="tq-box"><div class="tq-top"><b>Edit testimonials</b><button type="button" class="tq-x" aria-label="Close">×</button></div>'+
-        '<p class="tq-help">Change any name or text, reorder with the arrows, remove ones you don\'t want, or add new ones. Photos are added on the website itself (the round photo on each card). Click <b>Save</b> when done.</p><div class="tq-list">'+
+        '<p class="tq-help">Change any name or text, reorder with the arrows, remove ones you don\'t want, or add new ones. Photos are added on the website itself (the round photo on each card). To make words <b>bold</b>, select them in the text box and click <b>B</b> (it adds **stars** around them). Click <b>Save</b> when done.</p><div class="tq-list">'+
         work.map(function(x,i){return '<div class="tq-row" data-i="'+i+'"><div class="tq-grid"><input class="tq-name" maxlength="80" placeholder="Name" value="'+escT(x.name)+'">'+
           '<select class="tq-role"><option value="">(no label)</option>'+['Parent','Student','Alumni'].map(function(r){return '<option'+(x.role===r?' selected':'')+'>'+r+'</option>'}).join('')+(x.role&&['Parent','Student','Alumni'].indexOf(x.role)<0?'<option selected>'+escT(x.role)+'</option>':'')+'</select></div>'+
           '<div class="tq-grid2"><input class="tq-city" maxlength="60" placeholder="City (optional), e.g. Chandigarh" value="'+escT(x.city||'')+'"><input class="tq-college" maxlength="120" placeholder="College they went to (optional), e.g. NYU Stern" value="'+escT(x.college||'')+'"></div>'+
-          '<textarea class="tq-text" rows="3" maxlength="900" placeholder="What they said">'+escT(x.text)+'</textarea>'+
+          '<div class="tq-tools"><button type="button" class="tq-b" title="Make the selected words bold"><b>B</b> Bold selected words</button></div><textarea class="tq-text" rows="4" maxlength="4000" placeholder="What they said">'+escT(x.text)+'</textarea>'+
           '<div class="tq-acts"><button type="button" data-a="up" '+(i?'':'disabled')+'>↑</button><button type="button" data-a="down" '+(i<work.length-1?'':'disabled')+'>↓</button><button type="button" data-a="rm" class="tq-rm">Remove</button></div></div>'}).join('')+
         '</div><div class="tq-foot"><button type="button" class="tq-add">+ Add testimonial</button><span class="tq-st" role="status"></span><button type="button" class="tq-save">Save</button></div></div>';
       tq.querySelector('.tq-x').onclick=function(){tq.hidden=true};
@@ -3545,6 +3553,10 @@ html:root body .tsl .q-who{padding-top:.7rem}
         if(a==='down'&&i<work.length-1){var t2=work[i+1];work[i+1]=work[i];work[i]=t2}
         draw()}});
       tq.querySelector('.tq-save').onclick=save;
+      tq.querySelectorAll('.tq-b').forEach(function(btn){btn.onmousedown=function(e){e.preventDefault()};btn.onclick=function(){var ta=btn.closest('.tq-row').querySelector('.tq-text'),a=ta.selectionStart,b=ta.selectionEnd;if(a===b){ta.focus();return}
+        var v=ta.value,sel=v.slice(a,b),lead=sel.match(/^\s*/)[0],trail=sel.match(/\s*$/)[0],core=sel.trim();
+        if(/^\*\*[\s\S]*\*\*$/.test(core))core=core.slice(2,-2);else core='**'+core+'**';
+        ta.value=v.slice(0,a)+lead+core+trail+v.slice(b);ta.focus();ta.setSelectionRange(a,a+lead.length+core.length+trail.length)}});
     }
     function pull(){tq.querySelectorAll('.tq-row').forEach(function(r){var x=work[+r.dataset.i];x.name=r.querySelector('.tq-name').value.trim();x.role=r.querySelector('.tq-role').value;x.city=r.querySelector('.tq-city').value.trim();x.college=r.querySelector('.tq-college').value.trim();x.text=r.querySelector('.tq-text').value.trim()})}
     function save(){pull();var st=tq.querySelector('.tq-st');var clean=work.filter(function(x){return x.name&&x.text});
