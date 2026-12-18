@@ -2002,6 +2002,32 @@ html:root body footer.site .fbot{padding-bottom:68px}
 .rm-tabs [role=tab]::after{content:"+";position:absolute;top:.55rem;right:.75rem;font-size:1.1rem;font-weight:700;color:#999}
 .rm-tabs [role=tab][aria-selected=true]::after{content:"–";color:#FFDE59}
 .rm-tabs [role=tab]{padding-right:2.2rem}
+
+/* roadmap grade buttons: bigger and eye-catching */
+html:root body .rm-tabs{gap:1rem;margin-bottom:2.2rem}
+html:root body .rm-tabs [role=tab]{min-width:250px;padding:1.15rem 3.6rem 1.15rem 1.4rem;border:2px solid #000;background:#FFDE59;border-radius:20px;box-shadow:0 6px 0 #000;transition:transform .15s,box-shadow .15s,background .2s;gap:.25rem}
+html:root body .rm-tabs [role=tab] b{font-size:1.2rem;font-weight:800;color:#000}
+html:root body .rm-tabs [role=tab] span{font-size:.85rem;color:#222;font-weight:500}
+html:root body .rm-tabs [role=tab] span::after{content:" · Tap to view";color:#004884;font-weight:700}
+html:root body .rm-tabs [role=tab]::after{content:"+";top:50%;right:1rem;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#000;color:#FFDE59;display:grid;place-items:center;font-size:1.2rem;line-height:1}
+html:root body .rm-tabs [role=tab]:hover{transform:translateY(-3px);box-shadow:0 9px 0 #000}
+html:root body .rm-tabs [role=tab]:active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+html:root body .rm-tabs [role=tab][aria-selected=true]{background:#000;box-shadow:0 6px 0 #FFDE59}
+html:root body .rm-tabs [role=tab][aria-selected=true] b{color:#FFDE59}
+html:root body .rm-tabs [role=tab][aria-selected=true] span{color:#fff}
+html:root body .rm-tabs [role=tab][aria-selected=true] span::after{content:" · Open";color:#9DD3F5}
+html:root body .rm-tabs [role=tab][aria-selected=true]::after{content:"–";background:#FFDE59;color:#000}
+@keyframes rmNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+html:root body .rm-tabs:not(:has([aria-selected=true])) [role=tab]{animation:rmNudge 2.4s ease-in-out infinite}
+html:root body .rm-tabs:not(:has([aria-selected=true])) [role=tab]:nth-child(2){animation-delay:.25s}
+html:root body .rm-tabs:not(:has([aria-selected=true])) [role=tab]:nth-child(3){animation-delay:.5s}
+html:root body .rm-tabs [role=tab]:hover{animation:none}
+@media (prefers-reduced-motion:reduce){html:root body .rm-tabs [role=tab]{animation:none!important}}
+@media (max-width:760px){
+  html:root body .rm-tabs{flex-direction:column;align-items:stretch;gap:.8rem}
+  html:root body .rm-tabs [role=tab]{min-width:0;text-align:left;padding:1rem 3.2rem 1rem 1.2rem}
+  html:root body .rm-tabs [role=tab] b{font-size:1.1rem}
+}
 </style>
 </head>
 <body>
