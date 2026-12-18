@@ -1943,6 +1943,59 @@ html:root body .tsl .tb-text strong,html:root body #about-quotes .quote p strong
 /* no yellow "book a session" banner on the Admissions page */
 html:root body[data-view="admissions"] footer.site .fcta,html:root body[data-view="profile"] footer.site .fcta,html:root body[data-view="workshops"] footer.site .fcta,html:root body[data-view="about"] footer.site .fcta,html:root body[data-view="career"] footer.site .fcta,html:root body[data-view="shop"] footer.site .fcta,html:root body[data-view="blog"] footer.site .fcta{display:none!important}
 html:root body footer.site .fbot{padding-bottom:68px}
+
+/* profile-building mentorship roadmap */
+.rm-sec{background:#fff;padding:clamp(3.5rem,7vw,5.5rem) 0}
+.rm-head{text-align:center;max-width:720px;margin:0 auto 1.8rem}
+.rm-eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.7rem}
+.rm-title{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.rm-sub{color:#555;margin-top:.6rem}
+.rm-tabs{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin:0 auto 2rem}
+.rm-tabs [role=tab]{display:grid;gap:.15rem;text-align:left;border:1.5px solid #CFE6F8;background:#fff;border-radius:16px;padding:.8rem 1.3rem;cursor:pointer;font-family:inherit;min-width:190px;transition:all .2s}
+.rm-tabs [role=tab] b{font-size:1rem;color:#000}
+.rm-tabs [role=tab] span{font-size:.78rem;color:#555}
+.rm-tabs [role=tab]:hover{border-color:#000}
+.rm-tabs [role=tab][aria-selected=true]{background:#000;border-color:#000}
+.rm-tabs [role=tab][aria-selected=true] b{color:#FFDE59}
+.rm-tabs [role=tab][aria-selected=true] span{color:#fff}
+.rm-panel[hidden]{display:none}
+.rm-panel{animation:rmIn .35s ease}
+@keyframes rmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rm-intro{text-align:center;max-width:680px;margin:0 auto 1.8rem;color:#333;line-height:1.65}
+.rm-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:1100px){.rm-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.rm-grid4{grid-template-columns:1fr}}
+.rm-phase{border:1px solid #E3EEF7;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -22px rgba(0,0,0,.35)}
+.rm-ph-top{background:var(--pc);color:#fff;padding:1rem 1.2rem;display:grid;gap:.1rem}
+.rm-grade{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.rm-name{font-size:1.35rem;font-weight:700}
+.rm-steps{padding:1rem 1.1rem 1.2rem;display:grid;gap:.85rem;position:relative}
+.rm-step{display:grid;grid-template-columns:30px 1fr;gap:.7rem;align-items:start;position:relative}
+.rm-step:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:-.85rem;width:2px;background:#E3EEF7}
+.rm-n{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,#fff)}
+.rm-t{font-weight:700;font-size:.93rem;line-height:1.3;color:#000}
+.rm-d{font-size:.82rem;color:#555;line-height:1.5;margin-top:.15rem}
+.rm-line{border:1px solid #E3EEF7;border-radius:24px;background:#EEF8FF;padding:1.6rem 1.4rem 1.8rem}
+.rm-line-head{text-align:center;margin-bottom:1.4rem}
+.rm-line-head .rm-grade{display:inline-block;background:#000;color:#FFDE59;padding:.45rem 1rem;border-radius:999px;opacity:1}
+.rm-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;position:relative}
+.rm-track::before{content:"";position:absolute;left:10%;right:10%;top:24px;height:3px;background:linear-gradient(90deg,#004884,#2BA6C9,#7CB342,#F2A62B,#A23B72);border-radius:3px}
+.rm-node{text-align:center;display:grid;justify-items:center;gap:.35rem;position:relative}
+.rm-node .rm-n{width:50px;height:50px;font-size:1.25rem;box-shadow:0 0 0 6px #EEF8FF,0 8px 18px -8px rgba(0,0,0,.4)}
+.rm-node .rm-t{margin-top:.5rem}
+@media (max-width:760px){
+  .rm-tabs [role=tab]{min-width:0;flex:1 1 30%;padding:.7rem .8rem;text-align:center}
+  .rm-tabs [role=tab] b{font-size:.9rem}.rm-tabs [role=tab] span{font-size:.7rem}
+  .rm-track{grid-template-columns:1fr;gap:1.1rem}
+  .rm-track::before{left:24px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(180deg,#004884,#2BA6C9,#7CB342,#F2A62B,#A23B72)}
+  .rm-node{grid-template-columns:50px 1fr;text-align:left;justify-items:start;align-items:center;column-gap:.9rem}
+  .rm-node .rm-n{grid-row:span 2}
+  .rm-node .rm-t{margin-top:0}
+}
+.rm-cta{text-align:center;margin-top:2rem}
+.rm-btn{display:inline-flex;background:#000;color:#fff;text-decoration:none;border-radius:999px;padding:1rem 1.8rem;font:700 .8rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.rm-btn:hover{background:#222}
+@media (min-width:761px){.rm-track{align-items:start}.rm-node{align-content:start}}
 </style>
 </head>
 <body>
@@ -2700,6 +2753,20 @@ html:root body footer.site .fbot{padding-bottom:68px}
         <div class="fw-row"><div class="L">R</div><div><h3>Relevance</h3><p class="muted">Doing things that matter to your future and your admissions.</p></div></div>
         <div class="fw-row"><div class="L">E</div><div><h3>Execution</h3><p class="muted">A step-by-step plan with timelines, tracking and reflection.</p></div></div>
       </div>
+    </div>
+  </section>
+  <section class="rm-sec" id="roadmap">
+    <div class="wrap">
+      <div class="rm-head"><span class="rm-eyebrow">The mentorship roadmap</span><div class="rm-title" role="heading" aria-level="2">How profile building works, grade by grade</div><div class="rm-sub">Choose when your child joins College Smart to see the plan.</div></div>
+      <div class="rm-tabs" role="tablist" aria-label="When your child joins">
+        <button type="button" role="tab" id="rmt-4" aria-controls="rmp-4" aria-selected="true"><b>Grade 9 or below</b><span>4-year roadmap</span></button>
+        <button type="button" role="tab" id="rmt-11" aria-controls="rmp-11" aria-selected="false" tabindex="-1"><b>Grade 11</b><span>Year 1 roadmap</span></button>
+        <button type="button" role="tab" id="rmt-12" aria-controls="rmp-12" aria-selected="false" tabindex="-1"><b>Grade 12</b><span>One-year roadmap</span></button>
+      </div>
+      <div class="rm-panel" role="tabpanel" id="rmp-4" aria-labelledby="rmt-4"><div class="rm-intro">Four years, four stages. Each year builds on the last, so the student arrives at applications with clarity, depth and a story that is truly theirs.</div><div class="rm-grid4"><div class="rm-phase" style="--pc:#004884"><div class="rm-ph-top"><span class="rm-grade">Grade 9</span><span class="rm-name">Discovery</span></div><div class="rm-steps"><div class="rm-step" style="--c:#004884"><span class="rm-n">1</span><div><div class="rm-t">Aptitude tests</div><div class="rm-d">Discover natural strengths, interests and learning style.</div></div></div><div class="rm-step" style="--c:#2BA6C9"><span class="rm-n">2</span><div><div class="rm-t">Career exploration</div><div class="rm-d">Explore fields and careers through talks, reading and short projects.</div></div></div><div class="rm-step" style="--c:#7CB342"><span class="rm-n">3</span><div><div class="rm-t">Skill building</div><div class="rm-d">Leadership, creativity, communication and more.</div></div></div><div class="rm-step" style="--c:#F2A62B"><span class="rm-n">4</span><div><div class="rm-t">Academic &amp; non-academic planning</div><div class="rm-d">Plan subjects, activities and competitions together.</div></div></div><div class="rm-step" style="--c:#A23B72"><span class="rm-n">5</span><div><div class="rm-t">Summer program guidance</div><div class="rm-d">Choose summer programs that add real depth.</div></div></div></div></div><div class="rm-phase" style="--pc:#2BA6C9"><div class="rm-ph-top"><span class="rm-grade">Grade 10</span><span class="rm-name">Development</span></div><div class="rm-steps"><div class="rm-step" style="--c:#004884"><span class="rm-n">1</span><div><div class="rm-t">Standardised test skills</div><div class="rm-d">Build early skills for the SAT and IELTS.</div></div></div><div class="rm-step" style="--c:#2BA6C9"><span class="rm-n">2</span><div><div class="rm-t">Academic engagement</div><div class="rm-d">Stay strong in school and go deeper in favourite subjects.</div></div></div><div class="rm-step" style="--c:#7CB342"><span class="rm-n">3</span><div><div class="rm-t">Subject selection</div><div class="rm-d">Choose the right stream and subjects for Class 11.</div></div></div><div class="rm-step" style="--c:#F2A62B"><span class="rm-n">4</span><div><div class="rm-t">Workshop &amp; mentor exposure</div><div class="rm-d">Learn from workshops and mentors in fields of interest.</div></div></div><div class="rm-step" style="--c:#A23B72"><span class="rm-n">5</span><div><div class="rm-t">Capstone projects</div><div class="rm-d">Start a meaningful project the student owns.</div></div></div></div></div><div class="rm-phase" style="--pc:#7CB342"><div class="rm-ph-top"><span class="rm-grade">Grade 11</span><span class="rm-name">Definition</span></div><div class="rm-steps"><div class="rm-step" style="--c:#004884"><span class="rm-n">1</span><div><div class="rm-t">Personal branding</div><div class="rm-d">Shape a clear, authentic story of who the student is.</div></div></div><div class="rm-step" style="--c:#2BA6C9"><span class="rm-n">2</span><div><div class="rm-t">Capstone projects</div><div class="rm-d">Deepen the project with impact and results.</div></div></div><div class="rm-step" style="--c:#7CB342"><span class="rm-n">3</span><div><div class="rm-t">Résumé building</div><div class="rm-d">Turn activities and achievements into a strong résumé.</div></div></div><div class="rm-step" style="--c:#F2A62B"><span class="rm-n">4</span><div><div class="rm-t">Skill development</div><div class="rm-d">Build the skills target universities look for.</div></div></div><div class="rm-step" style="--c:#A23B72"><span class="rm-n">5</span><div><div class="rm-t">Career clarity</div><div class="rm-d">Confirm the direction: course, country and career.</div></div></div></div></div><div class="rm-phase" style="--pc:#A23B72"><div class="rm-ph-top"><span class="rm-grade">Grade 12</span><span class="rm-name">Demonstration</span></div><div class="rm-steps"><div class="rm-step" style="--c:#004884"><span class="rm-n">1</span><div><div class="rm-t">Personal branding</div><div class="rm-d">Present the student&#x27;s story with confidence.</div></div></div><div class="rm-step" style="--c:#2BA6C9"><span class="rm-n">2</span><div><div class="rm-t">Capstone projects</div><div class="rm-d">Complete and showcase the project&#x27;s impact.</div></div></div><div class="rm-step" style="--c:#7CB342"><span class="rm-n">3</span><div><div class="rm-t">University shortlisting</div><div class="rm-d">A balanced list of best-fit universities.</div></div></div><div class="rm-step" style="--c:#F2A62B"><span class="rm-n">4</span><div><div class="rm-t">Application &amp; essay guidance</div><div class="rm-d">Essays, SOPs and applications, step by step.</div></div></div><div class="rm-step" style="--c:#A23B72"><span class="rm-n">5</span><div><div class="rm-t">Scholarship applications</div><div class="rm-d">Find and apply for scholarships and aid.</div></div></div></div></div></div></div>
+      <div class="rm-panel" role="tabpanel" id="rmp-11" aria-labelledby="rmt-11" hidden><div class="rm-intro">Joining in Grade 11? In the first year we define the student's direction and build the profile that applications will stand on.</div><div class="rm-line"><div class="rm-line-head"><span class="rm-grade">Grade 11 · Defining</span></div><div class="rm-track"><div class="rm-node" style="--c:#004884"><span class="rm-n">1</span><div class="rm-t">Personal branding</div><div class="rm-d">Shape a clear, authentic story of who the student is.</div></div><div class="rm-node" style="--c:#2BA6C9"><span class="rm-n">2</span><div class="rm-t">Capstone projects</div><div class="rm-d">Deepen the project with impact and results.</div></div><div class="rm-node" style="--c:#7CB342"><span class="rm-n">3</span><div class="rm-t">Résumé building</div><div class="rm-d">Turn activities and achievements into a strong résumé.</div></div><div class="rm-node" style="--c:#F2A62B"><span class="rm-n">4</span><div class="rm-t">Skill development</div><div class="rm-d">Build the skills target universities look for.</div></div><div class="rm-node" style="--c:#A23B72"><span class="rm-n">5</span><div class="rm-t">Career clarity</div><div class="rm-d">Confirm the direction: course, country and career.</div></div></div></div></div>
+      <div class="rm-panel" role="tabpanel" id="rmp-12" aria-labelledby="rmt-12" hidden><div class="rm-intro">Joining in Grade 12? A focused one-year plan from personal branding to applications and scholarships.</div><div class="rm-line"><div class="rm-line-head"><span class="rm-grade">Grade 12 · One-year roadmap</span></div><div class="rm-track"><div class="rm-node" style="--c:#004884"><span class="rm-n">1</span><div class="rm-t">Personal branding</div><div class="rm-d">Present the student&#x27;s story with confidence.</div></div><div class="rm-node" style="--c:#2BA6C9"><span class="rm-n">2</span><div class="rm-t">Capstone projects</div><div class="rm-d">Complete and showcase the project&#x27;s impact.</div></div><div class="rm-node" style="--c:#7CB342"><span class="rm-n">3</span><div class="rm-t">University shortlisting</div><div class="rm-d">A balanced list of best-fit universities.</div></div><div class="rm-node" style="--c:#F2A62B"><span class="rm-n">4</span><div class="rm-t">Application &amp; essay guidance</div><div class="rm-d">Essays, SOPs and applications, step by step.</div></div><div class="rm-node" style="--c:#A23B72"><span class="rm-n">5</span><div class="rm-t">Scholarship applications</div><div class="rm-d">Find and apply for scholarships and aid.</div></div></div></div></div>
+      <div class="rm-cta"><a class="rm-btn" href="/book-clarity-session/">Find the right plan for your child</a></div>
     </div>
   </section>
 
@@ -3920,6 +3987,9 @@ html:root body footer.site .fbot{padding-bottom:68px}
     if(/^https?:$/.test(location.protocol)){try{history.pushState(null,'',href)}catch(x){location.hash=v;return}route()}
     else{if(location.hash==='#'+v)route();else location.hash=v}
   });
+  (function(){var tabs=[].slice.call(document.querySelectorAll('.rm-tabs [role=tab]'));
+    function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})})})();
   window.addEventListener('popstate',route);window.addEventListener('hashchange',route);route();
 })();
 </script>
