@@ -1940,6 +1940,10 @@ html:root body .tsl .tb-text strong,html:root body #about-quotes .quote p strong
 .tq-tools{display:flex;gap:.4rem}
 .tq-b{border:1px solid #000;background:#fff;border-radius:8px;padding:.25rem .7rem;font-size:.8rem;cursor:pointer}
 .tq-b b{font-weight:800}
+
+/* no yellow "book a session" banner on the Admissions page */
+html:root body[data-view="admissions"] footer.site .fcta{display:none!important}
+html:root body footer.site .fbot{padding-bottom:68px}
 </style>
 </head>
 <body>
@@ -3925,6 +3929,7 @@ html:root body .tsl .tb-text strong,html:root body #about-quotes .quote p strong
     else h=viewFromPath();
     if(views.indexOf(h)<0)h='home';
     if(TITLES[h])document.title=TITLES[h];
+    document.body.setAttribute('data-view',h);
     views.forEach(function(v){document.getElementById('v-'+v).hidden=v!==h});
     if(h==='leads')showLeadsView();
     menu.querySelectorAll('a').forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')===PATHS[h]||a.getAttribute('href')==='#'+h);if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')});
