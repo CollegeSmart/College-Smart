@@ -2024,6 +2024,10 @@ html:root body .chips .chip:has(.flag):hover .flag::before{animation-duration:1.
   html:root body .chips .chip .flag{margin-bottom:.65rem}
 }
 @media (prefers-reduced-motion:reduce){html:root body .chips .chip .flag::before{animation:none}}
+
+/* career hero: show the whole uploaded photo */
+html:root body #v-career .hero .ph.has-media{aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;align-self:center}
+html:root body #v-career .hero .ph.has-media .ph-media{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:contain!important;inset:auto!important}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
