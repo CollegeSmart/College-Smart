@@ -2047,6 +2047,11 @@ html:root body .chips .chip:has(.flag):hover .flag::before{animation-duration:1.
 /* career hero: show the whole uploaded photo */
 html:root body #v-career .hero .ph.has-media{aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;align-self:center}
 html:root body #v-career .hero .ph.has-media .ph-media{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:contain!important;inset:auto!important}
+
+/* about page testimonials: one row sliding right to left */
+html:root body #about-quotes.about-tmq{display:block;padding-block:0}
+html:root body #about-quotes .tmq-track{align-items:flex-start}
+html:root body #about-quotes .tmq .quote{width:min(380px,84vw)}
 </style>
 </head>
 <body>
@@ -3256,7 +3261,7 @@ html:root body #v-career .hero .ph.has-media .ph-media{position:static!important
     var h=Math.ceil(list.length/2),r1=list.slice(0,h),r2=list.slice(h);
     function row(l,rev){if(!l.length)return '';return '<div class="tmq'+(rev?' rev':'')+'"><div class="tmq-track" style="--dur:'+(l.length*7)+'s">'+l.map(function(x){return qCard(x)}).join('')+l.map(function(x){return qCard(x,true)}).join('')+'</div></div>'}
     document.getElementById('home-quotes').innerHTML=spotlight(list);initSpotlight();
-    document.getElementById('about-quotes').innerHTML=list.map(function(x){return qCard(x)}).join('');
+    var aq=document.getElementById('about-quotes');aq.className='tmq-wrap about-tmq';aq.innerHTML=row(list,false);
     if(window.csRegisterPh){window.csRegisterPh(document.getElementById('home-quotes'));window.csRegisterPh(document.getElementById('about-quotes'))}
   }
   window.csTestimonials=TESTIMONIALS;window.csRenderQuotes=renderQuotes;
