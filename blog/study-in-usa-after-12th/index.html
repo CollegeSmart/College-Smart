@@ -2141,6 +2141,30 @@ html:root body .steps.steps-icons p{font-size:.86rem;line-height:1.55;max-width:
   html:root body .steps.steps-icons p{grid-column:2;max-width:none;margin:0}
   html:root body .steps.steps-icons li:not(:last-child)::after{top:70px;left:31px;width:2px;height:calc(100% - 64px);background:repeating-linear-gradient(180deg,#9DBFDB 0 8px,transparent 8px 14px)}
 }
+
+/* gallery: Canva-style scrapbook cards */
+html:root body .vids.gal-slide{padding-top:22px}
+html:root body .vids.gal-slide .gal-item{overflow:visible;transform:rotate(-1.1deg);transition:transform .35s cubic-bezier(.2,.8,.2,1.2),box-shadow .35s,opacity .6s}
+html:root body .vids.gal-slide .gal-item:nth-child(even){transform:rotate(1deg)}
+html:root body .vids.gal-slide .gal-item:nth-child(3n){transform:rotate(-.5deg)}
+html:root body .vids.gal-slide .gal-item:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 22px 40px -20px rgba(0,0,0,.5);z-index:2}
+html:root body .vids.gal-slide .gal-item::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,rgba(255,222,89,.92) 0 8px,rgba(255,232,140,.92) 8px 16px);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.12);z-index:3;pointer-events:none}
+html:root body .vids.gal-slide .gal-item:nth-child(even)::before{transform:rotate(5deg);background:repeating-linear-gradient(45deg,rgba(157,211,245,.92) 0 8px,rgba(190,226,248,.92) 8px 16px)}
+html:root body .vids.gal-slide .gal-item:nth-child(3n)::before{transform:rotate(-2deg);background:repeating-linear-gradient(45deg,rgba(255,155,135,.88) 0 8px,rgba(255,190,176,.88) 8px 16px)}
+html:root body .vids.gal-slide .gal-item>img{transition:filter .35s}
+html:root body .vids.gal-slide .gal-item:hover>img{filter:saturate(1.15) brightness(1.04)}
+/* pop-in when the gallery scrolls into view */
+html:root body .gal-slider.gal-anim:not(.gal-in) .gal-item{opacity:0;transform:translateY(30px) rotate(-4deg) scale(.96)}
+html:root body .gal-slider.gal-in .gal-item{transition-delay:calc(var(--gi,0)*90ms)}
+html:root body .gal-slider.gal-in .gal-item:hover{transition-delay:0s}
+/* sparkles around the gallery heading */
+h2.doodle{position:relative;display:inline-block}
+h2.doodle::before,h2.doodle::after{content:"";position:absolute;width:30px;height:30px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16Z' fill='%23FFDE59'/></svg>") center/contain no-repeat;animation:sparkle 2.8s ease-in-out infinite}
+h2.doodle::before{left:-40px;top:-6px}
+h2.doodle::after{right:-38px;bottom:-4px;width:26px;height:26px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17Z' fill='%232BA6C9'/><circle cx='34' cy='6' r='3' fill='%23FF9B87'/></svg>");animation-delay:1.2s}
+@keyframes sparkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.7) rotate(25deg)}}
+@media (max-width:760px){h2.doodle::before{left:-6px;top:-30px}h2.doodle::after{right:-4px;bottom:-26px}}
+@media (prefers-reduced-motion:reduce){h2.doodle::before,h2.doodle::after{animation:none}html:root body .gal-slider.gal-anim:not(.gal-in) .gal-item{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -2388,7 +2412,7 @@ html:root body .steps.steps-icons p{font-size:.86rem;line-height:1.55;max-width:
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Life at College Smart</span><h2>Our students, sessions and celebrations</h2></div>
+      <div class="sec-head"><span class="eyebrow">Life at College Smart</span><h2 class="doodle">Our students, sessions and celebrations</h2></div>
       <div class="vids" data-gallery="home-moments" data-hint="Caption (optional), e.g. Admit day celebration">
         <div class="ph wide"><div class="tag"><b>Photo</b>Students with their counsellor</div></div>
         <div class="ph wide"><div class="tag"><b>Photo</b>Admit day celebration</div></div>
@@ -4239,6 +4263,23 @@ html:root body .steps.steps-icons p{font-size:.86rem;line-height:1.55;max-width:
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);setTimeout(function(){run(en.target)},150)}})},{threshold:.6});
   function watch(){document.querySelectorAll('.stat .n').forEach(function(el){if(!el.dataset.counted)io.observe(el)})}
   if(document.readyState==='complete')setTimeout(watch,600);else window.addEventListener('load',function(){setTimeout(watch,600)});
+})();
+</script>
+
+<script>
+/* gallery cards pop in when they scroll into view */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);var t=en.target;
+    t.querySelectorAll('.gal-item').forEach(function(it,i){it.style.setProperty('--gi',Math.min(i,6))});
+    requestAnimationFrame(function(){t.classList.add('gal-in')});
+    setTimeout(function(){t.querySelectorAll('.gal-item').forEach(function(it){it.style.removeProperty('--gi')})},1600)}})},{threshold:.25});
+  var n=0,iv=setInterval(function(){
+    document.querySelectorAll('.gal-slider:not([data-popwatch])').forEach(function(g){g.setAttribute('data-popwatch','1');
+      if(document.body.classList.contains('admin'))return;
+      var r=g.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&g.offsetParent){return}
+      g.classList.add('gal-anim');io.observe(g)});
+    if(++n>20)clearInterval(iv)},700);
 })();
 </script>
 
