@@ -2190,6 +2190,39 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
 .pg-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:8px}
 .pg-rm{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#C0392B;color:#fff;font-size:.75rem;line-height:1;cursor:pointer;padding:0}
 .pg-st{font-size:.72rem;color:#333}.pg-st:empty{display:none}
+
+/* generic pop-in for [data-pop] groups */
+[data-pop].pop-wait>*{opacity:0;transform:translateY(26px) scale(.94)}
+[data-pop].pop-go>*{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1.25);transition-delay:calc(var(--pi,0)*85ms)}
+@media (prefers-reduced-motion:reduce){[data-pop].pop-wait>*{opacity:1;transform:none}}
+/* awards & certification: medal badges */
+html:root body .fw.awards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+html:root body .fw.awards .fw-row{position:relative;overflow:hidden;grid-template-columns:58px 1fr!important;align-items:center;gap:1rem;padding:1.15rem 1.2rem;border-radius:18px;background:#fff;border:1px solid #F1E3A6!important}
+html:root body .fw.awards .fw-row h3{font-size:1rem;line-height:1.3;margin-bottom:.2rem}
+html:root body .fw.awards .fw-row p{font-size:.84rem;line-height:1.45;margin:0}
+.aw-ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#5A3E00;background:radial-gradient(circle at 32% 28%,#FFF6C8 0,#FFDE59 42%,#E3AE12 100%);box-shadow:0 0 0 4px #FFF4C4,0 10px 18px -10px rgba(170,120,0,.8);animation:awGlow 3.2s ease-in-out infinite}
+.aw-ico svg{width:28px;height:28px}
+.fw.awards .fw-row:nth-child(2) .aw-ico{animation-delay:.8s}.fw.awards .fw-row:nth-child(3) .aw-ico{animation-delay:1.6s}.fw.awards .fw-row:nth-child(4) .aw-ico{animation-delay:2.4s}
+@keyframes awGlow{0%,100%{box-shadow:0 0 0 4px #FFF4C4,0 10px 18px -10px rgba(170,120,0,.8)}50%{box-shadow:0 0 0 7px #FFF8D9,0 12px 22px -8px rgba(170,120,0,.9)}}
+html:root body .fw.awards .fw-row::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);pointer-events:none;transition:left .8s ease}
+html:root body .fw.awards .fw-row:hover::after{left:130%}
+html:root body .fw.awards .fw-row:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(120,90,0,.45)}
+html:root body .fw.awards .fw-row:hover .aw-ico{transform:rotate(-8deg) scale(1.06);transition:transform .3s}
+@media (max-width:760px){html:root body .fw.awards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.aw-ico{animation:none}}
+/* instagram: hearts doodle + playful hover */
+h2.doodle.doodle-hearts::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.5 11.9 17.5 16.4 12 21 12 21z' fill='%23FF6B8B'/></svg>")}
+h2.doodle.doodle-hearts::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.5 11.9 17.5 16.4 12 21 12 21z' fill='%23FFDE59'/></svg>")}
+html:root body .insta-grid>*{transition:transform .35s cubic-bezier(.2,.8,.2,1.3),box-shadow .35s,opacity .55s}
+html:root body .insta-grid>*:hover{transform:rotate(-1.5deg) translateY(-6px) scale(1.02);box-shadow:0 18px 34px -18px rgba(214,41,118,.55)}
+html:root body .insta-grid>*:nth-child(even):hover{transform:rotate(1.5deg) translateY(-6px) scale(1.02)}
+html:root body .insta-grid .gal-item::before{content:"";position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.5 11.9 17.5 16.4 12 21 12 21z' fill='%23FF6B8B'/></svg>") center/contain no-repeat;opacity:0;transform:scale(.3);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1.8);pointer-events:none}
+html:root body .insta-grid .gal-item:hover::before{opacity:1;transform:scale(1)}
+
+.ig-heart{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.5 11.9 17.5 16.4 12 21 12 21z' fill='%23FF3D6E'/></svg>") center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));opacity:0;transform:scale(.2);pointer-events:none}
+.ig-post:hover .ig-heart{animation:igHeart .9s cubic-bezier(.2,.8,.2,1.4) forwards}
+@keyframes igHeart{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.15)}60%{transform:scale(.95)}100%{opacity:0;transform:scale(1) translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.ig-post:hover .ig-heart{animation:none}}
 </style>
 </head>
 <body>
@@ -2510,7 +2543,7 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
       <div class="ig-top">
         <div class="stack" style="gap:.6rem">
           <span class="eyebrow">@collegesmart_ on Instagram</span>
-          <h2>See what our Smarties are up to</h2>
+          <h2 class="doodle doodle-hearts">See what our Smarties are up to</h2>
           <p class="lead">Admit-day celebrations, workshop moments and quick tips for your application, straight from our feed.</p>
         </div>
         <div class="ig-actions">
@@ -2519,7 +2552,7 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
         </div>
       </div>
       <div class="insta-carousel">
-      <div class="insta-grid" data-gallery="instagram" data-hint="Caption (optional), e.g. Admit day 2026">
+      <div class="insta-grid" data-pop data-gallery="instagram" data-hint="Caption (optional), e.g. Admit day 2026">
         <a class="ig-ph" href="https://www.instagram.com/collegesmart_" target="_blank" rel="noopener" aria-label="College Smart on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a class="ig-ph" href="https://www.instagram.com/collegesmart_" target="_blank" rel="noopener" aria-label="College Smart on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a class="ig-ph" href="https://www.instagram.com/collegesmart_" target="_blank" rel="noopener" aria-label="College Smart on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -2635,11 +2668,11 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
       </div>
       <div class="stack">
         <span class="eyebrow">Awards &amp; certification</span>
-        <div class="fw">
-          <div class="fw-row" style="grid-template-columns:1fr"><div><h3>Indian Education Awards 2024</h3><p class="muted">Best Education Consultancy (Study Abroad)</p></div></div>
-          <div class="fw-row" style="grid-template-columns:1fr"><div><h3>Member, IACAC</h3><p class="muted">International Association for College Admission Counseling</p></div></div>
-          <div class="fw-row" style="grid-template-columns:1fr"><div><h3>Member, TOC</h3><p class="muted">The Outreach Collective, an invite-only network</p></div></div>
-          <div class="fw-row" style="grid-template-columns:1fr"><div><h3>Certified International Career Coaches</h3><p class="muted">Our whole team is certified.</p></div></div>
+        <div class="fw awards" data-pop>
+          <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><div><h3>Indian Education Awards 2024</h3><p class="muted">Best Education Consultancy (Study Abroad)</p></div></div>
+          <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><div><h3>Member, IACAC</h3><p class="muted">International Association for College Admission Counseling</p></div></div>
+          <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><h3>Member, TOC</h3><p class="muted">The Outreach Collective, an invite-only network</p></div></div>
+          <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><h3>Certified International Career Coaches</h3><p class="muted">Our whole team is certified.</p></div></div>
         </div>
       </div>
     </div>
@@ -4233,6 +4266,7 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
         a.href=pt.permalink||IG_PROFILE;a.target='_blank';a.rel='noopener';
         var cap=(pt.prunedCaption||pt.caption||'').trim();a.setAttribute('aria-label',cap?('Instagram post: '+cap.slice(0,120)):'Instagram post');
         var im=document.createElement('img');im.src=img;im.alt='';im.loading='lazy';a.appendChild(im);
+        var hz=document.createElement('span');hz.className='ig-heart';hz.setAttribute('aria-hidden','true');a.appendChild(hz);
         grid.appendChild(a);
       });
       grid.classList.add('ig-live');
@@ -4358,6 +4392,22 @@ body.admin .pg-admin{display:grid;gap:.45rem;margin-top:.5rem;padding:.6rem;bord
       var r=g.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&g.offsetParent){return}
       g.classList.add('gal-anim');io.observe(g)});
     if(++n>20)clearInterval(iv)},700);
+})();
+</script>
+
+<script>
+/* [data-pop] groups: children pop in one by one when scrolled into view */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var g=en.target;
+    [].forEach.call(g.children,function(c,i){c.style.setProperty('--pi',Math.min(i,8))});g.classList.add('pop-go');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){g.classList.remove('pop-wait')})});
+    setTimeout(function(){g.classList.remove('pop-go');[].forEach.call(g.children,function(c){c.style.removeProperty('--pi')})},1800)})},{threshold:.2});
+  document.querySelectorAll('[data-pop]').forEach(function(g){
+    if(document.body.classList.contains('admin'))return;
+    var r=g.getBoundingClientRect();if(g.offsetParent&&r.top<innerHeight&&r.bottom>0)return;
+    g.classList.add('pop-wait');io.observe(g)});
 })();
 </script>
 
