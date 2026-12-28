@@ -2103,6 +2103,12 @@ body.admin .admits-removed{display:block}
 html:root body .hero .iu-note{width:fit-content;max-width:100%}
 .iu-note b{color:#990000;font-weight:700}
 @media (max-width:760px){.iu-note{font-size:.8rem}}
+
+/* stats count-up: a gentle pop when the number lands */
+.stat .n.counted{animation:statPop .5s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes statPop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+.stat .n{display:inline-block;transform-origin:left center}
+@media (prefers-reduced-motion:reduce){.stat .n.counted{animation:none}}
 </style>
 </head>
 <body>
@@ -4163,6 +4169,33 @@ html:root body .hero .iu-note{width:fit-content;max-width:100%}
       var cta=document.querySelector('.rm-cta');if(cta)cta.hidden=closing}
     tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})})})();
   window.addEventListener('popstate',route);window.addEventListener('hashchange',route);route();
+})();
+</script>
+
+<script>
+/* stats: numbers count up when they scroll into view */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function parse(t){var m=String(t).match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);if(!m)return null;
+    var raw=m[2].replace(/,/g,''),dec=(raw.split('.')[1]||'').length;return{pre:m[1],val:parseFloat(raw),dec:dec,comma:m[2].indexOf(',')>=0,suf:m[3]}}
+  function fmt(p,v){var s=v.toFixed(p.dec);if(p.comma)s=Number(s).toLocaleString('en-IN',{minimumFractionDigits:p.dec,maximumFractionDigits:p.dec});return p.pre+s+p.suf}
+  function run(el){
+    if(document.body.classList.contains('admin')||el.dataset.counted)return;
+    var final=el.textContent.trim(),p=parse(final);if(!p||!(p.val>0))return;
+    el.dataset.counted='1';el.classList.add('counting');
+    var t0=null,dur=1800,last=null;
+    function step(ts){
+      if(last!==null&&el.textContent!==last){el.classList.remove('counting');return}
+      if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
+      last=k<1?fmt(p,p.val*e):final;el.textContent=last;
+      if(k<1)requestAnimationFrame(step);else{el.classList.remove('counting');el.classList.add('counted')}
+    }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);setTimeout(function(){run(en.target)},150)}})},{threshold:.6});
+  function watch(){document.querySelectorAll('.stat .n').forEach(function(el){if(!el.dataset.counted)io.observe(el)})}
+  if(document.readyState==='complete')setTimeout(watch,600);else window.addEventListener('load',function(){setTimeout(watch,600)});
 })();
 </script>
 
