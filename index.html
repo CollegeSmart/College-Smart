@@ -2117,6 +2117,29 @@ html:root body .iu-note img{width:auto;height:24px;object-fit:contain;border-rad
 html:root body .hero-pills .iu-note{align-self:center}
 
 html:root body .hero .iu-note+.lead{margin-top:-.6rem}
+
+/* home 5-step process: icon timeline */
+html:root body .steps.steps-icons{gap:1.1rem;margin-top:1rem}
+html:root body .steps.steps-icons li{position:relative;justify-items:center;text-align:center;background:none!important;border:0!important;box-shadow:none!important;padding:0 .3rem;gap:.55rem}
+html:root body .steps.steps-icons .ph{display:none!important}
+html:root body .steps.steps-icons .st-ico{width:84px;height:84px;border-radius:22px;background:#0B2540;color:#FFDE59;display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(11,37,64,.55);margin-bottom:.5rem;position:relative;z-index:1;transition:transform .25s ease}
+html:root body .steps.steps-icons li:hover .st-ico{transform:translateY(-4px)}
+html:root body .steps.steps-icons .st-ico svg{width:36px;height:36px}
+html:root body .steps.steps-icons .num{position:absolute;top:-12px;left:calc(50% + 26px);z-index:2;width:30px;height:30px;padding:0;border-radius:50%;background:#FFDE59;color:#000;display:grid;place-items:center;font:800 .85rem/1 Montserrat,sans-serif;letter-spacing:0;border:3px solid #fff}
+html:root body .steps.steps-icons .num::before{content:counter(s)}
+html:root body .steps.steps-icons li:not(:last-child)::after{content:"";position:absolute;top:42px;left:calc(50% + 54px);width:calc(100% - 108px + 1.1rem);height:2px;background:repeating-linear-gradient(90deg,#9DBFDB 0 8px,transparent 8px 14px);z-index:0}
+html:root body .steps.steps-icons h3{font-size:1.02rem;line-height:1.3;margin:0}
+html:root body .steps.steps-icons p{font-size:.86rem;line-height:1.55;max-width:22ch;margin:0 auto}
+@media (max-width:1000px){html:root body .steps.steps-icons{grid-template-columns:repeat(5,minmax(0,1fr))}html:root body .steps.steps-icons .st-ico{width:68px;height:68px;border-radius:18px}html:root body .steps.steps-icons .st-ico svg{width:30px;height:30px}html:root body .steps.steps-icons li:not(:last-child)::after{top:34px;left:calc(50% + 44px);width:calc(100% - 88px + 1.1rem)}html:root body .steps.steps-icons .num{left:calc(50% + 20px)}}
+@media (max-width:760px){
+  html:root body .steps.steps-icons{grid-template-columns:1fr;gap:1.4rem}
+  html:root body .steps.steps-icons li{grid-template-columns:64px 1fr;justify-items:start;text-align:left;column-gap:1rem;row-gap:.2rem;padding:0}
+  html:root body .steps.steps-icons .st-ico{grid-row:1/span 2;width:64px;height:64px;border-radius:18px;margin:0}
+  html:root body .steps.steps-icons .num{top:-8px;left:46px;width:26px;height:26px;font-size:.75rem}
+  html:root body .steps.steps-icons h3{grid-column:2;align-self:end}
+  html:root body .steps.steps-icons p{grid-column:2;max-width:none;margin:0}
+  html:root body .steps.steps-icons li:not(:last-child)::after{top:70px;left:31px;width:2px;height:calc(100% - 64px);background:repeating-linear-gradient(180deg,#9DBFDB 0 8px,transparent 8px 14px)}
+}
 </style>
 </head>
 <body>
@@ -2324,12 +2347,12 @@ html:root body .hero .iu-note+.lead{margin-top:-.6rem}
   <section>
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Our 5-step process</span><h2>From first call to going away</h2></div>
-      <ol class="steps">
-        <li><div class="ph"><div class="tag"><b>Photo</b>First meeting</div></div><span class="num"></span><h3>Getting to Know You</h3><p class="muted">Who you are, what you want, and the life you're working towards.</p></li>
-        <li><div class="ph"><div class="tag"><b>Photo</b>Planning session</div></div><span class="num"></span><h3>Action Plan</h3><p class="muted">A year-wise roadmap with goals, timelines and milestones.</p></li>
-        <li><div class="ph"><div class="tag"><b>Photo</b>Workshop</div></div><span class="num"></span><h3>Knowledge</h3><p class="muted">Courses, countries, tests, costs and scholarships, explained clearly.</p></li>
-        <li><div class="ph"><div class="tag"><b>Photo</b>Essay review</div></div><span class="num"></span><h3>Implementation</h3><p class="muted">Profile building, essays, SOPs, LORs, interviews and applications.</p></li>
-        <li><div class="ph"><div class="tag"><b>Photo</b>Send-off</div></div><span class="num"></span><h3>Going Away</h3><p class="muted">Offers, visas, packing and settling in, with us a call away.</p></li>
+      <ol class="steps steps-icons">
+        <li><div class="ph"><div class="tag"><b>Photo</b>First meeting</div></div><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="num"></span><h3>Getting to Know You</h3><p class="muted">Who you are, what you want, and the life you're working towards.</p></li>
+        <li><div class="ph"><div class="tag"><b>Photo</b>Planning session</div></div><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span class="num"></span><h3>Action Plan</h3><p class="muted">A year-wise roadmap with goals, timelines and milestones.</p></li>
+        <li><div class="ph"><div class="tag"><b>Photo</b>Workshop</div></div><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="num"></span><h3>Knowledge</h3><p class="muted">Courses, countries, tests, costs and scholarships, explained clearly.</p></li>
+        <li><div class="ph"><div class="tag"><b>Photo</b>Essay review</div></div><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="num"></span><h3>Implementation</h3><p class="muted">Profile building, essays, SOPs, LORs, interviews and applications.</p></li>
+        <li><div class="ph"><div class="tag"><b>Photo</b>Send-off</div></div><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="num"></span><h3>Going Away</h3><p class="muted">Offers, visas, packing and settling in, with us a call away.</p></li>
       </ol>
     </div>
   </section>
