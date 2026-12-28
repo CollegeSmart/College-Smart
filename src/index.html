@@ -2093,6 +2093,10 @@ html:root body .hero .iu-note{width:fit-content;max-width:100%}
 
 html:root body .iu-note{padding:.4rem 1rem .4rem .75rem;gap:.55rem}
 html:root body .iu-note img{width:auto;height:24px;object-fit:contain;border-radius:0;background:none}
+
+/* hero: rating + IU badge side by side */
+.hero-pills{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+html:root body .hero-pills .iu-note{align-self:center}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
@@ -2137,14 +2141,16 @@ html:root body .iu-note img{width:auto;height:24px;object-fit:contain;border-rad
     </div>
     <div class="wrap hero-grid">
       <div class="stack" style="gap:1.4rem">
-        <div class="stars"><span aria-label="5 out of 5 stars">★★★★★</span> Loved by 1000+ families</div>
+        <div class="hero-pills">
+          <div class="stars"><span aria-label="5 out of 5 stars">★★★★★</span> Loved by 1000+ families</div>
+          <div class="iu-note"><img src="assets/logos/iu-trident.png" alt="" width="22" height="26"><span>Founded by <b>Indiana University</b> alumni</span></div>
+        </div>
         <h1>Helping students get into their <em>dream universities</em>, <span class="h1-script">without the chaos.</span></h1>
-        <p class="lead">Founded by Indiana University alumni, College Smart is a premier boutique education consultancy bringing together global education expertise, personalised mentorship and a student-first approach.</p>
+        <p class="lead">College Smart is a premier boutique education consultancy bringing together global education expertise, personalised mentorship and a student-first approach.</p>
         <div class="btn-row">
           <a class="btn primary" href="/book-clarity-session/">Book your clarity session</a>
           <a class="btn ghost" href="/about/">Meet the team</a>
         </div>
-        <div class="iu-note"><img src="assets/logos/iu-trident.png" alt="" width="22" height="26"><span>Founded by <b>Indiana University</b> alumni</span></div>
       </div>
       <div class="media">
       <div class="float f1"><b>99%</b>Admission rate</div>
