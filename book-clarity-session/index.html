@@ -2081,6 +2081,12 @@ html:root body .fw.fw-compact .fw-row ul{display:none}
   html:root body .fw.fw-compact .fw-row{grid-template-columns:42px 1fr;gap:.9rem;padding:.9rem 1rem}
   html:root body .fw.fw-compact .fw-row .L{width:42px;height:42px;font-size:1.2rem}
 }
+
+/* college admissions: countries in one centred row */
+html:root body .cov-flags{align-items:center;text-align:center}
+html:root body .cov-flags>.eyebrow{align-self:center}
+html:root body .cov-flags .chips .chip:has(.flag){flex:0 0 128px}
+@media (max-width:520px){html:root body .cov-flags .chips .chip:has(.flag){flex:0 0 calc((100% - 1.2rem)/3)}}
 </style>
 </head>
 <body>
@@ -2757,7 +2763,7 @@ html:root body .fw.fw-compact .fw-row ul{display:none}
 
   <section class="alt">
     <div class="wrap two">
-      <div class="stack">
+      <div class="stack cov-flags" style="grid-column:1/-1">
         <span class="eyebrow">Countries we cover</span>
         <div class="chips"><span class="chip"><i class="flag f-us" aria-hidden="true"></i>USA</span><span class="chip"><i class="flag f-gb" aria-hidden="true"></i>UK</span><span class="chip"><i class="flag f-in" aria-hidden="true"></i>India</span><span class="chip"><i class="flag f-eu" aria-hidden="true"></i>Europe</span><span class="chip"><i class="flag f-ae" aria-hidden="true"></i>Dubai</span><span class="chip"><i class="flag f-sg" aria-hidden="true"></i>Singapore</span><span class="chip"><i class="flag f-au" aria-hidden="true"></i>Australia</span></div>
       </div>
