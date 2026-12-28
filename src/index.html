@@ -2049,6 +2049,20 @@ html:root body .venn svg.venn3 .v3-n{font-family:var(--display);font-size:15px;f
 html:root body .venn svg.venn3 .v3-d{font-family:var(--body);font-size:11px;font-weight:600;fill:#0B2540;fill-opacity:.78}
 html:root body .venn svg.venn3 .v3-script{font-family:"Great Vibes","Snell Roundhand",cursive;font-size:25px;font-weight:400;fill:#004884}
 html:root body .venn svg.venn3 .v3-core{font-family:var(--display);font-size:12.5px;font-weight:800;letter-spacing:.14em;fill:#0B2540}
+
+/* D.R.E.A.M. framework: compact cards, no bullet lists */
+html:root body .fw.fw-compact{grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
+html:root body .fw.fw-compact .fw-row{grid-template-columns:1fr;gap:.7rem;padding:1.2rem 1.1rem;align-content:start}
+html:root body .fw.fw-compact .fw-row .L{width:46px;height:46px;border-radius:12px;font-size:1.35rem}
+html:root body .fw.fw-compact .fw-row h3{font-size:1rem;line-height:1.3;margin-bottom:.3rem}
+html:root body .fw.fw-compact .fw-row p{font-size:.86rem;line-height:1.55;margin:0}
+html:root body .fw.fw-compact .fw-row ul{display:none}
+@media (max-width:1080px){html:root body .fw.fw-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  html:root body .fw.fw-compact{grid-template-columns:1fr;gap:.6rem}
+  html:root body .fw.fw-compact .fw-row{grid-template-columns:42px 1fr;gap:.9rem;padding:.9rem 1rem}
+  html:root body .fw.fw-compact .fw-row .L{width:42px;height:42px;font-size:1.2rem}
+}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
@@ -2711,7 +2725,7 @@ html:root body .venn svg.venn3 .v3-core{font-family:var(--display);font-size:12.
   <section>
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">The D.R.E.A.M. Framework</span><h2>Discover. Reflect. Explore. Align. Make a plan.</h2></div>
-      <div class="fw">
+      <div class="fw fw-compact">
         <div class="fw-row"><div class="L">D</div><div><h3>Discover who you are</h3><p class="muted">We start with you, not just your marks or your resume. What drives you? What excites you? What matters to you beyond the pressure?</p><ul><li>Interests, values, motivations</li><li>Strengths you may not have noticed</li><li>Personal stories that define you</li></ul></div></div>
         <div class="fw-row"><div class="L">R</div><div><h3>Reflect on where you're headed</h3><p class="muted">Are you chasing a college because everyone else is, or because it fits you?</p><ul><li>Slow down and ask the right questions</li><li>Spot patterns and signals in your journey so far</li><li>Check whether your current path still makes sense</li></ul></div></div>
         <div class="fw-row"><div class="L">E</div><div><h3>Explore the world of options</h3><p class="muted">Design, economics, psychology or a career you haven't heard of yet: we help you explore deeply and widely.</p><ul><li>12,000+ career options and new-age fields</li><li>Global and Indian university landscapes</li><li>Internships, summer schools and research opportunities</li></ul></div></div>
@@ -3386,10 +3400,18 @@ html:root body .venn svg.venn3 .v3-core{font-family:var(--display);font-size:12.
     {n:'Plaksha University',f:'plaksha',c:['india']},{n:'ATLAS SkillTech University',f:'atlas',c:['india','fashion']},
     {n:'NMIMS',f:'nmims',c:['india','business']},{n:'Symbiosis International University',f:'symbiosis',c:['india']},
     {n:'Indian School of Hospitality',f:'ish',c:['india']},{n:"Masters' Union",f:'mastersunion',c:['india','business']},
-    {n:'Tetr College of Business',f:'tetr',c:['india','business']}
+    {n:'Tetr College of Business',f:'tetr',c:['india','business']},
+    {n:'University of Birmingham Dubai',f:'',c:['dubai']},{n:'Heriot-Watt University Dubai',f:'',c:['dubai']},
+    {n:'Middlesex University Dubai',f:'',c:['dubai']},{n:'University of Wollongong in Dubai',f:'',c:['dubai']},
+    {n:'American University in Dubai',f:'',c:['dubai']},{n:'RIT Dubai',f:'',c:['dubai']},
+    {n:'Murdoch University Dubai',f:'',c:['dubai']},{n:'Curtin University Dubai',f:'',c:['dubai']},
+    {n:'Canadian University Dubai',f:'',c:['dubai']},{n:'Zayed University',f:'',c:['dubai']},
+    {n:'BITS Pilani Dubai Campus',f:'',c:['dubai']},{n:'Manipal Academy of Higher Education, Dubai',f:'',c:['dubai']},
+    {n:'SP Jain School of Global Management',f:'',c:['dubai','business']},{n:'Hult International Business School Dubai',f:'',c:['dubai','business']},
+    {n:'Mohammed Bin Rashid University of Medicine and Health Sciences',f:'',c:['dubai']},{n:'University of Dubai',f:'',c:['dubai']}
   ];
   var LOGO_FILES={ual:false};
-  var ADMIT_CATS=[['all','All'],['usa','USA'],['uk','UK & Europe'],['asia','Singapore & Australia'],['india','India'],['business','Business schools'],['fashion','Fashion & design']];
+  var ADMIT_CATS=[['all','All'],['usa','USA'],['uk','UK & Europe'],['asia','Singapore & Australia'],['dubai','Dubai'],['india','India'],['business','Business schools'],['fashion','Fashion & design']];
   var uploadedAdmits=[];
   function admitList(cat){
     var upNames={};uploadedAdmits.forEach(function(r){if(r.caption)upNames[r.caption.trim().toLowerCase()]=1});
