@@ -4748,7 +4748,8 @@ body.admin .uni-deco{display:none}
     '<svg class="ud-plane" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 30z" fill="#fff" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30 44 6 18 26z" fill="#9DD3F5" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg>'+
     '<div class="ud-admit"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3" fill="#FFDE59" stroke="#0B2540" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg><span>Admitted! 🎉<small>to their dream uni</small></span></div>'+
     SPARK.replace('SX','s1')+SPARK.replace('SX','s2')+SPARK.replace('SX','s3');
-  document.querySelectorAll('.view:not(#v-home) section.hero .ph').forEach(function(ph){
+  var UD_PAGES=[];/* decorations switched off; list view ids here to enable */
+  document.querySelectorAll(UD_PAGES.map(function(v){return '#'+v+' section.hero .ph'}).join(',')||'.ud-none').forEach(function(ph){
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var d=document.createElement('div');d.className='uni-deco';d.setAttribute('aria-hidden','true');d.innerHTML=DECO;w.appendChild(d);
