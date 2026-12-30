@@ -2314,6 +2314,15 @@ html:root body .menu a.menu-yfs{display:flex!important;flex-direction:column!imp
 .menu a.menu-yfs .yfs-sub{display:inline-block;font:700 .62rem/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#004884;background:#FFDE59;border-radius:999px;padding:.2rem .55rem}
 
 html:root body .wrap.two.promise-solo{grid-template-columns:1fr;max-width:720px;margin-inline:auto}
+
+/* awards: calm, on-theme (overrides the medal look) */
+html:root body .fw.awards .fw-row{border:1px solid #DCEBF7!important;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;transform:none!important;transition:border-color .2s}
+html:root body .fw.awards .fw-row:hover{transform:none!important;border-color:#9DBFDB!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html:root body .fw.awards .fw-row::after{display:none!important}
+html:root body .fw.awards .aw-ico{width:52px;height:52px;border-radius:14px;background:#0B2540;color:#FFDE59;box-shadow:none;animation:none!important}
+html:root body .fw.awards .fw-row:hover .aw-ico{transform:none!important}
+html:root body .fw.awards .aw-ico svg{width:26px;height:26px}
+html:root body .fw.awards .fw-row{grid-template-columns:52px 1fr!important}
 </style>
 
 <div class="editbanner" role="status">Editing text: click any text to change it. Use the menu to switch pages. Press Save changes when you're done.</div>
@@ -2677,7 +2686,7 @@ html:root body .wrap.two.promise-solo{grid-template-columns:1fr;max-width:720px;
     </div>
   </section>
 
-  <section>
+  <section class="cs-hide">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Our students' wins</span><h2>The numbers behind the families</h2></div>
       <div class="stats">
@@ -2689,7 +2698,7 @@ html:root body .wrap.two.promise-solo{grid-template-columns:1fr;max-width:720px;
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt cs-hide">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Why we're loved by families</span><h2>In their words</h2></div>
       <div class="tgrid" id="about-quotes"></div>
@@ -2758,7 +2767,7 @@ html:root body .wrap.two.promise-solo{grid-template-columns:1fr;max-width:720px;
       </div>
       <div class="stack">
         <span class="eyebrow">Awards &amp; certification</span>
-        <div class="fw awards" data-pop>
+        <div class="fw awards">
           <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><div><h3>Indian Education Awards 2024</h3><p class="muted">Best Education Consultancy (Study Abroad)</p></div></div>
           <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><div><h3>Member, IACAC</h3><p class="muted">International Association for College Admission Counseling</p></div></div>
           <div class="fw-row" style="grid-template-columns:1fr"><span class="aw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><div><h3>Member, TOC</h3><p class="muted">The Outreach Collective, an invite-only network</p></div></div>
