@@ -2374,6 +2374,75 @@ html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position
   html:root body .hero + section{padding-top:0}
   html:root body .sec-head{margin-bottom:clamp(1.6rem,2.6vw,2.4rem)}
 }
+
+/* Others vs College Smart: notched comparison cards */
+.vs-wrap{--page-bg:#FFF8EC;display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch}
+html:root body section:has([data-vs]){background:#FFF8EC!important}
+.vs-card{position:relative;display:flex;flex-direction:column;--bg:#EEF1F6;--ink:#3b4654}
+.vs-cs{--bg:#E3F2FD;--ink:#0B2540}
+.vs-tab{position:relative;z-index:2;align-self:flex-start;display:flex;align-items:center;gap:.7rem;padding:.2rem 1.2rem 1rem .2rem;background:var(--page-bg,#fff);border-bottom-right-radius:26px}
+.vs-tab::after{content:"";position:absolute;right:-26px;top:0;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,var(--page-bg,#fff) 26px)}
+.vs-title{font:700 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--display,Montserrat),sans-serif;color:#0B2540;letter-spacing:-.01em}
+.vs-pill{border:1.6px solid #0B2540;border-radius:999px;padding:.3rem .85rem;font:600 .82rem/1 Montserrat,sans-serif;color:#0B2540;white-space:nowrap}
+.vs-cs .vs-pill{background:#FFDE59}
+.vs-body{position:relative;flex:1;display:flex;flex-direction:column;margin-top:-26px;padding:2.6rem 1.6rem 0;border-radius:0 26px 26px 26px;background:var(--bg);overflow:hidden}
+.vs-wm{position:absolute;right:-14px;top:30px;width:150px;height:150px;color:var(--ink);opacity:.07;pointer-events:none}
+.vs-list{position:relative;display:grid;gap:.75rem;padding-bottom:1.3rem}
+.vs-it{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;line-height:1.45;color:var(--ink)}
+.vs-mk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:-1px}
+.vs-mk.no{background:#fff;color:#9AA5B1;border:1.5px solid #D5DCE4}
+.vs-mk.yes{background:#0B2540;color:#FFDE59}
+.vs-others .vs-it span:last-child{color:#5b6672}
+.vs-foot{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:auto;min-height:64px;padding-bottom:1.2rem}
+.vs-strike{font:600 .95rem Montserrat,sans-serif;color:#9AA5B1;text-decoration:line-through;text-decoration-thickness:1.5px}
+.vs-note{font:600 .9rem Montserrat,sans-serif;color:#0B2540;padding-bottom:.2rem}
+.vs-notch{position:relative;align-self:flex-end;margin:0 -1.6rem -1.2rem 0;padding:.9rem 1.1rem 1.1rem 1.1rem;background:var(--page-bg,#fff);border-top-left-radius:26px}
+.vs-notch::before{content:"";position:absolute;left:-26px;bottom:0;width:26px;height:26px;background:radial-gradient(circle at 0 0,transparent 25.5px,var(--page-bg,#fff) 26px)}
+.vs-notch::after{content:"";position:absolute;right:0;top:-26px;width:26px;height:26px;background:radial-gradient(circle at 0 0,transparent 25.5px,var(--page-bg,#fff) 26px)}
+.vs-cta{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem .55rem .55rem 1.1rem;border-radius:999px;background:#0B2540;color:#fff;font:700 .82rem Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.vs-arr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FFDE59;color:#0B2540;transition:transform .3s}
+.vs-cta:hover .vs-arr{transform:translate(2px,-2px) rotate(12deg)}
+.vs-badge{align-self:center;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#FFDE59;color:#0B2540;font:800 1rem Montserrat,sans-serif;border:2px solid #0B2540;box-shadow:3px 3px 0 #0B2540;animation:vsPulse 2.4s ease-in-out infinite}
+@keyframes vsPulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.08) rotate(4deg)}}
+.vs-cs .vs-body{animation:vsFloat 5s ease-in-out infinite}
+.vs-cs .vs-wm{animation:vsCap 4s ease-in-out infinite}
+@keyframes vsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes vsCap{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+/* reveal on scroll */
+.vs-wrap.vs-wait .vs-card{opacity:0;transform:translateY(30px)}
+.vs-wrap.vs-wait .vs-badge{opacity:0;transform:scale(.3)}
+.vs-wrap .vs-card{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vs-wrap .vs-cs{transition-delay:.15s}
+.vs-wrap.vs-wait .vs-it{opacity:0;transform:translateX(-10px)}
+.vs-wrap .vs-it{transition:opacity .45s ease,transform .45s ease;transition-delay:calc(.5s + var(--i)*.12s)}
+.vs-wrap.vs-go .vs-mk.no{animation:vsShake .5s ease calc(.55s + var(--i,0)*.12s) both}
+.vs-wrap.vs-go .vs-mk.yes{animation:vsPop .5s cubic-bezier(.2,.8,.2,1.6) calc(.65s + var(--i,0)*.12s) both}
+.vs-it .vs-mk{--i:inherit}
+@keyframes vsShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-8deg)}75%{transform:translateX(3px) rotate(8deg)}}
+@keyframes vsPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media (max-width:860px){.vs-wrap{grid-template-columns:1fr}.vs-badge{justify-self:center;margin:-.4rem 0}.vs-notch{margin-right:-1.6rem}.vs-cta{font-size:.78rem}.vs-body{padding:2.4rem 1.2rem 0}.vs-notch{margin-right:-1.2rem}}
+@media (prefers-reduced-motion:reduce){.vs-wrap *{animation:none!important}.vs-wrap.vs-wait .vs-card,.vs-wrap.vs-wait .vs-it,.vs-wrap.vs-wait .vs-badge{opacity:1;transform:none}}
+
+/* hero photos: "dream uni" decorations */
+.uni-wrap{position:relative;min-width:0}
+.uni-wrap{isolation:isolate}.uni-deco{position:absolute;inset:0;pointer-events:none;z-index:40}
+.uni-deco>*{position:absolute}
+.ud-cap{top:-26px;left:-22px;width:78px;animation:udCap 3.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(11,37,64,.25))}
+@keyframes udCap{0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+.ud-flag{top:-30px;right:18px;width:124px;transform-origin:4px 4px;animation:udWave 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(11,37,64,.2))}
+@keyframes udWave{0%,100%{transform:rotate(8deg) skewY(0)}50%{transform:rotate(-4deg) skewY(-4deg)}}
+.ud-plane{top:-6%;left:-8%;width:44px;opacity:0;animation:udPlane 9s ease-in-out infinite 1.5s}
+@keyframes udPlane{0%{opacity:0;transform:translate(0,40px) rotate(8deg)}8%{opacity:1}45%{transform:translate(38vw,-20px) rotate(-6deg);opacity:1}55%,100%{opacity:0;transform:translate(48vw,-40px) rotate(-10deg)}}
+.ud-admit{left:-18px;top:58%;display:flex;align-items:center;gap:.55rem;padding:.6rem .9rem .6rem .65rem;background:#fff;border:2px solid #0B2540;border-radius:14px;box-shadow:4px 4px 0 #FFDE59;font:800 .86rem/1.15 Montserrat,sans-serif;color:#0B2540;animation:udAdmit 5s ease-in-out infinite}
+.ud-admit small{display:block;font-weight:600;font-size:.68rem;color:#4A5B6C}
+.ud-admit svg{width:30px;height:30px;flex:none}
+@keyframes udAdmit{0%{transform:scale(.4) rotate(-8deg);opacity:0}10%{transform:scale(1.06) rotate(-3deg);opacity:1}16%,80%{transform:scale(1) rotate(-3deg) translateY(0);opacity:1}48%{transform:scale(1) rotate(-3deg) translateY(-6px)}92%,100%{transform:scale(.9) rotate(-3deg);opacity:0}}
+.ud-spark{width:20px;height:20px;animation:udSpark 2.4s ease-in-out infinite}
+.ud-spark.s1{top:18%;right:-12px}.ud-spark.s2{bottom:-10px;right:30%;width:16px;height:16px;animation-delay:.8s}.ud-spark.s3{top:45%;left:-14px;width:14px;height:14px;animation-delay:1.5s}
+@keyframes udSpark{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(30deg);opacity:1}}
+@media (max-width:760px){.ud-cap{width:56px;top:-18px;left:-8px}.ud-flag{width:96px;top:-22px;right:10px}.ud-admit{left:-6px;top:52%;font-size:.76rem;padding:.45rem .7rem .45rem .5rem}.ud-admit svg{width:24px;height:24px}.ud-spark.s1{right:-4px}.ud-spark.s3{left:-4px}}
+@media (prefers-reduced-motion:reduce){.uni-deco *{animation:none!important;opacity:1!important}.ud-plane{display:none}}
+body.admin .uni-deco{display:none}
 </style>
 </head>
 <body>
@@ -2789,7 +2858,7 @@ html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position
   <section class="alt">
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">What makes us different</span><h2>Others vs. College Smart</h2></div>
-      <div class="tablebox">
+      <div class="tablebox cs-hide">
         <table>
           <thead><tr><th>Others</th><th>College Smart</th></tr></thead>
           <tbody>
@@ -2802,6 +2871,7 @@ html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position
           </tbody>
         </table>
       </div>
+      <div class="vs-wrap" data-vs><div class="vs-card vs-others"><div class="vs-tab"><span class="vs-title">Others</span><span class="vs-pill">the usual way</span></div><div class="vs-body"><svg class="vs-wm" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><path d="M32 18a8 8 0 0 1 8 8c0 6-8 6-8 12"/><circle cx="32" cy="46" r="1.6" fill="currentColor"/></svg><div class="vs-list"><div class="vs-it" style="--i:0"><span class="vs-mk no" aria-hidden="true">✕</span><span>Mass consulting</span></div><div class="vs-it" style="--i:1"><span class="vs-mk no" aria-hidden="true">✕</span><span>One-size-fits-all advice</span></div><div class="vs-it" style="--i:2"><span class="vs-mk no" aria-hidden="true">✕</span><span>Focus only on applications</span></div><div class="vs-it" style="--i:3"><span class="vs-mk no" aria-hidden="true">✕</span><span>Push “top” colleges</span></div><div class="vs-it" style="--i:4"><span class="vs-mk no" aria-hidden="true">✕</span><span>Limited support</span></div><div class="vs-it" style="--i:5"><span class="vs-mk no" aria-hidden="true">✕</span><span>Old-school counsellors</span></div></div><div class="vs-foot"><span class="vs-strike">Generic advice, generic results</span></div></div></div><div class="vs-badge" aria-hidden="true">VS</div><div class="vs-card vs-cs"><div class="vs-tab"><span class="vs-title">College Smart</span><span class="vs-pill">the smart way</span></div><div class="vs-body"><svg class="vs-wm" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v12c0 4 7.2 8 16 8s16-4 16-8V30"/><path d="M60 24v14"/><circle cx="60" cy="41" r="2.6" fill="currentColor"/></svg><div class="vs-list"><div class="vs-it" style="--i:0"><span class="vs-mk yes" aria-hidden="true">✓</span><span>Boutique consulting</span></div><div class="vs-it" style="--i:1"><span class="vs-mk yes" aria-hidden="true">✓</span><span>100% personalised roadmaps</span></div><div class="vs-it" style="--i:2"><span class="vs-mk yes" aria-hidden="true">✓</span><span>Start from stream and career clarity</span></div><div class="vs-it" style="--i:3"><span class="vs-mk yes" aria-hidden="true">✓</span><span>Prioritise best-fit universities</span></div><div class="vs-it" style="--i:4"><span class="vs-mk yes" aria-hidden="true">✓</span><span>Full handholding: essays, SOPs, profile, interviews</span></div><div class="vs-it" style="--i:5"><span class="vs-mk yes" aria-hidden="true">✓</span><span>Young, relatable, globally trained mentors</span></div></div><div class="vs-foot"><span class="vs-note">A plan built around your child</span><span class="vs-notch"><a class="vs-cta" href="/book-clarity-session/">Book a free clarity session <span class="vs-arr" aria-hidden="true">↗</span></a></span></div></div></div></div>
     </div>
   </section>
 
@@ -4658,6 +4728,34 @@ html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position
     if(!st.rs){st.rs=1;var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var c=document.querySelector('.cflow');if(c&&st.relayout)st.relayout()},150)})}
     st.relayout=layout;
   };
+})();
+</script>
+
+<script>
+/* Others vs College Smart: reveal when scrolled into view */
+(function(){
+  var w=document.querySelector('[data-vs]');if(!w||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  w.classList.add('vs-wait');
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();w.classList.add('vs-go');requestAnimationFrame(function(){w.classList.remove('vs-wait')})}},{threshold:.2});
+  io.observe(w);
+})();
+</script>
+
+<script>
+/* "dream uni" decorations around the main photo at the top of each page */
+(function(){
+  var SPARK='<svg class="ud-spark SX" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFDE59" stroke="#0B2540" stroke-width="1"/></svg>';
+  var DECO='<svg class="ud-cap" viewBox="0 0 80 60"><path d="M40 4 76 18 40 32 4 18z" fill="#0B2540"/><path d="M18 24v14c0 6 10 10 22 10s22-4 22-10V24L40 32z" fill="#123a63"/><path d="M76 18v18" stroke="#FFDE59" stroke-width="3" stroke-linecap="round"/><circle cx="76" cy="39" r="4.5" fill="#FFDE59"/></svg>'+
+    '<svg class="ud-flag" viewBox="0 0 130 70"><rect x="2" y="2" width="4" height="66" rx="2" fill="#0B2540"/><path d="M6 6 126 24 6 42z" fill="#FFDE59" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><text x="13" y="28.5" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="11.5" fill="#0B2540" letter-spacing=".6">DREAM UNI</text></svg>'+
+    '<svg class="ud-plane" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 30z" fill="#fff" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30 44 6 18 26z" fill="#9DD3F5" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg>'+
+    '<div class="ud-admit"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3" fill="#FFDE59" stroke="#0B2540" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg><span>Admitted! 🎉<small>to their dream uni</small></span></div>'+
+    SPARK.replace('SX','s1')+SPARK.replace('SX','s2')+SPARK.replace('SX','s3');
+  document.querySelectorAll('.view:not(#v-home) section.hero .ph').forEach(function(ph){
+    if(ph.closest('.uni-wrap'))return;
+    var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
+    var d=document.createElement('div');d.className='uni-deco';d.setAttribute('aria-hidden','true');d.innerHTML=DECO;w.appendChild(d);
+  });
 })();
 </script>
 
