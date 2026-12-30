@@ -2481,6 +2481,19 @@ html:root body #v-admissions .hero h1 em::after{display:none!important}
 html:root body #v-admissions .hero h1 em::before{content:"";position:absolute;right:-.55em;top:-.35em;width:.5em;height:.5em;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z' fill='none' stroke='%238FA48B' stroke-width='2' stroke-linejoin='round'/></svg>") center/contain no-repeat;animation:sbTwinkle 2.6s ease-in-out infinite}
 @keyframes sbUnder{to{background-size:100% .32em}}
 @keyframes sbTwinkle{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.1) rotate(20deg)}}
+
+/* note: centred, bright yellow; heading back to dark text with a yellow squiggle */
+html:root body .uni-deco.sb .sb-note{left:50%;top:-22px;transform:translateX(-50%) rotate(-3deg);background:#FFDE59;color:#111;text-align:center;box-shadow:0 12px 20px -10px rgba(0,0,0,.35);animation:sbSwayC 6s ease-in-out infinite;transform-origin:50% 0}
+html:root body .uni-deco.sb .sb-note b{color:#111}
+html:root body .uni-deco.sb .sb-note .sb-heart{color:#E0457B}
+html:root body .uni-deco.sb .sb-tape.t3{background:repeating-linear-gradient(45deg,rgba(255,255,255,.75) 0 6px,rgba(255,255,255,.45) 6px 12px)}
+@keyframes sbSwayC{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(-1deg)}}
+@media (max-width:760px){html:root body .uni-deco.sb .sb-note{left:50%;top:-18px}}
+@media (prefers-reduced-motion:reduce){html:root body .uni-deco.sb .sb-note{animation:none!important}}
+html:root body #v-admissions .hero h1 em{color:#111!important;-webkit-text-fill-color:#111!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M3 12 C 40 4, 70 18, 110 10 S 180 4, 220 12 S 280 14, 297 7' fill='none' stroke='%23FFD02B' stroke-width='5' stroke-linecap='round'/></svg>")!important}
+html:root body #v-admissions .hero h1 em::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z' fill='%23FFDE59' stroke='%23111' stroke-width='1.4' stroke-linejoin='round'/></svg>")}
+
+html:root body #v-admissions .hero h1 em{color:#F5B400!important;-webkit-text-fill-color:#F5B400!important;text-shadow:0 2px 0 rgba(120,80,0,.12);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M3 12 C 40 4, 70 18, 110 10 S 180 4, 220 12 S 280 14, 297 7' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round'/></svg>")!important}
 </style>
 </head>
 <body>
@@ -4793,7 +4806,7 @@ html:root body #v-admissions .hero h1 em::before{content:"";position:absolute;ri
   var B='#5A4636',T='#C9785B',G='#8FA48B';
   function dsvg(cls,vb,paths){return '<svg class="sb-dood '+cls+'" viewBox="'+vb+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
   DECO='<span class="sb-tape t1"></span><span class="sb-tape t2"></span>'+
-    '<div class="sb-note"><span class="sb-tape t3"></span>next stop:<b>dream uni <span class="sb-heart">♡</span></b></div>'+
+    '<div class="sb-note"><span class="sb-tape t3"></span>Admitted to<b>dream uni <span class="sb-heart">♡</span></b></div>'+
     '';
   document.querySelectorAll(UD_PAGES.map(function(v){return '#'+v+' section.hero .ph'}).join(',')||'.ud-none').forEach(function(ph){
     if(ph.closest('.uni-wrap'))return;
