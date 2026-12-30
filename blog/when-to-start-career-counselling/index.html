@@ -22,7 +22,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Lora:ital,wght@1,400;1,500&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Lora:ital,wght@1,400;1,500&family=Great+Vibes&family=Caveat:wght@600;700&display=swap">
 <style>
 /* Layout: edtech-platform look — navy→brand-blue gradient heroes, white content bands with soft rounded cards, yellow reserved for primary actions and highlights. Montserrat throughout. */
 :root{
@@ -2443,6 +2443,44 @@ html:root body section:has([data-vs]){background:#FFF8EC!important}
 @media (max-width:760px){.ud-cap{width:56px;top:-18px;left:-8px}.ud-flag{width:96px;top:-22px;right:10px}.ud-admit{left:-6px;top:52%;font-size:.76rem;padding:.45rem .7rem .45rem .5rem}.ud-admit svg{width:24px;height:24px}.ud-spark.s1{right:-4px}.ud-spark.s3{left:-4px}}
 @media (prefers-reduced-motion:reduce){.uni-deco *{animation:none!important;opacity:1!important}.ud-plane{display:none}}
 body.admin .uni-deco{display:none}
+
+/* warm, photo-matched palette for the decorations */
+.uni-deco.warm .ud-admit{background:#FBF6EE;border-color:#5A4636;box-shadow:4px 4px 0 #8FA48B;color:#5A4636}
+.uni-deco.warm .ud-admit small{color:#8A7563}
+.uni-deco.warm .ud-cap,.uni-deco.warm .ud-flag{filter:drop-shadow(0 6px 8px rgba(90,70,54,.25))}
+.uni-deco.warm .ud-spark path{fill:#E7C9A9;stroke:#8A6B52}
+
+/* Pinterest-style scrapbook elements (College Admissions photo) */
+.uni-deco.sb>*{position:absolute}
+.sb-tape{width:96px;height:26px;border-radius:2px;opacity:.88;box-shadow:0 1px 3px rgba(90,70,54,.18)}
+.sb-tape.t1{top:-8px;left:-26px;transform:rotate(-34deg);background:repeating-linear-gradient(90deg,#B9C7B3 0 7px,#CFDACB 7px 14px)}
+.sb-tape.t2{top:-6px;right:-24px;transform:rotate(32deg);background:radial-gradient(circle,#E9B7A3 2.2px,transparent 2.6px) 0 0/10px 10px,#F4D9CC}
+.sb-note{left:-34px;top:16%;transform:rotate(-5deg);background:#FBF6EE;padding:.9rem 1.1rem .8rem;border-radius:4px;box-shadow:0 10px 18px -10px rgba(90,70,54,.45);font:600 1.15rem/1.05 Caveat,cursive;color:#8A6B52;animation:sbSway 6s ease-in-out infinite;transform-origin:50% 0}
+.sb-note b{display:block;font:700 1.7rem/1 Caveat,cursive;color:#5A4636}
+.sb-note .sb-heart{color:#C9785B}
+.sb-tape.t3{position:absolute;top:-12px;left:50%;width:58px;height:20px;margin-left:-29px;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,#E2B49E 0 6px,#EFCBBB 6px 12px)}
+@keyframes sbSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-2deg)}}
+.sb-stamp{right:7%;top:9%;width:108px;height:108px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#B35F45;border:3px double #B35F45;outline:1.5px solid rgba(179,95,69,.55);outline-offset:-12px;transform:rotate(-14deg);background:rgba(251,246,238,.55);backdrop-filter:blur(1px);font:800 .95rem/1 Montserrat,sans-serif;letter-spacing:.12em;opacity:0}
+.sb-stamp small{font:700 .9rem/1.2 Caveat,cursive;letter-spacing:.02em;margin-top:.25rem}
+.sb-go .sb-stamp{animation:sbStamp .55s cubic-bezier(.2,.8,.2,1.2) 1.6s forwards}
+@keyframes sbStamp{0%{opacity:0;transform:rotate(-24deg) scale(1.9)}70%{opacity:.95;transform:rotate(-12deg) scale(.94)}100%{opacity:.92;transform:rotate(-14deg) scale(1)}}
+.sb-dood path{stroke-dasharray:1;stroke-dashoffset:1}
+.sb-go .sb-dood path{animation:sbDraw 1.2s ease forwards}
+.sb-go .d-arrow path{animation-delay:.5s}.sb-go .d-cap path{animation-delay:.9s}.sb-go .d-heart path{animation-delay:1.2s}
+@keyframes sbDraw{to{stroke-dashoffset:0}}
+.d-stars{left:-52px;top:-34px;width:64px}
+.d-arrow{left:46px;top:calc(16% + 92px);width:110px}
+.d-cap{right:-40px;bottom:34%;width:74px;animation:sbBob 4s ease-in-out infinite 2s}
+.d-heart{right:28%;top:-30px;width:34px}
+@keyframes sbBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@media (max-width:760px){.sb-tape{width:70px;height:20px}.sb-tape.t1{left:-12px}.sb-tape.t2{right:-12px}.sb-note{left:-6px;top:12%;padding:.6rem .8rem .55rem;font-size:.95rem}.sb-note b{font-size:1.3rem}.sb-stamp{width:82px;height:82px;font-size:.72rem;right:5%}.sb-stamp small{font-size:.72rem}.d-stars{left:-8px;top:-30px;width:46px}.d-arrow{left:26px;top:calc(12% + 70px);width:80px}.d-cap{right:-6px;width:54px}.d-heart{top:-26px;width:28px}}
+@media (prefers-reduced-motion:reduce){.sb-dood path{stroke-dashoffset:0!important;animation:none!important}.sb-stamp{opacity:.92!important;animation:none!important}.sb-note,.d-cap{animation:none!important}}
+/* hand-drawn underline for "dream university" */
+html:root body #v-admissions .hero h1 em{position:relative;display:inline-block;color:#5A4636;-webkit-text-fill-color:#5A4636;background-color:transparent!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M3 12 C 40 4, 70 18, 110 10 S 180 4, 220 12 S 280 14, 297 7' fill='none' stroke='%23C9785B' stroke-width='4' stroke-linecap='round'/></svg>")!important;background-repeat:no-repeat!important;background-position:0 100%!important;background-size:0% .32em;-webkit-background-clip:border-box!important;background-clip:border-box!important;padding-bottom:.14em;box-shadow:none!important;text-decoration:none!important;animation:sbUnder 1.1s ease .5s forwards}
+html:root body #v-admissions .hero h1 em::after{display:none!important}
+html:root body #v-admissions .hero h1 em::before{content:"";position:absolute;right:-.55em;top:-.35em;width:.5em;height:.5em;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z' fill='none' stroke='%238FA48B' stroke-width='2' stroke-linejoin='round'/></svg>") center/contain no-repeat;animation:sbTwinkle 2.6s ease-in-out infinite}
+@keyframes sbUnder{to{background-size:100% .32em}}
+@keyframes sbTwinkle{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.1) rotate(20deg)}}
 </style>
 </head>
 <body>
@@ -4748,11 +4786,21 @@ body.admin .uni-deco{display:none}
     '<svg class="ud-plane" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 30z" fill="#fff" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30 44 6 18 26z" fill="#9DD3F5" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg>'+
     '<div class="ud-admit"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3" fill="#FFDE59" stroke="#0B2540" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg><span>Admitted! 🎉<small>to their dream uni</small></span></div>'+
     SPARK.replace('SX','s1')+SPARK.replace('SX','s2')+SPARK.replace('SX','s3');
-  var UD_PAGES=[];/* decorations switched off; list view ids here to enable */
+  var UD_PAGES=['v-admissions'];/* only the College Admissions photo, in warm photo-matched tones */
+  var B='#5A4636',T='#C9785B',G='#8FA48B';
+  function dsvg(cls,vb,paths){return '<svg class="sb-dood '+cls+'" viewBox="'+vb+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
+  DECO='<span class="sb-tape t1"></span><span class="sb-tape t2"></span>'+
+    '<div class="sb-note"><span class="sb-tape t3"></span>next stop:<b>dream uni <span class="sb-heart">♡</span></b></div>'+
+    '<div class="sb-stamp"><span>ADMITTED</span><small>✦ dream uni ✦</small></div>'+
+    dsvg('d-stars','0 0 60 60','<path pathLength="1" d="M18 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" stroke="'+B+'" stroke-width="2.2"/><path pathLength="1" d="M44 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke="'+T+'" stroke-width="2.2"/><path pathLength="1" d="M40 8v6M37 11h6" stroke="'+G+'" stroke-width="2.2"/>')+
+    dsvg('d-arrow','0 0 120 70','<path pathLength="1" d="M6 12c18 4 26 22 16 32-8 8-18-6-6-12 18-9 52 6 88 22" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M96 46l9 9-12 2" stroke="'+B+'" stroke-width="2.4"/>')+
+    dsvg('d-cap','0 0 70 60','<path pathLength="1" d="M35 8 64 20 35 32 6 20z" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M16 25v12c0 5 8.5 9 19 9s19-4 19-9V25" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M64 20v14" stroke="'+T+'" stroke-width="2.4"/><circle cx="64" cy="37" r="3" fill="'+T+'"/>')+
+    dsvg('d-heart','0 0 40 36','<path pathLength="1" d="M20 32S4 22 4 12c0-5 4-8 8-8 4 0 6 3 8 6 2-3 4-6 8-6 4 0 8 3 8 8 0 10-16 20-16 20z" stroke="'+T+'" stroke-width="2.4"/>');
   document.querySelectorAll(UD_PAGES.map(function(v){return '#'+v+' section.hero .ph'}).join(',')||'.ud-none').forEach(function(ph){
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
-    var d=document.createElement('div');d.className='uni-deco';d.setAttribute('aria-hidden','true');d.innerHTML=DECO;w.appendChild(d);
+    var d=document.createElement('div');d.className='uni-deco sb';d.setAttribute('aria-hidden','true');d.innerHTML=DECO;w.appendChild(d);
+    setTimeout(function(){d.classList.add('sb-go')},400);
   });
 })();
 </script>
