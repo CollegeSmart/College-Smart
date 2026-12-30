@@ -2367,6 +2367,13 @@ html:root body .tsl.fx .tsl-dots button{position:relative;overflow:hidden;transi
 html:root body .tsl.fx .tsl-dots button[aria-current]{width:38px!important;border-radius:6px!important;background:#E3E8EE!important}
 html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:#FFDE59;border-radius:inherit;transition:width .1s linear}
 @media (prefers-reduced-motion:reduce){html:root body .tsl.fx *{transition:none!important;animation:none!important}html:root body .tsl.fx .tq-big .q-stars{--sf:100%}}
+
+/* tighter spacing between sections (desktop/tablet) */
+@media (min-width:761px){
+  html:root body section{padding-block:clamp(3rem,5.5vw,4.75rem)}
+  html:root body .hero + section{padding-top:0}
+  html:root body .sec-head{margin-bottom:clamp(1.6rem,2.6vw,2.4rem)}
+}
 </style>
 </head>
 <body>
@@ -2762,8 +2769,8 @@ html:root body .tsl.fx .tsl-dots button[aria-current]::after{content:"";position
         <ul class="ticks">
           <li>Graduate of Indiana University, Kelley School of Business, USA (a top 10 B-school)</li>
           <li>Completed her degree in 3 years instead of 4, saving $90,000</li>
-          <li>Started mentoring students as a peer; now a published author, award-winning counsellor and internationally certified coach</li>
-          <li>Has helped students get into NYU, Babson, Columbia, Ashoka, UCL, NUS and more</li>
+          <li>Award-winning counsellor and internationally certified coach</li>
+          <li class="cs-hide">Has helped students get into NYU, Babson, Columbia, Ashoka, UCL, NUS and more</li>
           <li>Author of the book <em>Clarity to Career</em></li>
           <li>Founder of Young Founders Summit, building 630+ founders under the age of 18</li>
           <li>Has mentored more than 1000 students in the US and India</li>
