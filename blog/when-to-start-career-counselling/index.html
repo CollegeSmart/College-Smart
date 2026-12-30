@@ -4791,11 +4791,7 @@ html:root body #v-admissions .hero h1 em::before{content:"";position:absolute;ri
   function dsvg(cls,vb,paths){return '<svg class="sb-dood '+cls+'" viewBox="'+vb+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
   DECO='<span class="sb-tape t1"></span><span class="sb-tape t2"></span>'+
     '<div class="sb-note"><span class="sb-tape t3"></span>next stop:<b>dream uni <span class="sb-heart">♡</span></b></div>'+
-    '<div class="sb-stamp"><span>ADMITTED</span><small>✦ dream uni ✦</small></div>'+
-    dsvg('d-stars','0 0 60 60','<path pathLength="1" d="M18 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" stroke="'+B+'" stroke-width="2.2"/><path pathLength="1" d="M44 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke="'+T+'" stroke-width="2.2"/><path pathLength="1" d="M40 8v6M37 11h6" stroke="'+G+'" stroke-width="2.2"/>')+
-    dsvg('d-arrow','0 0 120 70','<path pathLength="1" d="M6 12c18 4 26 22 16 32-8 8-18-6-6-12 18-9 52 6 88 22" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M96 46l9 9-12 2" stroke="'+B+'" stroke-width="2.4"/>')+
-    dsvg('d-cap','0 0 70 60','<path pathLength="1" d="M35 8 64 20 35 32 6 20z" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M16 25v12c0 5 8.5 9 19 9s19-4 19-9V25" stroke="'+B+'" stroke-width="2.4"/><path pathLength="1" d="M64 20v14" stroke="'+T+'" stroke-width="2.4"/><circle cx="64" cy="37" r="3" fill="'+T+'"/>')+
-    dsvg('d-heart','0 0 40 36','<path pathLength="1" d="M20 32S4 22 4 12c0-5 4-8 8-8 4 0 6 3 8 6 2-3 4-6 8-6 4 0 8 3 8 8 0 10-16 20-16 20z" stroke="'+T+'" stroke-width="2.4"/>');
+    '';
   document.querySelectorAll(UD_PAGES.map(function(v){return '#'+v+' section.hero .ph'}).join(',')||'.ud-none').forEach(function(ph){
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
