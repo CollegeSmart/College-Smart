@@ -2523,6 +2523,17 @@ html:root body .uni-deco.sb .sb-note.pin b{font-size:2.05rem;color:#1B1B1F;margi
 @keyframes sbSheen{0%{background-position:200% 0,0 0}35%,100%{background-position:-100% 0,0 0}}
 @media (max-width:760px){html:root body .uni-deco.sb .sb-note.pin{padding:1.05rem 1.35rem .85rem}html:root body .uni-deco.sb .sb-note.pin b{font-size:1.6rem}.sb-sub{font-size:1.1rem}.sb-strip{width:80px;height:24px;margin-left:-40px;top:-12px}}
 @media (prefers-reduced-motion:reduce){html:root body .uni-deco.sb .sb-note.pin::before,.sb-strip,.sb-sub path{animation:none!important}.sb-sub path{stroke-dashoffset:0}}
+
+/* About hero: polaroid-style frame */
+html:root body .uni-wrap.frame{transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html:root body .uni-wrap.frame:hover{transform:rotate(0) translateY(-4px)}
+html:root body .uni-wrap.frame::before{content:"";position:absolute;inset:0;border-radius:8px;background:#FFDE59;transform:translate(16px,16px) rotate(2.4deg);z-index:-1;box-shadow:0 0 0 2px #111}
+html:root body .uni-wrap.frame .ph{border:14px solid #fff!important;border-bottom-width:58px!important;border-radius:8px!important;box-shadow:0 22px 40px -22px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)!important;background:#fff!important}
+html:root body .uni-wrap.frame .ph .ph-media{border-radius:4px!important}
+html:root body .uni-wrap.frame .uni-deco{inset:auto 0 0 0;height:58px}
+.fr-cap{left:0;right:0;bottom:12px;text-align:center;font:600 1.25rem/1.2 Caveat,cursive;color:#555}
+.fr-cap b{font-weight:700;color:#111;background:linear-gradient(transparent 62%,#FFDE59 62%);padding:0 .15em}
+@media (max-width:760px){html:root body .uni-wrap.frame{transform:rotate(-1deg)}html:root body .uni-wrap.frame::before{transform:translate(9px,9px) rotate(1.6deg)}html:root body .uni-wrap.frame .ph{border-width:10px!important;border-bottom-width:46px!important}html:root body .uni-wrap.frame .uni-deco{height:46px}.fr-cap{font-size:1rem;bottom:10px}}
 </style>
 </head>
 <body>
@@ -4829,7 +4840,7 @@ html:root body .uni-deco.sb .sb-note.pin b{font-size:2.05rem;color:#1B1B1F;margi
     '<svg class="ud-plane" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 30z" fill="#fff" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30 44 6 18 26z" fill="#9DD3F5" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg>'+
     '<div class="ud-admit"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3" fill="#FFDE59" stroke="#0B2540" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg><span>Admitted! 🎉<small>to their dream uni</small></span></div>'+
     SPARK.replace('SX','s1')+SPARK.replace('SX','s2')+SPARK.replace('SX','s3');
-  var UD_PAGES=['v-admissions','v-career'];/* only the College Admissions photo, in warm photo-matched tones */
+  var UD_PAGES=['v-admissions','v-career','v-about'];/* only the College Admissions photo, in warm photo-matched tones */
   var B='#5A4636',T='#C9785B',G='#8FA48B';
   function dsvg(cls,vb,paths){return '<svg class="sb-dood '+cls+'" viewBox="'+vb+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
   DECO='<span class="sb-tape t1"></span><span class="sb-tape t2"></span>'+
@@ -4839,6 +4850,7 @@ html:root body .uni-deco.sb .sb-note.pin b{font-size:2.05rem;color:#1B1B1F;margi
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var vid=(ph.closest('.view')||{}).id,html=DECO;
+    if(vid==='v-about'){w.classList.add('frame');html='<div class="fr-cap">good vibes only ✦ <b>team College Smart</b></div>'}
     if(vid==='v-career')html='<div class="sb-note pin"><span class="sb-strip"></span><b>12,000+ careers</b><span class="sb-sub">to explore<svg viewBox="0 0 120 10" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M3 6C24 1 40 9 62 5S100 2 117 6"/></svg></span></div>';
     var d=document.createElement('div');d.className='uni-deco sb';d.setAttribute('aria-hidden','true');d.innerHTML=html;w.appendChild(d);
     setTimeout(function(){d.classList.add('sb-go')},400);
