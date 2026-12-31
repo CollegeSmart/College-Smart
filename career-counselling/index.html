@@ -2533,6 +2533,26 @@ html:root body .uni-wrap.frame .uni-deco{inset:auto 0 0 0;height:58px}
 .fr-cap{left:0;right:0;bottom:12px;text-align:center;font:600 1.25rem/1.2 Caveat,cursive;color:#555}
 .fr-cap b{font-weight:700;color:#111;background:linear-gradient(transparent 62%,#FFDE59 62%);padding:0 .15em}
 @media (max-width:760px){html:root body .uni-wrap.frame{transform:rotate(-1deg)}html:root body .uni-wrap.frame::before{transform:translate(9px,9px) rotate(1.6deg)}html:root body .uni-wrap.frame .ph{border-width:10px!important;border-bottom-width:46px!important}html:root body .uni-wrap.frame .uni-deco{height:46px}.fr-cap{font-size:1rem;bottom:10px}}
+
+/* About hero: bold retro ribbon frame (red, navy, yellow) */
+html:root body .uni-wrap.retro .ph{border-radius:22px!important}
+html:root body .uni-wrap.retro .uni-deco{overflow:visible}
+.rt{position:absolute;overflow:visible;pointer-events:none}
+.rt path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.sb-go .rt path[pathLength]{animation:sbDraw 1.1s cubic-bezier(.4,.1,.2,1) forwards}
+.sb-go .rt-sun path{animation-delay:.2s!important}.sb-go .rt-tr path{animation-delay:.35s!important}.sb-go .rt-r path{animation-delay:.55s!important}.sb-go .rt-lad path{animation-delay:.75s!important}.sb-go .rt-bl path{animation-delay:.5s!important}
+.rt-tl{top:-34px;left:-34px;width:150px}
+.rt-sun{top:-40px;left:50%;width:96px;margin-left:-48px;transform-origin:50% 100%;animation:rtPulse 3s ease-in-out infinite 1.5s}
+.rt-tr{top:-30px;right:-36px;width:170px}
+.rt-r{top:34%;right:-34px;width:60px}
+.rt-lad{bottom:22%;right:-26px;width:56px;transform:rotate(-12deg)}
+.rt-bl{bottom:-30px;left:-30px;width:140px}
+.rt-a{width:26px;animation:rtSpin 6s linear infinite}
+.rt-a.a1{top:16%;right:-14px}.rt-a.a2{top:44%;left:-20px;width:30px;animation-duration:8s}.rt-a.a3{bottom:16%;left:-14px;width:22px;animation-direction:reverse}.rt-a.a4{bottom:34%;right:-18px;width:22px;animation-duration:7s}
+@keyframes rtSpin{to{transform:rotate(360deg)}}
+@keyframes rtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (max-width:760px){.rt-tl{width:96px;top:-18px;left:-14px}.rt-sun{width:66px;margin-left:-33px;top:-26px}.rt-tr{width:110px;top:-16px;right:-12px}.rt-r{width:40px;right:-12px}.rt-lad{width:38px;right:-8px}.rt-bl{width:90px;bottom:-16px;left:-12px}.rt-a{width:18px}.rt-a.a1{right:-6px}.rt-a.a2{left:-8px;width:20px}.rt-a.a3{left:-6px}.rt-a.a4{right:-8px}}
+@media (prefers-reduced-motion:reduce){.rt path[pathLength]{stroke-dashoffset:0!important;animation:none!important}.rt-a,.rt-sun{animation:none!important}}
 </style>
 </head>
 <body>
@@ -4819,7 +4839,7 @@ html:root body .uni-wrap.frame .uni-deco{inset:auto 0 0 0;height:58px}
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var vid=(ph.closest('.view')||{}).id,html=DECO;
-    if(vid==='v-about'){w.classList.add('frame');html='<div class="fr-cap">good vibes only ✦ <b>team College Smart</b></div>'}
+    if(vid==='v-about'){w.classList.add('retro');html="<svg class=\"rt rt-tl\" viewBox=\"0 0 170 170\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M10 160 A150 150 0 0 1 160 10\" stroke=\"#D7262B\" stroke-width=\"26\"/><path pathLength=\"1\" d=\"M22 118c8-8 16 8 24 0s16 8 24 0\" stroke=\"#FFD23F\" stroke-width=\"9\"/></svg><svg class=\"rt rt-sun\" viewBox=\"0 0 120 70\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M60 66V14\" stroke=\"#FFD23F\" stroke-width=\"13\"/><path pathLength=\"1\" d=\"M60 66 30 22\" stroke=\"#FFD23F\" stroke-width=\"13\"/><path pathLength=\"1\" d=\"M60 66 90 22\" stroke=\"#FFD23F\" stroke-width=\"13\"/><path pathLength=\"1\" d=\"M60 66 8 44\" stroke=\"#FFD23F\" stroke-width=\"13\"/><path pathLength=\"1\" d=\"M60 66 112 44\" stroke=\"#FFD23F\" stroke-width=\"13\"/></svg><svg class=\"rt rt-tr\" viewBox=\"0 0 200 200\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M20 10c60 10 140 60 170 150\" stroke=\"#1F2A7A\" stroke-width=\"26\"/><path pathLength=\"1\" d=\"M150 18c26-14 44 10 26 26s-38-2-22-22c14-18 44-2 32 22\" stroke=\"#FFD23F\" stroke-width=\"16\"/></svg><svg class=\"rt rt-r\" viewBox=\"0 0 80 220\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M50 10c-40 20 20 50-10 80-22 22 18 44 26 18 6-20-30-20-24 12 6 30 20 50 6 92\" stroke=\"#1F2A7A\" stroke-width=\"16\"/></svg><svg class=\"rt rt-lad\" viewBox=\"0 0 80 90\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M14 20h52M14 46h52M14 72h52M40 8v76\" stroke=\"#FFD23F\" stroke-width=\"12\"/></svg><svg class=\"rt rt-bl\" viewBox=\"0 0 170 150\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"1\" d=\"M10 20A130 130 0 0 0 140 150\" stroke=\"#FFD23F\" stroke-width=\"26\"/><path pathLength=\"1\" d=\"M70 130c8-10 18 6 26-4s18 6 26-4\" stroke=\"#D7262B\" stroke-width=\"8\"/></svg><svg class=\"rt rt-a a1\" viewBox=\"0 0 40 40\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3\" stroke=\"#D7262B\" stroke-width=\"4\"/></svg><svg class=\"rt rt-a a2\" viewBox=\"0 0 40 40\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3\" stroke=\"#FFD23F\" stroke-width=\"4\"/></svg><svg class=\"rt rt-a a3\" viewBox=\"0 0 40 40\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3\" stroke=\"#1F2A7A\" stroke-width=\"4\"/></svg><svg class=\"rt rt-a a4\" viewBox=\"0 0 40 40\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3\" stroke=\"#D7262B\" stroke-width=\"4\"/></svg>"}
     if(vid==='v-career')html='<div class="sb-note pin"><span class="sb-strip"></span><b>12,000+ careers</b><span class="sb-sub">to explore<svg viewBox="0 0 120 10" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M3 6C24 1 40 9 62 5S100 2 117 6"/></svg></span></div>';
     var d=document.createElement('div');d.className='uni-deco sb';d.setAttribute('aria-hidden','true');d.innerHTML=html;w.appendChild(d);
     setTimeout(function(){d.classList.add('sb-go')},400);
