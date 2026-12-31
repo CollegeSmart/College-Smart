@@ -2574,6 +2574,32 @@ html:root body .uni-wrap.stamp .uni-deco>*{position:absolute}
 @keyframes stWiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-4deg) translateY(-3px)}}
 @media (max-width:760px){html:root body .uni-wrap.stamp .ph{--r:5px;--s:14px;border-width:9px!important}.st-post{width:130px;right:-8px;top:-10px}.st-mini{left:-6px;bottom:-14px;width:76px;padding:.5rem .3rem .4rem}.st-heart{font-size:1.15rem}.st-mini b{font-size:.95rem}.st-mini small{font-size:.5rem}}
 @media (prefers-reduced-motion:reduce){.st-post{opacity:.82!important;animation:none!important}.st-mini{animation:none!important}}
+
+/* Profile Building hero: book-cover effect */
+html:root body .uni-wrap.bookcover{max-width:440px;margin-inline:auto;padding:3.4rem 2.2rem 3rem;background:linear-gradient(115deg,rgba(255,255,255,.42) 0,rgba(255,255,255,0) 38%),#F1E4CF;border-radius:4px 12px 12px 4px;box-shadow:inset 7px 0 0 rgba(90,60,30,.07),inset 9px 0 0 rgba(255,255,255,.35),0 0 0 1px rgba(90,60,30,.08),22px 30px 44px -20px rgba(60,40,20,.5),6px 8px 14px -6px rgba(60,40,20,.25);display:flex;justify-content:center;perspective:none;transform-origin:0 50%;animation:bcOpen 1s cubic-bezier(.2,.8,.2,1) both;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html:root body .uni-wrap.bookcover:hover{transform:perspective(1200px) rotateY(-7deg) translateY(-3px)}
+@keyframes bcOpen{from{opacity:0;transform:perspective(1200px) rotateY(-28deg) translateX(-10px)}to{opacity:1;transform:none}}
+html:root body .uni-wrap.bookcover .ph{width:100%;aspect-ratio:3/4.1;border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 7px #F1E4CF,0 0 0 8.5px rgba(90,60,30,.22),inset 0 0 0 1px rgba(0,0,0,.1)!important}
+html:root body .uni-wrap.bookcover .ph .ph-media{border-radius:50%!important;object-position:50% 35%}
+html:root body .uni-wrap.bookcover .uni-deco>*{position:absolute}
+.bc-title{top:1.25rem;left:0;right:0;text-align:center;font:600 .86rem/1 Lora,Georgia,serif;letter-spacing:.38em;color:#3E4A6B;padding-left:.38em}
+.bc-sub{bottom:1.15rem;left:0;right:0;text-align:center;font:500 .66rem/1 Montserrat,sans-serif;letter-spacing:.08em;color:#6B5A48}
+.bc-mark{top:-4px;right:16%;width:20px;height:86px;background:linear-gradient(90deg,#E0457B,#F0709A 60%,#E0457B);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.2);transform-origin:50% 0;animation:bcSway 4s ease-in-out infinite}
+@keyframes bcSway{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@media (max-width:760px){html:root body .uni-wrap.bookcover{max-width:320px;padding:2.6rem 1.5rem 2.4rem}.bc-title{top:.95rem;font-size:.7rem}.bc-sub{bottom:.9rem;font-size:.56rem}.bc-mark{width:16px;height:66px}}
+@media (prefers-reduced-motion:reduce){html:root body .uni-wrap.bookcover{animation:none}.bc-mark{animation:none}}
+
+html:root body .uni-wrap.bookcover{display:block;width:100%;box-sizing:border-box}
+html:root body .uni-wrap.bookcover .ph{display:block!important;height:auto!important;max-width:none!important;margin:0!important}
+
+/* About stamp: red pushpin instead of the postmark */
+.st-pin{top:-16px;left:50%;width:34px;height:34px;margin-left:-17px;z-index:5;transform-origin:50% 100%;animation:pinIn .6s cubic-bezier(.2,.8,.2,1.4) .5s both}
+.st-pin::before{content:"";position:absolute;left:2px;top:0;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A8A 0,#E5383B 45%,#A4161A 100%);box-shadow:0 6px 8px rgba(0,0,0,.35),inset -2px -3px 4px rgba(0,0,0,.2)}
+.st-pin::after{content:"";position:absolute;left:10px;top:7px;width:8px;height:6px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-30deg)}
+.st-pin i{position:absolute;left:16px;top:28px;width:2px;height:12px;background:linear-gradient(#B8B8B8,#6E6E6E);border-radius:1px;box-shadow:3px 3px 4px rgba(0,0,0,.25)}
+@keyframes pinIn{0%{opacity:0;transform:translateY(-24px) scale(1.3) rotate(-15deg)}100%{opacity:1;transform:none}}
+@media (max-width:760px){.st-pin{top:-12px;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.st-pin{animation:none}}
 </style>
 </head>
 <body>
@@ -4850,7 +4876,7 @@ html:root body .uni-wrap.stamp .uni-deco>*{position:absolute}
     '<svg class="ud-plane" viewBox="0 0 48 48"><path d="M4 22 44 6 34 42 24 30z" fill="#fff" stroke="#0B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30 44 6 18 26z" fill="#9DD3F5" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg>'+
     '<div class="ud-admit"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3" fill="#FFDE59" stroke="#0B2540" stroke-width="2"/><path d="M4 9l12 9 12-9" fill="none" stroke="#0B2540" stroke-width="2" stroke-linejoin="round"/></svg><span>Admitted! 🎉<small>to their dream uni</small></span></div>'+
     SPARK.replace('SX','s1')+SPARK.replace('SX','s2')+SPARK.replace('SX','s3');
-  var UD_PAGES=['v-admissions','v-career','v-about'];/* only the College Admissions photo, in warm photo-matched tones */
+  var UD_PAGES=['v-admissions','v-career','v-about','v-profile'];/* only the College Admissions photo, in warm photo-matched tones */
   var B='#5A4636',T='#C9785B',G='#8FA48B';
   function dsvg(cls,vb,paths){return '<svg class="sb-dood '+cls+'" viewBox="'+vb+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'}
   DECO='<span class="sb-tape t1"></span><span class="sb-tape t2"></span>'+
@@ -4860,7 +4886,8 @@ html:root body .uni-wrap.stamp .uni-deco>*{position:absolute}
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var vid=(ph.closest('.view')||{}).id,html=DECO;
-    if(vid==='v-about'){w.classList.add('stamp');html='<svg class="st-post" viewBox="0 0 200 120" fill="none" stroke="#3A4A7A" stroke-linecap="round"><circle cx="150" cy="60" r="42" stroke-width="3" fill="rgba(255,255,255,.78)"/><circle cx="150" cy="60" r="34" stroke-width="1.5"/><text x="150" y="55" text-anchor="middle" fill="#3A4A7A" stroke="none" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="9" letter-spacing=".6">COLLEGE</text><text x="150" y="68" text-anchor="middle" fill="#3A4A7A" stroke="none" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="9" letter-spacing=".6">SMART</text><text x="150" y="82" text-anchor="middle" fill="#3A4A7A" stroke="none" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="8">\u2726 2026 \u2726</text><path d="M4 40c10-6 20 6 30 0s20 6 30 0 20 6 30 0" stroke-width="3"/><path d="M4 56c10-6 20 6 30 0s20 6 30 0 20 6 30 0" stroke-width="3"/><path d="M4 72c10-6 20 6 30 0s20 6 30 0 20 6 30 0" stroke-width="3"/></svg><div class="st-mini"><span class="st-heart">\u2665</span><b>Smarties</b><small>with love</small></div>'}
+    if(vid==='v-profile'){w.classList.add('bookcover');html='<div class="bc-title">SMARTIE STORIES</div><div class="bc-sub">a College Smart profile-building edition</div><span class="bc-mark"></span>'}
+    if(vid==='v-about'){w.classList.add('stamp');html='<span class="st-pin"><i></i></span><div class="st-mini"><span class="st-heart">\u2665</span><b>Smarties</b><small>with love</small></div>'}
     if(vid==='v-career')html='<div class="sb-note pin"><span class="sb-strip"></span><b>12,000+ careers</b><span class="sb-sub">to explore<svg viewBox="0 0 120 10" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M3 6C24 1 40 9 62 5S100 2 117 6"/></svg></span></div>';
     var d=document.createElement('div');d.className='uni-deco sb';d.setAttribute('aria-hidden','true');d.innerHTML=html;w.appendChild(d);
     setTimeout(function(){d.classList.add('sb-go')},400);
