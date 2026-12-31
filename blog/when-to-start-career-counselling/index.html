@@ -2654,7 +2654,7 @@ html:root body #v-admissions .hero h1 em{background-image:linear-gradient(#111,#
 html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s forwards!important}
 
 /* New Year welcome: fireworks + message (auto-off after 15 Jan 2027) */
-.ny{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(23,45,84,.97),rgba(7,16,32,.985));opacity:0;transition:opacity .5s ease;padding:16px}
+.ny{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,rgba(116,186,240,.97) 0%,rgba(62,132,208,.97) 55%,rgba(38,96,170,.98) 100%);opacity:0;transition:opacity .5s ease;padding:16px}
 .ny.on{opacity:1}
 .ny canvas{position:absolute;inset:0;width:100%;height:100%}
 .ny-card{position:relative;z-index:2;max-width:440px;width:100%;text-align:center;color:#fff;padding:2rem 1.6rem 1.6rem;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:translateY(20px) scale(.96);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) .9s,opacity .7s ease .9s}
@@ -2668,6 +2668,49 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
 .ny-cta:hover{transform:translateY(-2px)}
 .ny-skip{display:block;margin:1rem auto 0;background:none;border:0;color:rgba(255,255,255,.7);font:600 .8rem Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
 .ny-x{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
+
+.ny-card{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
+.ny-msg{color:#fff!important}
+.ny-eyebrow{color:#FFE680!important;text-shadow:0 1px 2px rgba(0,40,90,.35)}
+.ny-title{text-shadow:0 2px 8px rgba(0,40,90,.3)}
+
+/* New Year 2027 (trending): mesh gradient, rolling year, confetti, blur-in words */
+.ny2{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:#EAF5FF;opacity:0;transition:opacity .45s ease;overflow:hidden}
+.ny2.on{opacity:1}
+.ny2-mesh{position:absolute;inset:-20%;filter:blur(60px);opacity:.9}
+.ny2-mesh i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;animation:nyBlob 14s ease-in-out infinite alternate}
+.ny2-mesh i:nth-child(1){background:#9DD3F5;left:-5%;top:-5%}
+.ny2-mesh i:nth-child(2){background:#FFE38A;right:-8%;top:5%;animation-duration:17s}
+.ny2-mesh i:nth-child(3){background:#FFC2D6;left:20%;bottom:-15%;animation-duration:19s}
+.ny2-mesh i:nth-child(4){background:#C7D2FE;right:10%;bottom:-10%;animation-duration:15s}
+@keyframes nyBlob{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vmax,6vmax) scale(1.15)}}
+.ny2 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.ny2-in{position:relative;z-index:2;text-align:center;max-width:620px;color:#0B2540}
+.ny2-pill{display:inline-block;padding:.5rem 1rem;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid rgba(11,37,64,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:700 .74rem/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:all .6s ease .2s}
+.ny2.on .ny2-pill{opacity:1;transform:none}
+.ny2-year{display:flex;justify-content:center;margin:.6rem 0 .4rem;font:900 clamp(5.2rem,22vw,11rem)/1 Montserrat,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,#004884 0%,#2B7FD0 45%,#E8559A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny2-year>span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.ny2.on .ny2-year>span{opacity:1;transform:none;filter:none}
+.ny2.on .ny2-year>span:nth-child(2){transition-delay:.08s}.ny2.on .ny2-year>span:nth-child(3){transition-delay:.16s}.ny2.on .ny2-year>span:nth-child(4){transition-delay:.24s}
+.ny2-year .roll{height:1em;overflow:hidden;vertical-align:top}
+.ny2-year .roll b{display:flex;flex-direction:column;font-weight:900;transition:transform .8s cubic-bezier(.7,0,.2,1) .9s}
+.ny2-year .roll em{font-style:normal;height:1em;display:block;background:inherit;background:linear-gradient(135deg,#2B7FD0 0%,#E8559A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny2.on .ny2-year .roll b{transform:translateY(-1em)}
+.ny2-msg{margin:.6rem auto 1.6rem;max-width:30ch;font:600 clamp(1.02rem,2.6vw,1.25rem)/1.55 Montserrat,sans-serif;color:#1d3554}
+.ny2-msg span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px);transition:all .5s ease;transition-delay:var(--d)}
+.ny2.on .ny2-msg span{opacity:1;filter:none;transform:none}
+.ny2-msg .hi{background:linear-gradient(transparent 60%,#FFDE59 60%);padding:0 .1em}
+.ny2-act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.8rem 1.4rem;opacity:0;transform:translateY(10px);transition:all .6s ease 2.6s}
+.ny2.on .ny2-act{opacity:1;transform:none}
+.ny2-cta{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;background:#0B2540;color:#fff;font:700 .88rem Montserrat,sans-serif;text-decoration:none;box-shadow:0 14px 30px -14px rgba(11,37,64,.6);transition:transform .2s}
+.ny2-cta span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#FFDE59;color:#0B2540;transition:transform .25s}
+.ny2-cta:hover{transform:translateY(-2px)}.ny2-cta:hover span{transform:translateX(3px)}
+.ny2-skip{background:none;border:0;color:#33506f;font:600 .85rem Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ny2-sign{margin-top:1.2rem;font:600 1.3rem/1 Caveat,cursive;color:#33506f;opacity:0;transition:opacity .6s ease 3s}
+.ny2.on .ny2-sign{opacity:1}
+.ny2-x{position:absolute;top:14px;right:14px;z-index:4;width:42px;height:42px;border-radius:50%;border:1px solid rgba(11,37,64,.15);background:rgba(255,255,255,.7);color:#0B2540;font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px)}
+.ny2.rm *{transition:none!important;animation:none!important}
+.ny2.rm .ny2-year .roll b{transform:translateY(-1em)}
 </style>
 </head>
 <body>
@@ -4991,51 +5034,49 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
 </script>
 
 <script>
-/* New Year welcome: fireworks + clarity message, once per visitor, until 15 Jan 2027 */
+/* New Year 2027 welcome: gradient mesh, rolling year, confetti, blur-in message. Once per visitor, until 15 Jan 2027 */
 (function(){
   try{
-    var now=new Date(),end=new Date('2027-01-16T00:00:00+05:30');
-    if(now>=end)return;
+    if(new Date()>=new Date('2027-01-16T00:00:00+05:30'))return;
     if(/[?&]noNY\b/.test(location.search))return;
-    var KEY='cs-ny-2027';try{if(localStorage.getItem(KEY))return}catch(e){}
+    try{if(localStorage.getItem('cs-ny-2027b'))return}catch(e){}
   }catch(e){return}
   function start(){
     if(document.body.classList.contains('admin'))return;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var o=document.createElement('div');o.className='ny';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Happy New Year from College Smart');
-    o.innerHTML='<canvas aria-hidden="true"></canvas><button class="ny-x" type="button" aria-label="Close">×</button>'+
-      '<div class="ny-card"><div class="ny-eyebrow">✦ From all of us at College Smart ✦</div>'+
-      '<div class="ny-title">Happy New Year<span>2027</span></div>'+
-      '<p class="ny-msg">May this be the year your child finds <b>real clarity</b>, chooses with <b>confidence</b> and moves towards the <b>right career and dream university</b>.</p>'+
-      '<a class="ny-cta" href="/book-clarity-session/">Plan my 2027 →</a><button class="ny-skip" type="button">Explore the website</button></div>';
+    var words='May this be the year your child finds real clarity, chooses with confidence and moves towards the right career.'.split(' ');
+    var o=document.createElement('div');o.className='ny2'+(reduce?' rm':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Happy New Year 2027 from College Smart');
+    o.innerHTML='<div class="ny2-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas aria-hidden="true"></canvas>'+
+      '<button class="ny2-x" type="button" aria-label="Close">×</button>'+
+      '<div class="ny2-in"><div class="ny2-pill">✦ Happy New Year ✦</div>'+
+      '<div class="ny2-year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span class="roll"><b><em>6</em><em>7</em></b></span></div>'+
+      '<p class="ny2-msg">'+words.map(function(w,i){var hi=/clarity|confidence|career/.test(w);return '<span style="--d:'+(1.6+i*0.07).toFixed(2)+'s"'+(hi?' class="hi"':'')+'>'+w+'</span>'}).join(' ')+'</p>'+
+      '<div class="ny2-act"><a class="ny2-cta" href="/book-clarity-session/">Plan my 2027 <span>→</span></a><button class="ny2-skip" type="button">Explore the website</button></div>'+
+      '<div class="ny2-sign">— Team College Smart</div></div>';
     document.body.appendChild(o);document.documentElement.style.overflow='hidden';
-    try{localStorage.setItem('cs-ny-2027','1')}catch(e){}
+    try{localStorage.setItem('cs-ny-2027b','1')}catch(e){}
     requestAnimationFrame(function(){o.classList.add('on')});
-    var cv=o.querySelector('canvas'),cx=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1),parts=[],rockets=[],run=true,t0=performance.now();
+    var cv=o.querySelector('canvas'),cx=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1),bits=[],run=true;
     function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
     size();addEventListener('resize',size);
-    var COLS=['#FFDE59','#FFD02B','#FFFFFF','#FF8FB1','#9DD3F5','#FFB347','#C9F2D4'];
-    function launch(){rockets.push({x:W*(.15+Math.random()*.7),y:H+10,vx:(Math.random()-.5)*1.2,vy:-(H*.012+Math.random()*H*.004),c:COLS[Math.random()*COLS.length|0],ty:H*(.15+Math.random()*.35)})}
-    function burst(x,y,c){var n=60+(Math.random()*40|0),c2=COLS[Math.random()*COLS.length|0];for(var i=0;i<n;i++){var a=Math.PI*2*i/n,sp=1.5+Math.random()*3.8;parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:Math.random()<.5?c:c2,r:1.4+Math.random()*1.6})}}
-    var last=0;
-    function frame(t){
-      if(!run)return;
-      cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-      var el=t-t0;if(el<7000&&t-last>(el<1500?260:520)){launch();last=t}
-      for(var i=rockets.length-1;i>=0;i--){var r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.06;cx.fillStyle=r.c;cx.beginPath();cx.arc(r.x,r.y,2.2,0,6.3);cx.fill();if(r.y<=r.ty||r.vy>=0){burst(r.x,r.y,r.c);rockets.splice(i,1)}}
-      for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.vy*=.985;p.life-=.012;if(p.life<=0){parts.splice(j,1);continue}cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}
-      cx.globalAlpha=1;
-      if(el<11000||parts.length)requestAnimationFrame(frame);
+    var COLS=['#FFDE59','#FF8FB1','#7EC8F2','#004884','#FFB347','#A78BFA','#5EE0B0'];
+    function burst(x,dir){for(var i=0;i<90;i++){var a=(-Math.PI/2)+dir*(0.25+Math.random()*0.55),sp=9+Math.random()*9;bits.push({x:x,y:H+10,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,w:6+Math.random()*7,h:10+Math.random()*10,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,f:Math.random()*6.3,c:COLS[Math.random()*COLS.length|0],round:Math.random()<.25})}}
+    function frame(){
+      if(!run)return;cx.clearRect(0,0,W,H);
+      for(var i=bits.length-1;i>=0;i--){var p=bits[i];p.vy+=.28;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.f+=.18;
+        if(p.y>H+40&&p.vy>0){bits.splice(i,1);continue}
+        cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.f));cx.fillStyle=p.c;
+        if(p.round){cx.beginPath();cx.arc(0,0,p.w/2,0,6.3);cx.fill()}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+      if(bits.length)requestAnimationFrame(frame);
     }
-    if(!reduce)requestAnimationFrame(frame);
-    function close(){run=false;o.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){o.remove()},500)}
-    o.querySelector('.ny-x').onclick=close;o.querySelector('.ny-skip').onclick=close;
-    o.querySelector('.ny-cta').addEventListener('click',function(){run=false;document.documentElement.style.overflow='';o.remove()});
-    o.addEventListener('click',function(e){if(e.target===o||e.target===cv)close()});
+    if(!reduce){setTimeout(function(){burst(0,1);burst(W,-1);requestAnimationFrame(frame)},1250);setTimeout(function(){burst(W*.5,Math.random()<.5?1:-1);if(bits.length<60)requestAnimationFrame(frame)},2600)}
+    function close(){run=false;o.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){o.remove()},450)}
+    o.querySelector('.ny2-x').onclick=close;o.querySelector('.ny2-skip').onclick=close;
+    o.querySelector('.ny2-cta').addEventListener('click',function(){run=false;document.documentElement.style.overflow='';o.remove()});
     document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
-    o.querySelector('.ny-cta').focus({preventScroll:true});
+    setTimeout(function(){var c=o.querySelector('.ny2-cta');if(c)c.focus({preventScroll:true})},50);
   }
-  if(document.readyState==='complete')setTimeout(start,700);else addEventListener('load',function(){setTimeout(start,700)});
+  if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',function(){setTimeout(start,600)});
 })();
 </script>
 
