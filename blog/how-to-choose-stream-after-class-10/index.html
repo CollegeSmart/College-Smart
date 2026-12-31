@@ -2716,6 +2716,20 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
 html:root body .ny2-cta{padding:.85rem 1.7rem;gap:0;box-shadow:none;font-size:.9rem;outline:none}
 html:root body .ny2-cta:focus-visible{outline:2px solid #0B2540;outline-offset:3px}
 html:root body .ny2-msg{max-width:34ch}
+
+/* 5-step process: a soft colour per step */
+html:root body .steps.steps-icons li:nth-child(1) .st-ico{background:#DDEFFE;color:#1F6FB8;box-shadow:0 12px 24px -14px #1F6FB8}
+html:root body .steps.steps-icons li:nth-child(1) .num{background:#1F6FB8;color:#fff}
+html:root body .steps.steps-icons li:nth-child(2) .st-ico{background:#DBF4E8;color:#1E8A5A;box-shadow:0 12px 24px -14px #1E8A5A}
+html:root body .steps.steps-icons li:nth-child(2) .num{background:#1E8A5A;color:#fff}
+html:root body .steps.steps-icons li:nth-child(3) .st-ico{background:#ECE6FD;color:#6C4FD1;box-shadow:0 12px 24px -14px #6C4FD1}
+html:root body .steps.steps-icons li:nth-child(3) .num{background:#6C4FD1;color:#fff}
+html:root body .steps.steps-icons li:nth-child(4) .st-ico{background:#FFE6D9;color:#D2603A;box-shadow:0 12px 24px -14px #D2603A}
+html:root body .steps.steps-icons li:nth-child(4) .num{background:#D2603A;color:#fff}
+html:root body .steps.steps-icons li:nth-child(5) .st-ico{background:#FDE1EB;color:#C8407A;box-shadow:0 12px 24px -14px #C8407A}
+html:root body .steps.steps-icons li:nth-child(5) .num{background:#C8407A;color:#fff}
+html:root body .steps.steps-icons li:not(:last-child)::after{background:repeating-linear-gradient(90deg,#C9D3DE 0 8px,transparent 8px 14px)}
+@media (max-width:760px){html:root body .steps.steps-icons li:not(:last-child)::after{background:repeating-linear-gradient(180deg,#C9D3DE 0 8px,transparent 8px 14px)}}
 </style>
 </head>
 <body>
