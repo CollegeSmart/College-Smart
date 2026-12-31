@@ -2711,6 +2711,11 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
 .ny2-x{position:absolute;top:14px;right:14px;z-index:4;width:42px;height:42px;border-radius:50%;border:1px solid rgba(11,37,64,.15);background:rgba(255,255,255,.7);color:#0B2540;font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px)}
 .ny2.rm *{transition:none!important;animation:none!important}
 .ny2.rm .ny2-year .roll b{transform:translateY(-1em)}
+
+/* simpler New Year button */
+html:root body .ny2-cta{padding:.85rem 1.7rem;gap:0;box-shadow:none;font-size:.9rem;outline:none}
+html:root body .ny2-cta:focus-visible{outline:2px solid #0B2540;outline-offset:3px}
+html:root body .ny2-msg{max-width:34ch}
 </style>
 </head>
 <body>
@@ -5044,14 +5049,14 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
   function start(){
     if(document.body.classList.contains('admin'))return;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var words='May this be the year your child finds real clarity, chooses with confidence and moves towards the right career.'.split(' ');
+    var words='Here\u2019s to a year of real clarity for students, peace\u00a0of\u00a0mind for parents and confident steps towards the right career.'.split(' ');
     var o=document.createElement('div');o.className='ny2'+(reduce?' rm':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Happy New Year 2027 from College Smart');
     o.innerHTML='<div class="ny2-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas aria-hidden="true"></canvas>'+
       '<button class="ny2-x" type="button" aria-label="Close">×</button>'+
       '<div class="ny2-in"><div class="ny2-pill">✦ Happy New Year ✦</div>'+
       '<div class="ny2-year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span class="roll"><b><em>6</em><em>7</em></b></span></div>'+
-      '<p class="ny2-msg">'+words.map(function(w,i){var hi=/clarity|confidence|career/.test(w);return '<span style="--d:'+(1.6+i*0.07).toFixed(2)+'s"'+(hi?' class="hi"':'')+'>'+w+'</span>'}).join(' ')+'</p>'+
-      '<div class="ny2-act"><a class="ny2-cta" href="/book-clarity-session/">Plan my 2027 <span>→</span></a><button class="ny2-skip" type="button">Explore the website</button></div>'+
+      '<p class="ny2-msg">'+words.map(function(w,i){var hi=/clarity|peace|confident|career/.test(w);return '<span style="--d:'+(1.6+i*0.07).toFixed(2)+'s"'+(hi?' class="hi"':'')+'>'+w+'</span>'}).join(' ')+'</p>'+
+      '<div class="ny2-act"><a class="ny2-cta" href="/book-clarity-session/">Plan my 2027</a><button class="ny2-skip" type="button">Explore the website</button></div>'+
       '<div class="ny2-sign">— Team College Smart</div></div>';
     document.body.appendChild(o);document.documentElement.style.overflow='hidden';
     try{localStorage.setItem('cs-ny-2027b','1')}catch(e){}
@@ -5074,7 +5079,6 @@ html:root body #v-admissions .hero h1 em{animation:sbUnderStraight 1s ease .5s f
     o.querySelector('.ny2-x').onclick=close;o.querySelector('.ny2-skip').onclick=close;
     o.querySelector('.ny2-cta').addEventListener('click',function(){run=false;document.documentElement.style.overflow='';o.remove()});
     document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
-    setTimeout(function(){var c=o.querySelector('.ny2-cta');if(c)c.focus({preventScroll:true})},50);
   }
   if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',function(){setTimeout(start,600)});
 })();
