@@ -2776,6 +2776,41 @@ html:root body .uni-wrap.facade .uni-deco>*{position:absolute}
 @keyframes fcFade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:760px){html:root body .uni-wrap.facade{padding:72px 26px 36px}.fc-roof{height:68px;top:4px}.fc-name{top:34px}.fc-name small{font-size:.46rem}.fc-name b{font-size:.78rem}.fc-col{top:74px;bottom:36px;width:17px}.fc-col.l{left:4px}.fc-col.r{right:4px}.fc-step{height:9px}.fc-step.s1{bottom:18px;width:calc(100% - 30px)}.fc-step.s2{bottom:9px;width:calc(100% - 14px)}html:root body .uni-wrap.facade .ph{border-radius:999px 999px 8px 8px/120px 120px 8px 8px!important}}
 @media (prefers-reduced-motion:reduce){.fc-step,.fc-col,.fc-roof,.fc-name{animation:none!important;opacity:1!important}}
+
+/* College Admissions hero: flat illustrated university building */
+html:root body .uni-wrap.facade2{--bay:92px;--top:128px;padding:var(--top) var(--bay) 40px}
+html:root body .uni-wrap.facade2 .ph{border:6px solid #E9E2D9!important;border-radius:70px 70px 4px 4px/34px 34px 4px 4px!important;box-shadow:none!important;position:relative;z-index:2}
+html:root body .uni-wrap.facade2 .ph .ph-media{border-radius:64px 64px 0 0/30px 30px 0 0!important}
+html:root body .uni-wrap.facade2 .uni-deco{z-index:1}
+html:root body .uni-wrap.facade2 .uni-deco>*{position:absolute}
+html:root body .uni-wrap.facade2 .uni-deco .fb-roof,html:root body .uni-wrap.facade2 .uni-deco .fb-frieze,html:root body .uni-wrap.facade2 .uni-deco .fb-col,html:root body .uni-wrap.facade2 .uni-deco .fb-step{z-index:3}
+.fb-wall{top:calc(var(--top) - 22px);bottom:30px;left:0;right:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23B65A3E'/><rect x='1' y='1' width='18' height='10' fill='%23C0654A'/><rect x='21' y='1' width='18' height='10' fill='%23A9503A'/><rect x='-9' y='13' width='18' height='10' fill='%23AE553C'/><rect x='11' y='13' width='18' height='10' fill='%23C46B4F'/><rect x='31' y='13' width='18' height='10' fill='%23AE553C'/></svg>") 0 0/40px 24px}
+.fb-quoin{top:calc(var(--top) - 22px);bottom:30px;width:14px;background:repeating-linear-gradient(180deg,#E3DBD0 0 14px,#CFC5B8 14px 16px,#E3DBD0 16px 22px,#B65A3E 22px 24px)}
+.fb-quoin.l{left:0}.fb-quoin.r{right:0}
+.fb-win{width:30px;height:50px;left:calc(var(--bay)/2 - 22px);border:4px solid #EDE7DF;border-radius:16px 16px 2px 2px;background:linear-gradient(90deg,transparent 45%,#EDE7DF 45% 55%,transparent 55%),linear-gradient(180deg,transparent 48%,#EDE7DF 48% 54%,transparent 54%),linear-gradient(160deg,#7FA7B0 0%,#557F89 60%,#4A727C 100%);box-shadow:0 4px 0 -1px #D9CFC4}
+.fb-win.w1{top:calc(var(--top) + 14%)}.fb-win.w2{top:calc(var(--top) + 48%)}
+.fb-win.w3,.fb-win.w4{left:auto;right:calc(var(--bay)/2 - 22px)}.fb-win.w3{top:calc(var(--top) + 14%)}.fb-win.w4{top:calc(var(--top) + 48%)}
+.fb-dent{top:calc(var(--top) - 40px);left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#E9E2D9 0 9px,#CFC5B8 9px 16px),#E9E2D9;border-top:6px solid #E9E2D9;border-bottom:4px solid #D9CFC4}
+.fb-wing{top:calc(var(--top) - 52px);left:-8px;right:-8px;height:12px;background:#E3DBD0;border-radius:2px;box-shadow:0 3px 0 #CFC5B8}
+.fb-roof{top:0;left:calc(var(--bay) - 46px);right:calc(var(--bay) - 46px);width:calc(100% - 2*var(--bay) + 92px);height:calc(var(--top) - 62px)}
+.fb-frieze{top:calc(var(--top) - 64px);left:calc(var(--bay) - 30px);right:calc(var(--bay) - 30px);height:26px;display:grid;place-items:center;background:#E9E2D9;color:#A89C8E;font:800 clamp(.8rem,1.6vw,1.05rem)/1 Montserrat,sans-serif;letter-spacing:.14em;box-shadow:0 3px 0 #CFC5B8}
+.fb-col{top:calc(var(--top) - 22px);bottom:30px;width:26px;background:linear-gradient(90deg,#CFC5B8 0 3px,#EDE7DF 3px 7px,#D9CFC4 7px 9px,#EDE7DF 9px 14px,#D9CFC4 14px 16px,#EDE7DF 16px 21px,#CFC5B8 21px 26px)}
+.fb-col::before{content:"";position:absolute;top:-10px;left:-9px;right:-9px;height:12px;background:radial-gradient(circle 6px at 6px 6px,#EDE7DF 5px,#CFC5B8 6px,transparent 6.5px),radial-gradient(circle 6px at calc(100% - 6px) 6px,#EDE7DF 5px,#CFC5B8 6px,transparent 6.5px),linear-gradient(#E3DBD0,#E3DBD0) center/70% 8px no-repeat}
+.fb-col::after{content:"";position:absolute;bottom:-4px;left:-6px;right:-6px;height:10px;background:#E3DBD0;border-radius:2px}
+.fb-col.l{left:calc(var(--bay) - 34px)}.fb-col.r{right:calc(var(--bay) - 34px)}
+.fb-step{left:50%;height:10px;transform:translateX(-50%)}
+.fb-step.s1{bottom:20px;width:calc(100% - 2*var(--bay) + 60px);background:#B59C8C}.fb-step.s2{bottom:10px;width:calc(100% - 2*var(--bay) + 100px);background:#A28777}.fb-step.s3{bottom:0;width:100%;background:#8C7263}
+/* build animation */
+.uni-deco.sb:not(.sb-go) .fb-wall,.uni-deco.sb:not(.sb-go) .fb-quoin,.uni-deco.sb:not(.sb-go) .fb-win,.uni-deco.sb:not(.sb-go) .fb-dent,.uni-deco.sb:not(.sb-go) .fb-wing,.uni-deco.sb:not(.sb-go) .fb-roof,.uni-deco.sb:not(.sb-go) .fb-frieze,.uni-deco.sb:not(.sb-go) .fb-col,.uni-deco.sb:not(.sb-go) .fb-step{opacity:0}
+.sb-go .fb-step{animation:fcRise .4s ease both}.sb-go .fb-step.s2{animation-delay:.12s}.sb-go .fb-step.s1{animation-delay:.24s}
+.sb-go .fb-wall,.sb-go .fb-quoin{transform-origin:50% 100%;animation:fcGrow .6s cubic-bezier(.2,.8,.2,1) .3s both}
+.sb-go .fb-win{animation:fbPop .35s cubic-bezier(.2,.8,.2,1.5) both}.sb-go .fb-win.w2,.sb-go .fb-win.w4{animation-delay:.8s}.sb-go .fb-win.w1,.sb-go .fb-win.w3{animation-delay:.95s}
+.sb-go .fb-col{transform-origin:50% 100%;animation:fcGrow .6s cubic-bezier(.2,.8,.2,1) .7s both}
+.sb-go .fb-dent,.sb-go .fb-wing{animation:fcDrop .5s ease 1.1s both}
+.sb-go .fb-roof,.sb-go .fb-frieze{animation:fcDrop .6s cubic-bezier(.2,.9,.3,1.3) 1.3s both}
+@keyframes fbPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (max-width:760px){html:root body .uni-wrap.facade2{--bay:46px;--top:96px;padding:var(--top) var(--bay) 32px}.fb-win{width:18px;height:32px;border-width:3px;left:calc(var(--bay)/2 - 12px)}.fb-win.w3,.fb-win.w4{right:calc(var(--bay)/2 - 12px)}.fb-quoin{width:8px}.fb-col{width:16px}.fb-col.l{left:calc(var(--bay) - 20px)}.fb-col.r{right:calc(var(--bay) - 20px)}.fb-col::before{left:-6px;right:-6px}.fb-roof{left:calc(var(--bay) - 26px);right:calc(var(--bay) - 26px);width:calc(100% - 2*var(--bay) + 52px)}.fb-frieze{left:calc(var(--bay) - 18px);right:calc(var(--bay) - 18px);height:22px;font-size:.66rem}.fb-step{height:8px}.fb-step.s1{bottom:16px}.fb-step.s2{bottom:8px}html:root body .uni-wrap.facade2 .ph{border-width:4px!important}}
+@media (prefers-reduced-motion:reduce){.uni-deco .fb-wall,.uni-deco .fb-quoin,.uni-deco .fb-win,.uni-deco .fb-dent,.uni-deco .fb-wing,.uni-deco .fb-roof,.uni-deco .fb-frieze,.uni-deco .fb-col,.uni-deco .fb-step{animation:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -5062,7 +5097,7 @@ html:root body .uni-wrap.facade .uni-deco>*{position:absolute}
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var vid=(ph.closest('.view')||{}).id,html=DECO;
-    if(vid==='v-admissions'){w.classList.add('facade');html='<svg class="fc-roof" viewBox="0 0 400 92" preserveAspectRatio="none"><path d="M8 84 200 10 392 84z" fill="#F4ECDD" stroke="#0B2540" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M40 76 200 22 360 76z" fill="none" stroke="#0B2540" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".55"/><rect x="0" y="84" width="400" height="8" fill="#F4ECDD" stroke="#0B2540" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>'+'<div class="fc-name"><small>ADMITTED TO</small><b>DREAM UNI <span>\u2665</span></b></div>'+'<span class="fc-col l"></span><span class="fc-col r"></span>'+'<span class="fc-step s1"></span><span class="fc-step s2"></span><span class="fc-step s3"></span>'}
+    if(vid==='v-admissions'){w.classList.add('facade2');html='<span class="fb-wall"></span><span class="fb-quoin l"></span><span class="fb-quoin r"></span>'+'<span class="fb-win w1"></span><span class="fb-win w2"></span><span class="fb-win w3"></span><span class="fb-win w4"></span>'+'<span class="fb-dent"></span><span class="fb-wing"></span>'+'<svg class="fb-roof" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 74 200 6 400 74z" fill="#D9CFC4"/><path d="M26 68 200 18 374 68z" fill="#C8BCAE"/><rect x="0" y="70" width="400" height="10" fill="#E9E2D9"/></svg>'+'<span class="fb-frieze">DREAM UNIVERSITY</span>'+'<span class="fb-col l"></span><span class="fb-col r"></span>'+'<span class="fb-step s1"></span><span class="fb-step s2"></span><span class="fb-step s3"></span>'}
     if(vid==='v-profile'){w.classList.add('bookcover');html='<div class="bc-title">SMARTIE STORIES</div><div class="bc-sub">a College Smart profile-building edition</div><span class="bc-mark"></span>'}
     if(vid==='v-about'){w.classList.add('stamp');html='<div class="st-ticket"><span>TICKET TO</span><b>YOUR DREAM UNI</b><em>ADMIT ONE \u2726</em></div><svg class="st-clip" viewBox="0 0 40 110" fill="none" stroke-linecap="round"><defs><linearGradient id="clipg" x1="0" x2="1"><stop offset="0" stop-color="#9AA1A9"/><stop offset=".5" stop-color="#F2F4F6"/><stop offset="1" stop-color="#7D848C"/></linearGradient></defs><path d="M12 30V86a8 8 0 0 0 16 0V16a12 12 0 0 0-24 0v76a16 16 0 0 0 32 0V30" stroke="url(#clipg)" stroke-width="3.6"/></svg><div class="st-mini"><span class="st-heart">\u2665</span><b>Once a Smartie,</b><small>always a Smartie</small></div>'}
     if(vid==='v-career')html='<div class="sb-note pin"><span class="sb-strip"></span><b>12,000+ careers</b><span class="sb-sub">to explore<svg viewBox="0 0 120 10" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M3 6C24 1 40 9 62 5S100 2 117 6"/></svg></span></div>';
