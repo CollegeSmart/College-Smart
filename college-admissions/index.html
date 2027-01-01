@@ -2747,6 +2747,35 @@ html:root body .fw.awards .fw-row:nth-child(4){border-color:#C9EAD9!important}
 
 html:root body .fw.awards .aw-ico::before{display:none!important}
 html:root body .fw.awards .fw-row{column-gap:1rem!important}
+
+/* College Admissions hero: university-building facade that builds itself */
+html:root body .uni-wrap.facade{padding:96px 40px 44px}
+html:root body .uni-wrap.facade .ph{border-radius:999px 999px 10px 10px/190px 190px 10px 10px!important;overflow:hidden;box-shadow:0 0 0 6px #F4ECDD,0 0 0 8px #0B2540!important}
+html:root body .uni-wrap.facade .ph .ph-media{border-radius:inherit!important}
+html:root body .uni-wrap.facade .uni-deco>*{position:absolute}
+.fc-roof{top:6px;left:8px;right:8px;width:calc(100% - 16px);height:92px;transform-origin:50% 100%}
+.fc-name{top:46px;left:50%;transform:translateX(-50%);text-align:center;color:#0B2540;white-space:nowrap}
+.fc-name small{display:block;font:700 .56rem/1 Montserrat,sans-serif;letter-spacing:.34em;opacity:.75}
+.fc-name b{display:block;margin-top:.2rem;font:800 .98rem/1 Lora,Georgia,serif;letter-spacing:.2em}
+.fc-name b span{color:#E0457B;letter-spacing:0}
+.fc-col{top:98px;bottom:44px;width:26px;background:repeating-linear-gradient(90deg,#F4ECDD 0 4px,#E4D8C2 4px 6px);border:2px solid #0B2540;border-radius:2px;transform-origin:50% 100%}
+.fc-col::before,.fc-col::after{content:"";position:absolute;left:-6px;right:-6px;height:10px;background:#F4ECDD;border:2px solid #0B2540;border-radius:2px}
+.fc-col::before{top:-10px}.fc-col::after{bottom:-10px}
+.fc-col.l{left:6px}.fc-col.r{right:6px}
+.fc-step{left:50%;height:11px;transform:translateX(-50%);background:#F4ECDD;border:2px solid #0B2540;border-radius:2px}
+.fc-step.s1{bottom:22px;width:calc(100% - 44px)}.fc-step.s2{bottom:11px;width:calc(100% - 22px)}.fc-step.s3{bottom:0;width:100%}
+/* build-up animation */
+.sb-go .fc-step{animation:fcRise .45s ease both}.sb-go .fc-step.s3{animation-delay:.05s}.sb-go .fc-step.s2{animation-delay:.18s}.sb-go .fc-step.s1{animation-delay:.31s}
+.sb-go .fc-col{animation:fcGrow .7s cubic-bezier(.2,.8,.2,1) .45s both}
+.sb-go .fc-roof{animation:fcDrop .6s cubic-bezier(.2,.9,.3,1.3) 1s both}
+.sb-go .fc-name{animation:fcFade .6s ease 1.5s both}
+.uni-deco.sb:not(.sb-go) .fc-step,.uni-deco.sb:not(.sb-go) .fc-col,.uni-deco.sb:not(.sb-go) .fc-roof,.uni-deco.sb:not(.sb-go) .fc-name{opacity:0}
+@keyframes fcRise{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fcGrow{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@keyframes fcDrop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes fcFade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:760px){html:root body .uni-wrap.facade{padding:72px 26px 36px}.fc-roof{height:68px;top:4px}.fc-name{top:34px}.fc-name small{font-size:.46rem}.fc-name b{font-size:.78rem}.fc-col{top:74px;bottom:36px;width:17px}.fc-col.l{left:4px}.fc-col.r{right:4px}.fc-step{height:9px}.fc-step.s1{bottom:18px;width:calc(100% - 30px)}.fc-step.s2{bottom:9px;width:calc(100% - 14px)}html:root body .uni-wrap.facade .ph{border-radius:999px 999px 8px 8px/120px 120px 8px 8px!important}}
+@media (prefers-reduced-motion:reduce){.fc-step,.fc-col,.fc-roof,.fc-name{animation:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -5033,6 +5062,7 @@ html:root body .fw.awards .fw-row{column-gap:1rem!important}
     if(ph.closest('.uni-wrap'))return;
     var w=document.createElement('div');w.className='uni-wrap';ph.parentNode.insertBefore(w,ph);w.appendChild(ph);
     var vid=(ph.closest('.view')||{}).id,html=DECO;
+    if(vid==='v-admissions'){w.classList.add('facade');html='<svg class="fc-roof" viewBox="0 0 400 92" preserveAspectRatio="none"><path d="M8 84 200 10 392 84z" fill="#F4ECDD" stroke="#0B2540" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M40 76 200 22 360 76z" fill="none" stroke="#0B2540" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".55"/><rect x="0" y="84" width="400" height="8" fill="#F4ECDD" stroke="#0B2540" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>'+'<div class="fc-name"><small>ADMITTED TO</small><b>DREAM UNI <span>\u2665</span></b></div>'+'<span class="fc-col l"></span><span class="fc-col r"></span>'+'<span class="fc-step s1"></span><span class="fc-step s2"></span><span class="fc-step s3"></span>'}
     if(vid==='v-profile'){w.classList.add('bookcover');html='<div class="bc-title">SMARTIE STORIES</div><div class="bc-sub">a College Smart profile-building edition</div><span class="bc-mark"></span>'}
     if(vid==='v-about'){w.classList.add('stamp');html='<div class="st-ticket"><span>TICKET TO</span><b>YOUR DREAM UNI</b><em>ADMIT ONE \u2726</em></div><svg class="st-clip" viewBox="0 0 40 110" fill="none" stroke-linecap="round"><defs><linearGradient id="clipg" x1="0" x2="1"><stop offset="0" stop-color="#9AA1A9"/><stop offset=".5" stop-color="#F2F4F6"/><stop offset="1" stop-color="#7D848C"/></linearGradient></defs><path d="M12 30V86a8 8 0 0 0 16 0V16a12 12 0 0 0-24 0v76a16 16 0 0 0 32 0V30" stroke="url(#clipg)" stroke-width="3.6"/></svg><div class="st-mini"><span class="st-heart">\u2665</span><b>Once a Smartie,</b><small>always a Smartie</small></div>'}
     if(vid==='v-career')html='<div class="sb-note pin"><span class="sb-strip"></span><b>12,000+ careers</b><span class="sb-sub">to explore<svg viewBox="0 0 120 10" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M3 6C24 1 40 9 62 5S100 2 117 6"/></svg></span></div>';
